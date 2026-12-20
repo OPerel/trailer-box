@@ -108,7 +108,27 @@ a{color:var(--pr)}
 .md table{font-size:14px}.md :is(th,td){padding:7px 8px}
 .wide table{min-width:500px}
 }
-@media print{.bar,.toc{display:none}.doc{display:block}}
+/* תגובות */
+.talk{border-top:1px solid var(--ln);padding-block:28px 80px}
+.talk>*{max-width:720px}
+.talk h2{font-size:clamp(23px,3vw,30px);margin:0 0 .5em}
+.talk ul{list-style:none;margin:0;padding:0}
+.talk li{padding:12px 0}
+.talk li ul{padding-inline-start:28px}
+.talk li li{padding:8px 0}
+.talk .by{font-weight:700}.talk time{color:var(--mut);font-size:14px;margin-inline-start:8px}
+.talk .tx{margin:2px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.talk form{display:grid;gap:10px;margin:14px 0}
+.talk label{display:grid;gap:4px;font-weight:500}
+.talk :is(input,textarea){width:100%;font:inherit;font-size:16px;color:inherit;background:var(--bg);border:1px solid var(--mut);border-radius:4px;padding:10px}
+.talk textarea{min-height:96px;resize:vertical}
+.talk .hp{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.talk button{cursor:pointer;min-height:44px;border:0;border-radius:4px}
+.talk .send{justify-self:start;padding:0 20px;background:#0b4f8a;color:#fff;font-weight:500}
+.talk .send:disabled{opacity:.6;cursor:default}
+.talk .re{background:none;color:var(--pr);padding:0;font-size:15px}
+.talk [role=status]{margin:0}
+@media print{.bar,.toc,.talk form,.talk .re{display:none}.doc{display:block}}
 </style>
 </head>
 <body>
@@ -173,12 +193,103 @@ a{color:var(--pr)}
 <details class="toc" id="toc"><summary>תוכן העניינים</summary><nav aria-label="תוכן העניינים"></nav></details>
 <article class="md" id="md"></article>
 </div>
+
+<section id="talk" class="wrap talk" aria-labelledby="talkH" hidden>
+<h2 id="talkH">תגובות</h2>
+<ul id="talkList"></ul>
+<p id="talkMsg" class="dim" role="status"></p>
+<form id="talkForm">
+<label>שם <input name="name" maxlength="60" required autocomplete="name"></label>
+<label>תגובה <textarea name="text" maxlength="3000" required dir="auto"></textarea></label>
+<label class="hp" aria-hidden="true">לא למלא <input name="site" tabindex="-1" autocomplete="off"></label>
+<button class="send">שליחה</button>
+<p class="dim">התגובה תופיע מיד, וכל מי שנכנס לאתר יכול לראות אותה.</p>
+</form>
+</section>
 </main>
 <noscript><p class="wrap">העמוד צריך JavaScript. אפשר לקרוא את המסמכים ישירות: <a href="../docs/requirements.md">דרישות</a>, <a href="../docs/design.md">תכנון</a>.</p></noscript>
 
 <script src="https://cdn.jsdelivr.net/npm/marked@18.4.2/lib/marked.umd.js" integrity="sha384-QvXNYvhpa+lukFijvdYPjJP+Qm5GmSdn1bMcP3nmWpGuIacZRn49EQA41RxKqYFT" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/dompurify@3.5.2/dist/purify.min.js" integrity="sha384-Zde7GXYEqivtf6MDEdlJYlSvFw8HvMuFNe97MxA/ZaALvsMNSB/+vUheqcIZyTlL" crossorigin="anonymous"></script>
 <script>
+// תגובות: נשמרות ב-Firestore דרך REST, בלי SDK. כללי הגישה: firestore.rules
+// שני הערכים מגיעים מ-Firebase console › Project settings. הם לא סודיים. כל עוד הם ריקים, אזור התגובות מוסתר.
+const FIREBASE = { projectId: '', apiKey: '' };
+const openTalk = (() => {
+  if (!FIREBASE.projectId) return () => {};
+  const HOST = FIREBASE.host || 'https://firestore.googleapis.com';
+  const DB = 'projects/' + FIREBASE.projectId + '/databases/(default)/documents';
+  const api = (path, params, body) => fetch(HOST + '/v1/' + DB + path + '?' + new URLSearchParams({ key: FIREBASE.apiKey, ...params }),
+    body && { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+    .then(r => { if (!r.ok) throw new Error('Firestore ' + r.status); return r.json(); });
+  const $ = id => document.getElementById(id);
+  const box = $('talk'), list = $('talkList'), msg = $('talkMsg'), form = $('talkForm');
+  const fmt = new Intl.DateTimeFormat('he-IL', { dateStyle: 'medium', timeStyle: 'short' });
+  const nameKey = 'talk-name';
+  const remember = v => { try { if (v) localStorage.setItem(nameKey, v); return localStorage.getItem(nameKey) || ''; } catch { return ''; } };
+  const make = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
+  let thread = null;
+
+  function item(c) {
+    const li = make('li'), head = make('div'), by = make('bdi', 'by', c.name), tm = make('time', '', fmt.format(c.at)), tx = make('p', 'tx', c.text);
+    tm.dateTime = c.at.toISOString(); tx.dir = 'auto';
+    head.append(by, tm); li.append(head, tx);
+    return li;
+  }
+  function draw(all) {
+    const ids = new Set(all.map(c => c.id)), top = all.filter(c => !ids.has(c.parent));   // תשובה לתגובה שנמחקה מוצגת כתגובה רגילה
+    list.replaceChildren(...top.map(c => {
+      const li = item(c), subs = all.filter(x => x.parent === c.id), re = make('button', 're', 'תשובה');
+      re.type = 'button'; re.setAttribute('aria-label', 'תשובה ל' + c.name);
+      if (subs.length) { const ul = make('ul'); ul.append(...subs.map(item)); li.append(ul); }
+      li.append(re);
+      re.addEventListener('click', () => {
+        const open = li.querySelector('form');
+        if (open) { open.remove(); return; }
+        const f = form.cloneNode(true); f.removeAttribute('id'); f.reset(); f.elements.name.value = remember();
+        wire(f, c.id); li.append(f); f.elements[f.elements.name.value ? 'text' : 'name'].focus();
+      });
+      return li;
+    }));
+    msg.textContent = all.length ? '' : 'אין עדיין תגובות.';
+  }
+  async function refresh(t) {
+    const all = []; let pageToken = '';
+    do {
+      const r = await api('/threads/' + t + '/comments', { pageSize: 300, orderBy: 'at', ...(pageToken && { pageToken }) });
+      for (const d of r.documents || []) all.push({ id: d.name.split('/').pop(), name: d.fields.name.stringValue, text: d.fields.text.stringValue,
+        at: new Date(d.fields.at.timestampValue), parent: d.fields.parent && d.fields.parent.stringValue });
+      pageToken = r.nextPageToken;
+    } while (pageToken);
+    if (t === thread) draw(all);
+  }
+  function wire(f, parent) {
+    f.addEventListener('submit', async e => {
+      e.preventDefault();
+      const t = thread, name = f.elements.name.value.trim(), text = f.elements.text.value.trim(), btn = f.querySelector('.send');
+      if (!name || !text || f.elements.site.value) return;
+      btn.disabled = true; msg.textContent = 'שולח…';
+      try {
+        const fields = { name: { stringValue: name }, text: { stringValue: text }, ...(parent && { parent: { stringValue: parent } }) };
+        const id = crypto.randomUUID();
+        await api(':commit', {}, { writes: [{ update: { name: DB + '/threads/' + t + '/comments/' + id, fields },
+          updateTransforms: [{ fieldPath: 'at', setToServerValue: 'REQUEST_TIME' }], currentDocument: { exists: false } }] });
+      } catch (err) {
+        console.error(err); btn.disabled = false;
+        msg.textContent = 'התגובה לא נשלחה. הטקסט נשמר בטופס, אפשר לנסות שוב.'; return;
+      }
+      remember(name); btn.disabled = false; f.elements.text.value = '';
+      try { await refresh(t); } catch (err) { console.error(err); if (t === thread) msg.textContent = 'התגובה נשלחה. רעננו את הדף כדי לראות אותה.'; }
+    });
+  }
+  wire(form);
+  form.elements.name.value = remember();
+  return t => {
+    thread = t; box.hidden = false; list.replaceChildren(); msg.textContent = 'טוען תגובות…';
+    refresh(t).catch(err => { console.error(err); if (t === thread) msg.textContent = 'לא הצלחנו לטעון את התגובות.'; });
+  };
+})();
+
 // ניווט והצגת המסמכים. כתובות: #model, #requirements, #design, ולפרק מסוים: #design/5.2
 {
 const ROOT = new URL('../', location.href.split('#')[0]);   // שורש המאגר, יחסית ל-site/
@@ -217,11 +328,10 @@ function render(key, text) {
   root.querySelectorAll('code').forEach(c => {
     if (c.closest('pre, a')) return;
     const t = c.textContent, path = /^[\w-]+\.md$/.test(t) ? 'docs/' + t : t;
-    const r = routeFor(path), img = /^docs\/assets\/[\w.-]+$/.test(path);
-    if (!r && !img || r === '#' + key) return;
+    const r = routeFor(path);
+    if (!r || r === '#' + key) return;
     const a = document.createElement('a');
-    a.href = r || new URL(path, ROOT);
-    if (img) { a.target = '_blank'; a.rel = 'noopener'; }
+    a.href = r;
     c.replaceWith(a); a.append(c);
   });
   root.querySelectorAll('table').forEach(t => {
@@ -231,6 +341,7 @@ function render(key, text) {
     w.className = 'tw' + (t.rows[0] && t.rows[0].cells.length > 3 ? ' wide' : '');
     w.tabIndex = 0;                                           // גלילה הצידה גם מהמקלדת
     t.replaceWith(w); w.append(t);
+    t.querySelectorAll('td:first-child').forEach(c => { if (c.textContent.length <= 8) c.style.whiteSpace = 'nowrap'; });   // FR-40 בשורה אחת
   });
   // עוגנים: מספר הפרק אם יש, אחרת הטקסט
   const used = new Set(), links = document.createDocumentFragment();
@@ -271,6 +382,7 @@ async function route() {
     if (a.hash === '#' + shown) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
   });
   document.title = doc ? doc.title + ' · ' + SITE : SITE;
+  if (changed) openTalk(shown);
   if (!doc) { if (changed) scrollTo(0, 0); return; }
   if (changed) {
     message('טוען את המסמך…');

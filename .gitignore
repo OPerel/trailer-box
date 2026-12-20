@@ -2,3 +2,5 @@
 node_modules/
 __pycache__/
 .playwright-mcp/
+docs/assets/current-load.png
+*-debug.log

@@ -1,0 +1,21 @@
+rules_version = '2';
+// מדביקים ב-Firebase console: Firestore Database › Rules › Publish
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /threads/{thread}/comments/{id} {
+      allow read: if thread in ['model', 'requirements', 'design'];
+
+      // כל אחד יכול להוסיף תגובה, בלי חשבון. אי אפשר לערוך או למחוק מהאתר, רק מה-console.
+      allow create: if thread in ['model', 'requirements', 'design']
+        && request.resource.data.keys().hasOnly(['name', 'text', 'at', 'parent'])
+        && request.resource.data.keys().hasAll(['name', 'text', 'at'])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 60
+        && request.resource.data.text is string
+        && request.resource.data.text.size() > 0 && request.resource.data.text.size() <= 3000
+        && request.resource.data.at == request.time
+        && (!('parent' in request.resource.data)
+            || exists(/databases/$(database)/documents/threads/$(thread)/comments/$(request.resource.data.parent)));
+    }
+  }
+}
