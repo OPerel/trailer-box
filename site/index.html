@@ -4,70 +4,41 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>קופסת ציוד לעגלה</title>
-<meta name="claude:search" content="תיק פרויקט של קופסת ציוד בגודל 3.3 על 1.8 מטר לעגלה נגררת עם שני סרנים: מזווה מאחורי שתי כנפי דלת, עמדת שולחנות מתקפלים בצורת ר, דלת אחורית שנפתחת למטה, מיכל מים של 500 ליטר וארבעה ג׳קים בפינות. כולל הדמיה תלת-ממדית שאפשר לסובב ולפתוח בה דלתות, פריסת פנים, שרטוטי שלד, רשימת חיתוך, משקלים וחישוב חוזק.">
+<meta name="description" content="תכנון של קופסת ציוד מפלדה לעגלה נגררת דו-סרנית: הדמיה תלת-ממדית, אפיון דרישות ומסמך תכנון.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%230b4f8a' d='M3 6h26v16H3z'/%3E%3Cg fill='%23c1121f'%3E%3Ccircle cx='12' cy='25' r='4'/%3E%3Ccircle cx='21' cy='25' r='4'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@600;700&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e6e9ef);--mut:light-dark(#5a6170,#9aa3b2);--pr:light-dark(#0b4f8a,#6fb0ea);--cr:light-dark(#c1121f,#ff5a63);--ln:light-dark(#d9dde4,#2a313c);--pan:light-dark(#f3f6fa,#161b23)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e6e9ef);--mut:light-dark(#5a6170,#9aa3b2);--pr:light-dark(#0b4f8a,#6fb0ea);--cr:light-dark(#c1121f,#ff5a63);--ln:light-dark(#d9dde4,#2a313c);--pan:light-dark(#f3f6fa,#161b23);--bar:57px}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Heebo,Arial,sans-serif;overflow-x:clip}
-h1,h2{font-family:"Frank Ruhl Libre",Georgia,serif;line-height:1.1;margin:0 0 .4em}
-h1{font-size:clamp(30px,5vw,48px)}h2{font-size:clamp(22px,3vw,30px);margin-top:1.6em}
-.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
-.scroll{overflow-x:auto}
-svg{width:100%;height:auto;display:block;direction:ltr}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Heebo,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:"Frank Ruhl Libre",Georgia,serif;line-height:1.2}
+button,select,input{font:inherit;color:inherit}
+a{color:var(--pr)}
+[hidden]{display:none!important}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:20px}
+:focus-visible{outline:3px solid var(--cr);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--ln)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
-</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
-<body>
-<style>
-.top{border-bottom:3px solid var(--pr);padding:28px 0 8px}
-.lead{font-size:18px;max-width:68ch;margin:.2em 0 1em}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;border-block:1px solid var(--ln);margin:12px 0}
-.kpis div{padding:12px 14px;border-inline-start:1px solid var(--ln)}
-.kpis div:first-child{border:0}
-.kpis b{display:block;font:700 30px/1.1 "Frank Ruhl Libre",serif;color:var(--pr)}
-.kpis b.c{color:var(--cr)}
-.kpis span{font-size:14px;color:var(--mut)}
-.warn{background:var(--cr);color:#fff;padding:12px 16px;font-weight:500;margin:14px 0}
-.hero{background:var(--pan);margin:10px 0 0}
-.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:14px;color:var(--mut);padding:8px 0}
-.legend i{display:inline-block;width:22px;height:6px;margin-inline-end:6px;vertical-align:middle}
-.mb,.fb{stroke:var(--pr);fill:var(--pr)}
-.mc,.fc{stroke:light-dark(#4d84b8,#4f88bd);fill:light-dark(#4d84b8,#4f88bd)}
-.mw,.fw{stroke:var(--ink);fill:var(--ink)}
-.md,.fd{stroke:light-dark(#7d8796,#7a8494);fill:none}
-.ml,.fl{stroke:var(--cr);fill:var(--cr)}
-.ms,.fs{stroke:light-dark(#7a0c14,#ff9aa0);fill:light-dark(#7a0c14,#ff9aa0)}
-.mr,.fr{stroke:var(--cr);stroke-dasharray:6 4;fill:none}
-line.mb,line.mc,line.mw,line.md,line.ml,line.ms,line.mr{stroke-linecap:round}
-.fb,.fc,.fw,.fl,.fs{stroke-width:.5;fill-opacity:.9}
-.tr{fill:none;stroke:var(--mut);stroke-dasharray:5 4;stroke-width:1.3}
-.gnd{fill:light-dark(#e6ebf1,#1d2430);stroke:none}
-.gl{stroke:var(--ink);stroke-width:2}
-.ext{stroke:var(--mut);stroke-width:.6}
-.dm,.dm2,.dm3{stroke:var(--ink);stroke-width:.9}.dm2{stroke:var(--mut)}.dm3{stroke:var(--cr)}
-.ah{fill:var(--ink)}
-.dt{font:600 12px Heebo,sans-serif;fill:var(--ink);text-anchor:middle}
-.lb{font:500 12px Heebo,sans-serif;fill:var(--mut);text-anchor:middle}
-.lbr{font:600 12px Heebo,sans-serif;fill:var(--cr);text-anchor:middle}
-.tag{font:700 13px Heebo,sans-serif;fill:#fff;text-anchor:middle;paint-order:stroke;stroke:var(--pr);stroke-width:4px}
-.tag2{font:700 11px Heebo,sans-serif;fill:#fff;text-anchor:middle}
-.ld{stroke:var(--ink);stroke-width:.8}.ldc{fill:var(--ink)}
-.co{font:600 13px Heebo,sans-serif;fill:var(--ink);text-anchor:middle}
-.co,.dt,.lb,.lbr{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}.hero .co{stroke:light-dark(#f3f6fa,#161b23)}
-.mh,.fh{stroke:var(--ink);stroke-width:2.5;stroke-linecap:round;fill:none}.fh2{fill:var(--ink)}.trl{stroke:var(--cr);stroke-dasharray:3 3;stroke-width:1}.bj{fill:light-dark(#f4c542,#b8901e);stroke:var(--ink);stroke-width:.8}
-.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px}.opt{border:1px solid var(--ln);padding:16px 18px}.opt.rec{border:2px solid var(--pr)}.opt h3{margin:0 0 .4em;font-size:19px}.opt h3 span{font-size:13px;background:var(--pr);color:#fff;padding:2px 8px;margin-inline-start:6px;vertical-align:middle}.opt ul{margin:.4em 0 0;padding-inline-start:1.2em}
-.door{fill:light-dark(rgba(11,79,138,.12),rgba(111,176,234,.15));stroke:var(--pr);stroke-width:1.2}.dleaf{fill:light-dark(rgba(11,79,138,.07),rgba(111,176,234,.08));stroke:var(--pr);stroke-width:1.4}.hinge{fill:var(--ink)}.rod{stroke:var(--ink);stroke-width:1.6}.awn{fill:light-dark(#e9edf2,#222a35);stroke:var(--mut);stroke-width:.8}
-.shell{fill:var(--pan);stroke:none}.wall{stroke:var(--ink);stroke-width:4}.dopen{stroke:var(--pr);stroke-width:3}.swing{fill:none;stroke:var(--pr);stroke-width:.8;stroke-dasharray:4 3}.axle{fill:var(--ink)}
-.zl,.zs,.zt,.zk,.zw{stroke:var(--bg);stroke-width:3}.zl{fill:light-dark(#dfe6ee,#243041)}.zs{fill:light-dark(#e9e3d6,#3a3428)}.zt{fill:light-dark(#d6e4f0,#1d3550)}.zk{fill:light-dark(#f6d3d5,#4a2025)}.zw{fill:light-dark(#9cc6ea,#1f4f7a)}.zko{fill:none;stroke:var(--cr);stroke-dasharray:5 4;stroke-width:1.3}
-text.zt{font:700 13px Heebo,sans-serif;fill:var(--ink);text-anchor:middle;stroke:none}.zs2{font:500 11px Heebo,sans-serif;fill:var(--mut);text-anchor:middle}
-.mx{stroke:light-dark(#b07a1a,#e0a640);stroke-dasharray:10 5;fill:none}.ddiag{stroke:var(--pr);stroke-width:1;stroke-dasharray:6 4}.rdoor{fill:light-dark(rgba(11,79,138,.1),rgba(111,176,234,.12));stroke:var(--pr);stroke-width:1.3;stroke-dasharray:5 3}
-.tbl{fill:light-dark(rgba(193,18,31,.18),rgba(255,90,99,.2));stroke:var(--cr);stroke-width:1.2}.tblp{fill:light-dark(#f1d2a8,#6a4a22);stroke:var(--cr);stroke-width:1.2}.tblst{fill:none;stroke:var(--cr);stroke-dasharray:5 4;stroke-width:1.1}.brk{fill:light-dark(#9aa3ad,#56606b)}.brkl{stroke:light-dark(#7a0c14,#ff9aa0);stroke-width:3}
-.nav{display:flex;gap:6px 14px;flex-wrap:nowrap;overflow-x:auto;padding:10px 0;font-size:15px;border-top:1px solid var(--ln)}.nav a{flex:none;color:var(--pr);text-decoration:none;padding:6px 0}.nav a:hover{text-decoration:underline}
-@media(min-width:900px){.navw{position:sticky;top:0;z-index:5;background:var(--bg)}}
-h2{scroll-margin-top:60px}
+
+/* סרגל עליון */
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--ln)}
+.bar .wrap{display:flex;align-items:stretch;justify-content:space-between;gap:0 24px;min-height:56px}
+.bar h1{font-size:22px;margin:0;align-self:center;white-space:nowrap}
+.tabs{display:flex}
+.tabs a{display:flex;align-items:center;padding:0 16px;color:var(--ink);text-decoration:none;border-block:3px solid transparent;white-space:nowrap}
+.tabs a:hover{color:var(--pr)}
+.tabs a[aria-current]{color:var(--pr);font-weight:700;border-bottom-color:var(--pr)}
+.tabs a:focus-visible{outline-offset:-3px}
+@media(max-width:640px){
+:root{--bar:49px}
+.bar h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.bar .wrap{padding:0;min-height:48px}
+.tabs{flex:1}.tabs a{flex:1;justify-content:center;padding:0 8px}
+}
+
+/* הדמיה */
 .stage{position:relative;height:min(74vh,760px);min-height:440px;background:linear-gradient(#a9c3dc,#e8edf1 60%,#cfcac1);touch-action:none;overflow:hidden}
 .stage canvas{display:block;width:100%;height:100%;cursor:grab}
 .stage canvas:active{cursor:grabbing}
@@ -77,43 +48,80 @@ h2{scroll-margin-top:60px}
 .hud button{border:0;background:transparent;padding:0 12px;min-height:44px;cursor:pointer;color:#10131a}
 .hud button[aria-pressed=true]{background:#0b4f8a;color:#fff}
 .hud .sep{width:1px;align-self:stretch;background:#c9d0da}
-button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #c1121f;outline-offset:2px}
 .vbtn{position:absolute;top:12px;inset-inline-start:12px;display:flex;gap:6px;flex-wrap:wrap;max-width:60%}
 .vbtn button{background:rgba(255,255,255,.9);color:#10131a;border:0;padding:0 12px;min-height:40px;border-radius:4px;cursor:pointer;box-shadow:0 1px 6px rgba(0,0,0,.12)}
 #stat{position:absolute;top:12px;inset-inline-end:12px;background:rgba(16,19,26,.8);color:#fff;padding:8px 12px;border-radius:4px;font-size:14px;max-width:min(300px,38%)}
 #stat b{color:#ffd0d3}
-@media(max-width:640px){#stat{display:none}.vbtn{max-width:100%}}
-.vpanel{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px 28px;padding:18px 16px 40px}
-.vpanel h2{font:700 20px/1.2 "Frank Ruhl Libre",serif;margin:0 0 8px}
+.vpanel{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px 28px;padding-block:18px 40px}
+.vpanel h2{font-size:20px;margin:0 0 8px}
 .vpanel label{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
 .vpanel input[type=checkbox]{width:20px;height:20px;accent-color:#0b4f8a}
 .vpanel select{min-height:44px;padding:0 10px;border:1px solid var(--ln);background:var(--bg);width:100%;font-size:16px;margin-bottom:8px}
-.dim{color:var(--mut);font-size:15px}
-.vpanel ul{margin:0;padding-inline-start:1.2em}
+.dim{color:var(--mut);font-size:15px;margin:0}
+.old{background:var(--pan);border-bottom:1px solid var(--ln)}
+.old p{margin-block:0;padding-block:10px;font-size:15px}
+@media(max-width:640px){
+#stat,.hud .sep{display:none}
+.stage{height:68vh;height:68svh}
+.vbtn{max-width:none;inset-inline:8px;top:8px;flex-wrap:nowrap;overflow-x:auto;touch-action:pan-x;scrollbar-width:none}
+.vbtn button{flex:none}
+.hud{inset-inline:8px;bottom:8px;gap:6px;padding:6px}
+.hud button{padding:0 9px;font-size:15px}
+}
 
-.hole{fill:var(--bg);stroke:light-dark(#7a0c14,#ff9aa0);stroke-width:.8}
-.pin{fill:var(--ink)}.pinl{stroke:var(--ink);stroke-width:2.5}
-.gus{fill:light-dark(#f0a3a8,#7a2a30);stroke:var(--cr);stroke-width:.8}
-.views{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:28px 36px}
-figure{margin:0}.wide{grid-column:1/-1}.hero svg{max-height:78vh}figcaption{font-weight:700;border-bottom:1px solid var(--ln);padding-bottom:4px;margin-bottom:8px}
-figcaption small{font-weight:400;color:var(--mut)}
+/* מסמכים */
+.doc{display:grid;grid-template-columns:250px minmax(0,1fr);gap:0 48px;align-items:start;padding-block:28px 80px}
+.toc{position:sticky;top:calc(var(--bar) + 20px);max-height:calc(100vh - var(--bar) - 40px);overflow-y:auto;font-size:15px;line-height:1.4}
+.toc summary{font-weight:700;cursor:pointer;min-height:32px}
+.toc a{display:block;padding:5px 0;color:var(--mut);text-decoration:none}
+.toc a:hover{color:var(--pr);text-decoration:underline}
+.md{max-width:900px;overflow-wrap:break-word}
+.md h1{font-size:clamp(28px,4.5vw,42px);margin:0 0 .5em}
+.md h2{font-size:clamp(23px,3vw,30px);margin:1.8em 0 .5em}
+.md h3{font-size:20px;margin:1.6em 0 .4em}
+.md :is(h1,h2,h3,h4){scroll-margin-top:calc(var(--bar) + 16px);text-wrap:balance}
+.md p,.md ul,.md ol{margin:.6em 0}
+.md :is(ul,ol){padding-inline-start:1.5em}
+.md li{margin:.25em 0}
+.md hr{border:0;border-top:1px solid var(--ln);margin:28px 0}
+.tw + hr{display:none}
+.md img{max-width:100%;height:auto}
+.md code{direction:ltr;unicode-bidi:isolate;font-size:.88em;background:var(--pan);padding:.1em .35em;border-radius:3px}
+.md pre{direction:ltr;text-align:left;overflow-x:auto;background:var(--pan);padding:14px}
+.md pre code{padding:0;background:none}
+.md blockquote{margin:1em 0;padding:10px 16px;background:var(--pan)}
+.md blockquote p{margin:0}
+/* צל בקצה טבלה שאפשר לגלול הצידה */
+.tw{overflow-x:auto;margin:1em 0;background:linear-gradient(to right,var(--bg) 30%,transparent) left/40px 100% no-repeat local,linear-gradient(to left,var(--bg) 30%,transparent) right/40px 100% no-repeat local,linear-gradient(to right,light-dark(#0004,#fff4),transparent) left/14px 100% no-repeat scroll,linear-gradient(to left,light-dark(#0004,#fff4),transparent) right/14px 100% no-repeat scroll}
+.tw:focus-visible{outline-offset:0}
+.md table{border-collapse:collapse;min-width:100%;font-size:15px;line-height:1.5;font-variant-numeric:tabular-nums}
+.md :is(th,td){text-align:right;vertical-align:top;padding:8px 12px;border-bottom:1px solid var(--ln)}
+.md th{background:var(--pan);border-bottom:2px solid var(--pr);white-space:nowrap}
+.msg{padding:40px 0;color:var(--mut)}
+@media(max-width:900px){
+.doc{display:block;padding-block:16px 60px}
+.toc{position:static;max-height:none;border-block:1px solid var(--ln);margin-bottom:24px}
+.toc summary{display:list-item;padding:10px 0}
+.toc nav{padding-bottom:10px}.toc a{padding:8px 0}
+}
+@media(max-width:640px){
+.md table{font-size:14px}.md :is(th,td){padding:7px 8px}
+.wide table{min-width:500px}
+}
+@media print{.bar,.toc{display:none}.doc{display:block}}
 </style>
-<header class="top" style="border-bottom:0;padding-bottom:0"><div class="wrap">
-<h1>קופסת ציוד לעגלה: מזווה, עמדת שולחנות ומחסן לאירועים</h1>
-<p class="lead">קופסה של 3,300 × 1,800 × 1,200 מ״מ על שלד פלדה, לעגלה עם שני סרנים. בדופן השמאלית שני שליש מזווה מאחורי שתי כנפי דלת. השליש הנותר הוא דופן קבועה, ומבחוץ שני שולחנות מתקפלים יוצרים ר: אחד על הדופן ואחד על כנף המזווה הימנית, שנפתחת ל-90°. הדופן האחורית היא דלת אחת שנפתחת הצידה לימין. מיכל מים של 500 ליטר יושב נמוך מעל הסרנים. בפינות יש 4 ג׳קים עם רגל נשלפת ופין, כך שהקופסה יכולה לעמוד בשטח בלי העגלה.</p>
-<div class="kpis">
-<div><b class="c">~1597 ק״ג</b><span>משקל כולל, מיכל מלא</span></div>
-<div><b>~1097 ק״ג</b><span>עם מיכל ריק</span></div>
-<div><b>~397 ק״ג</b><span>שלד הפלדה</span></div>
-<div><b>1.9+</b><span>מקדם ביטחון מינימלי, חישוב שמרני</span></div>
-</div>
-<div class="warn">משקל: מלאה, הקופסה מגיעה לכ-1597 ק״ג. בדקו את המשקל הכולל המותר ברישיון העגלה ואת כושר הגרירה של הרכב. כדאי לנסוע עם מיכל ריק ולמלא באתר: זה חוסך 500 ק״ג.</div>
+</head>
+<body>
+<header class="bar"><div class="wrap">
+<h1>קופסת ציוד לעגלה</h1>
+<nav class="tabs" aria-label="חלקי האתר">
+<a href="#model">הדמיה</a><a href="#requirements">דרישות</a><a href="#design">תכנון</a>
+</nav>
 </div></header>
-<div class="navw"><nav class="wrap nav" aria-label="ניווט בעמוד">
-<a href="#model">הדמיה</a><a href="#decisions">החלטות</a><a href="#layout">פריסה</a><a href="#materials">חומרים</a><a href="#weight">משקל</a><a href="#frame">שלד</a><a href="#jacks">ג׳קים והורדה</a><a href="#drawings">שרטוטים</a><a href="#cut">רשימת חיתוך</a><a href="#strength">חוזק</a><a href="#open">פתוח להחלטה</a>
-</nav></div>
 
-<h2 id="model" class="wrap" style="margin-top:.6em">הדמיה תלת-ממדית</h2>
+<main>
+<div id="viewModel">
+<div class="old"><p class="wrap">ההדמיה מציגה את התכנון הקודם (3,300 × 1,800 × 1,200 מ״מ). המידות והפרטים העדכניים נמצאים ב<a href="#design">מסמך התכנון</a>.</p></div>
 <section class="stage" id="stage">
 <canvas id="cv" aria-label="מודל תלת-ממדי של קופסת הציוד על העגלה"></canvas>
 <div id="load">טוען את המודל…</div>
@@ -134,7 +142,7 @@ figcaption small{font-weight:400;color:var(--mut)}
 </section>
 <section class="wrap vpanel">
 <div>
-<h2 style="margin:0 0 8px;font-size:20px">שכבות</h2>
+<h2>שכבות</h2>
 <label><input type="checkbox" id="lSkin" checked> דפנות, גג ודלתות</label>
 <label><input type="checkbox" id="lFrame" checked> שלד פלדה</label>
 <label><input type="checkbox" id="lGear" checked> מדפים וציוד בפנים</label>
@@ -142,7 +150,7 @@ figcaption small{font-weight:400;color:var(--mut)}
 <label><input type="checkbox" id="lTrailer" checked> עגלה</label>
 </div>
 <div>
-<h2 style="margin:0 0 8px;font-size:20px">חיפוי וצבע</h2>
+<h2>חיפוי וצבע</h2>
 <select id="skin" aria-label="חיפוי">
 <option value="alu">חיפוי אלומיניום</option>
 <option value="white">חיפוי לבן צבוע</option>
@@ -155,174 +163,143 @@ figcaption small{font-weight:400;color:var(--mut)}
 </select>
 </div>
 <div>
-<h2 style="margin:0 0 8px;font-size:20px">איך משתמשים</h2>
+<h2>איך משתמשים</h2>
 <p class="dim">גוררים כדי לסובב, גלגלת או צביטה להגדלה, ו-Shift או לחצן ימני להזזה. הכפתורים למטה פותחים וסוגרים דלתות, ו„על הרגליים״ מראה את הקופסה יורדת מהעגלה. העגלה במודל היא עגלה שטוחה טיפוסית עם שני סרנים, והציוד בפנים הוא להמחשה.</p>
 </div>
 </section>
-
-<main class="wrap">
-<h2 id="decisions">מה הוחלט עד כה</h2>
-<div class="opts">
-<div class="opt"><h3>החלטות שלכם</h3>
-<ul>
-<li>קופסה של 3.3 × 1.8 מ׳, לציוד קמפינג להפקת אירועים קטנים בשטח.</li>
-<li>עגלה עם שני סרנים.</li>
-<li>רגל עם פין בכל פינה, על ג׳ק ריתוך עם רגל נשלפת.</li>
-<li>דופן שמאל מחולקת: ⅔ מזווה עם שתי כנפי דלת, ⅓ דופן קבועה בלי דלת.</li>
-<li>כנף המזווה הימנית נפתחת ל-90°.</li>
-<li>שולחנות מתקפלים בצורת ר על הצד החיצוני: על הדופן הקבועה ועל כנף המזווה הימנית.</li>
-<li>הדופן האחורית נפתחת הצידה, לכיוון ימין.</li>
-<li>ויתור על אלכסונים בשלד במקומות שהם חוסמים גישה.</li>
-<li>בפנים: מזווה, אחסון לכריות, מחצלות ורשתות צל, ומיכל מים של 500 ליטר.</li>
-</ul></div>
-<div class="opt rec"><h3>הנחות שלי, לאישור <span>לבדוק</span></h3>
-<ul>
-<li><b>סדר החלוקה:</b> המזווה בחלק הקדמי (2.2 מ׳ מהיצול) והדופן הקבועה מאחור. „כנף ימין״ היא הכנף שמימין למי שעומד מול הדופן השמאלית, הקרובה לדופן הקבועה. אפשר להפוך את הסדר.</li>
-<li><b>השולחנות:</b> שולחן ארוך (~950 × 450) על הדופן הקבועה, ושולחן קצר (~570 × 420) על הצד החיצוני של כנף המזווה הימנית, בחלק הרחוק מהציר. כשהכנף פתוחה ל-90°, השולחנות נפגשים בפינה ויוצרים ר. הגובה כ-90 ס״מ מהקרקע. בנסיעה שניהם מקופלים כלפי מעלה, צמודים לדופן ולכנף, ונעולים בסגרים.</li>
-<li><b>הדלת האחורית:</b> כנף אחת ברוחב 1.69 מ׳ על צירים בפינה האחורית-ימנית. בגלל תושבת הג׳ק בפינה היא נפתחת עד כ-115°, לא 180°.</li>
-<li><b>ג׳קים:</b> על תושבות אלכסוניות שבולטות 10 ס״מ מכל פינה, כדי לא לחסום את צירי הדלתות. במיקום הקודם, על הדופן, הג׳קים חסמו את כנפי הדלת.</li>
-<li><b>מיקום הסרנים</b> במודל ובשרטוטים הוא בערך. צריך למדוד את העגלה.</li>
-</ul></div>
 </div>
 
-<h2 id="layout">פריסת הקופסה</h2>
-<p>הכלל: כבד, נמוך ובמרכז; מה שמשתמשים בו הכי הרבה, קרוב לפתחים. מהפתח מגיעים בנוחות לעומק של כ-80 ס״מ, ולכן החצי שליד הדלתות מיועד לגישה מהירה והחצי הרחוק לאחסון שפחות זז.</p>
-<figure><svg viewBox="0 0 1189.0 854.4" role="img" aria-label="פריסת פנים"><defs><marker id="a" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" class="ah"/></marker></defs><rect class="shell" x="70.0" y="190.0" width="726.0" height="396.0"/><rect class="zs" x="81.0" y="201.0" width="231.0" height="176.0"/><text class="zt" x="196.5" y="285.0">ציוד מטבח</text><text class="zs2" x="196.5" y="302.0">סירים, צידניות, גזייה</text><rect class="zw" x="312.0" y="201.0" width="242.0" height="176.0"/><text class="zt" x="433.0" y="285.0">מיכל מים 500 ל׳</text><text class="zs2" x="433.0" y="302.0">נמוך, מעל הסרנים. מעליו: כריות</text><rect class="zl" x="554.0" y="201.0" width="231.0" height="176.0"/><text class="zt" x="669.5" y="285.0">ציוד ארוך</text><text class="zs2" x="669.5" y="302.0">עמודים, שולחנות. מעל: מחצלות ורשתות</text><rect class="zk" x="81.0" y="388.0" width="467.5" height="187.0"/><text class="zt" x="314.8" y="477.5">מזווה</text><text class="zs2" x="314.8" y="494.5">מדפים ב-3 קומות עם ארגזים</text><rect class="zt" x="559.5" y="388.0" width="225.5" height="187.0"/><text class="zt" x="672.2" y="477.5">ציוד לשולחנות</text><text class="zs2" x="672.2" y="494.5">כירה, מים, כלים. גישה מהדלת האחורית</text><line class="dopen" x1="81.0" y1="586.0" x2="81.0" y2="818.8"/><path class="swing" d="M313.8,586.0 A232.8,232.8 0 0 1 81.0,818.8"/><line class="dopen" x1="548.5" y1="586.0" x2="548.5" y2="818.8"/><path class="swing" d="M315.7,586.0 A232.8,232.8 0 0 0 548.5,818.8"/><rect class="tblp" x="565.0" y="586.0" width="209.0" height="99.0"/><rect class="tblp" x="555.1" y="689.4" width="92.4" height="125.4"/><text class="zs2" x="669.5" y="641.0">שולחן על הדופן</text><text class="zs2" x="601.3" y="753.2" transform="rotate(-90 601.3 753.2)">שולחן על הדלת</text><line class="dopen" x1="796.0" y1="201.0" x2="1133.0" y2="43.9"/><path class="swing" d="M796.0,572.8 A371.8,371.8 0 0 0 1133.0,43.9"/><text class="zs2" x="932.4" y="132.8">דלת אחורית נפתחת ימינה</text><line class="wall" x1="70.0" y1="190.0" x2="796.0" y2="190.0"/><line class="wall" x1="70.0" y1="190.0" x2="70.0" y2="586.0"/><line class="wall" x1="548.5" y1="586.0" x2="796.0" y2="586.0"/><line class="brkl" x1="70.0" y1="190.0" x2="48.0" y2="168.0"/><rect class="fs" x="41.0" y="161.0" width="14.3" height="14.3"/><line class="brkl" x1="796.0" y1="190.0" x2="818.0" y2="168.0"/><rect class="fs" x="811.0" y="161.0" width="14.3" height="14.3"/><line class="brkl" x1="70.0" y1="586.0" x2="48.0" y2="608.0"/><rect class="fs" x="41.0" y="601.0" width="14.3" height="14.3"/><line class="brkl" x1="796.0" y1="586.0" x2="818.0" y2="608.0"/><rect class="fs" x="811.0" y="601.0" width="14.3" height="14.3"/><text class="lb" x="202.0" y="178.0">דופן ימין (סגורה, עם אלכסונים)</text><text class="lbr" x="433.0" y="839.0">דופן שמאל: ⅔ מזווה (2 כנפיים) | ⅓ דופן קבועה עם שולחנות</text><text class="lb" x="64.5" y="388.0" transform="rotate(-90 64.5 388.0)">חזית (יצול) ←</text><circle class="axle" cx="356.0" cy="180.1" r="4"/><circle class="axle" cx="510.0" cy="180.1" r="4"/><text class="lb" x="521.0" y="184.1" direction="rtl" style="text-anchor:end">2 סרנים, בערך</text></svg></figure>
-<div class="opts">
-<div class="opt"><h3>מזווה (⅔ הקדמיים)</h3>
-<ul>
-<li>פתח של 2,125 מ״מ עם 2 כנפיים של כ-1,060 × 990. כל כנף על 4 צירי נירוסטה: השמאלית בעמוד הפינה הקדמי, הימנית בעמוד החוצץ. הכנפיים נפגשות באמצע וננעלות במנעול מוט של דלת משאית.</li>
-<li>מדפים ב-3 קומות לעומק של כ-80 ס״מ, עם ארגזים שנשלפים החוצה. המדפים מוברגים לשלד ולרצפה, וכל ארגז נקשר כדי שלא ייפול בנסיעה.</li>
-<li>הכנף השמאלית נפתחת עד כ-150° ומתחברת לדופן עם וו. הכנף הימנית נפתחת ל-90° ונשארת שם, כי עליה השולחן.</li>
-</ul></div>
-<div class="opt"><h3>שולחנות בצורת ר</h3>
-<ul>
-<li><b>על הדופן הקבועה</b> (⅓ האחורי, 1,025 מ״מ): שולחן של כ-950 × 450 מ״מ על צירים בגובה 250 מ״מ מעל תחתית הבסיס. מבפנים יש קורת גיבוי לצירים, ובדופן יש גם אלכסון, כי אין בה פתח.</li>
-<li><b>על כנף המזווה הימנית:</b> שולחן של כ-570 × 420 מ״מ על הצד החיצוני, בחלק הרחוק מהציר. כשהכנף פתוחה ל-90° הוא פונה אחורה, אל השולחן שעל הדופן, ויחד הם יוצרים ר.</li>
-<li>כל שולחן נשען על 2 זרועות מתקפלות. בנסיעה הוא מקופל כלפי מעלה ונעול בסגרים.</li>
-<li>מעצור ב-90° נועל את הכנף הימנית כשהשולחן פתוח, כדי שרוח או מישהו שנשען לא יזיזו אותה.</li>
-<li>גובה: כ-90 ס״מ מהקרקע על העגלה, וכ-1 מ׳ על הרגליים. אפשר להנמיך את קו הצירים.</li>
-<li>הציוד לשולחנות (כירה, מים, כלים) נמצא מאחורי הדופן הקבועה, ומגיעים אליו מהדלת האחורית.</li>
-</ul></div>
-<div class="opt"><h3>מיכל המים</h3>
-<ul>
-<li>מיכל מלבני נמוך, בסביבות 110 × 80 × 65 ס״מ (לבדוק מול הדגם), צמוד לדופן הימנית ובין שני הסרנים.</li>
-<li>יושב על 5 קורות רצפה, 2 מהן נוספו בגללו, עם רצועות קשירה לשלד.</li>
-<li>הצד הימני נושא כ-938 ק״ג והצד השמאלי כ-660 ק״ג. הדופן הימנית נשארה סגורה ועם אלכסונים, והיא הצד החזק.</li>
-</ul></div>
-<div class="opt"><h3>אחסון ודלת אחורית</h3>
-<ul>
-<li><b>ציוד ארוך</b> (עמודים ושולחנות מתקפלים) מחליקים פנימה דרך הדלת האחורית, לאורך הדופן הימנית.</li>
-<li><b>מדף מעל המיכל והציוד הארוך:</b> כריות, מחצלות מגולגלות ורשתות צל.</li>
-<li><b>דלת אחורית:</b> כנף אחת של כ-1,690 × 990 מ״מ על 4 צירים בצד ימין. היא נפתחת הצידה לימין עד כ-115° ונתפסת בוו. זו כנף רחבה, ולכן יש בה אלכסון פנימי נגד שקיעה ומנעול מוט. כדאי לא לפתוח אותה ברוח חזקה.</li>
-<li>דרך הדלת האחורית מגיעים לציוד הארוך ולציוד של השולחנות.</li>
-<li>אטם EPDM סביב כל הפתחים. הצד השמאלי פונה לכביש, אז בעצירה בצד הדרך פותחים אותו רק כשבטוח.</li>
-</ul></div>
+<div id="viewDoc" class="wrap doc" hidden>
+<details class="toc" id="toc"><summary>תוכן העניינים</summary><nav aria-label="תוכן העניינים"></nav></details>
+<article class="md" id="md"></article>
 </div>
-
-<h2 id="materials">חומרי דפנות וגג: עוד לא נבחרו</h2>
-<p>שטח הדפנות והגג יחד הוא כ-18 מ״ר. בצד הדלתות ובגב אין אלכסונים, ולכן חיפוי שמודבק ומסומרר לשלד גם מוסיף לו קשיחות.</p>
-<table class="stack" style="width:100%;border-collapse:collapse">
-<thead><tr><th>חומר</th><th>משקל לכל הקופסה</th><th>יתרונות</th><th>חסרונות</th></tr></thead>
-<tbody>
-<tr><td>פח אלומיניום 2 מ״מ, מסמרות ודבק</td><td>~100 ק״ג</td><td>קל, לא מחליד, כמעט בלי תחזוקה</td><td>בלי בידוד, מתחמם בשמש, נשקע במכה</td></tr>
-<tr><td>פאנל מבודד (סנדוויץ׳) 30–40 מ״מ</td><td>~200 ק״ג</td><td>בידוד טוב למזווה ולמים בשמש, נראה גמור</td><td>כבד, יקר, מקטין את הפנים</td></tr>
-<tr><td>דיקט ימי 12 מ״מ, צבוע או מצופה</td><td>~140 ק״ג</td><td>קל לעבודה, קל לחבר אליו מדפים</td><td>צריך איטום וצביעה כל כמה שנים</td></tr>
-<tr><td>פח פלדה מגולוון 1 מ״מ</td><td>~145 ק״ג</td><td>זול, חזק למכות</td><td>כבד, חלודה בחורי ברגים, חם</td></tr>
-</tbody></table>
-<p>מה שהייתי בוחר: דפנות מאלומיניום, וגג מאלומיניום בצבע לבן או מפאנל מבודד דק. ברצפה דיקט ימי 18 מ״מ עם ציפוי נגד החלקה. למזווה בשמש הישראלית כדאי לשקול בידוד, לפחות בגג.</p>
-
-<h2 id="weight">משקל</h2>
-<table style="width:100%;border-collapse:collapse" class="stack">
-<thead><tr><th>רכיב</th><th>ק״ג</th></tr></thead>
-<tbody><tr><td>שלד, פלטות ותומכות</td><td>397</td></tr><tr><td>4 ג׳קים (הערכה)</td><td>50</td></tr><tr><td>רצפה: דיקט ימי 18 מ״מ</td><td>75</td></tr><tr><td>דפנות וגג (הערכה, אלומיניום 2 מ״מ)</td><td>100</td></tr><tr><td>2 כנפי מזווה, דלת אחורית וצירים</td><td>70</td></tr><tr><td>מדפי מזווה</td><td>60</td></tr><tr><td>2 שולחנות מתקפלים ופרזול</td><td>30</td></tr><tr><td>מדפים נוספים</td><td>30</td></tr><tr><td>מיכל מים ריק</td><td>35</td></tr><tr><td>מים, 500 ליטר</td><td>500</td></tr><tr><td>ציוד: כריות, מחצלות, רשתות, כלים (הנחה)</td><td>250</td></tr></tbody>
-<tfoot><tr><td><b>סה״כ מלא</b></td><td><b>~1597</b></td></tr><tr><td>עם מיכל ריק</td><td>~1097</td></tr></tfoot>
-</table>
-<p class="lb" style="text-align:start">הציוד, הג׳קים והדפנות הם הערכות. כדאי לעדכן אותם כשתדעו מה נכנס.</p>
-
-<h2 id="frame">השלד: איך הוא נשאר קשיח עם כל הפתחים</h2>
-<ul>
-<li><b>נשארו עם אלכסונים:</b> הדופן הימנית והקצה הקדמי, הקירות שאין בהם פתחים. הם מחזיקים את הקופסה ישרה.</li>
-<li><b>X בגג:</b> פסי פלדה 40×5 באלכסון בכל אחד מ-3 שדות הגג. הם מעבירים את הכוחות מהצדדים הפתוחים לצדדים הסגורים. הרצפה עושה את אותה עבודה בתנאי שהדיקט מוברג לכל קורה, בורג כל 15 ס״מ.</li>
-<li><b>דופן שמאל:</b> עמוד חוצץ ב-2,200 מ״מ, ומשקוף RHS 100×50×3 לכל האורך. בפתח המזווה אין אלכסונים. בשליש האחורי, שהוא דופן קבועה, יש אלכסון וקורת גיבוי לצירי השולחן.</li>
-<li><b>קצה אחורי:</b> אין אלכסונים ואין עמוד אמצעי. יש משקוף RHS 100×50×3, ועמוד הפינה האחורי-ימני נושא את צירי הדלת.</li>
-<li><b>עמודי הפינה</b> עבו ל-SHS 50×50×4, עם גאסטים למעלה ולמטה בכל פינה פתוחה.</li>
-<li><b>קורות בסיס אורכיות</b> RHS 100×60×5, ועוד 2 קורות רצפה מתחת למיכל.</li>
-<li><b>תושבות לג׳קים</b> בכל פינה, באלכסון של 45° החוצה, מרותכות לקורות הבסיס ולעמוד הפינה.</li>
-</ul>
-
-<h2 id="jacks">ג׳קים והורדת הקופסה מהעגלה</h2>
-<div class="opts">
-<div class="opt rec"><h3>א׳ — ג׳ק ריתוך מרובע עם רגל נשלפת <span>מומלץ</span></h3>
-<p>ג׳ק עגלה שקונים מוכן (Square weld-on jack, drop leg). הרגל הנשלפת יורדת לקרקע וננעלת בפין, ואז מסובבים ידית והבורג מרים. דגמים נפוצים של 7,000 lb: מהלך רגל נשלפת כ-350 מ״מ, מהלך בורג כ-385 מ״מ, צינור חיצוני 57–65 מ״מ. יש דגמים שאפשר לסובב עם מברגה נטענת.</p></div>
-<div class="opt"><h3>ב׳ — רגל עם פין שלכם + ג׳ק בקבוק נייד</h3>
-<p>רגל טלסקופית מתוצרת עצמית (שרוול 80×80, רגל 70×70, פין Ø20) עם אוזן הרמה ומדף נשלף. ג׳ק בקבוק אחד של 2–3 טון עובר מפינה לפינה. זה זול יותר, אבל איטי, ובכל צעד הפינה נשענת רק על הג׳ק.</p></div>
-</div>
-<p>כושר ההרמה של כל ג׳ק צריך להיות לפחות 1,000 ק״ג. בפועל כל פינה נושאת עד כ-469 ק״ג, אבל הקופסה לא תמיד מאוזנת.</p>
-<h3>הורדה מהעגלה (אפשרות א׳)</h3>
-<ol>
-<li>לחנות על משטח ישר וקשה, להשאיר את העגלה מחוברת לרכב, למשוך בלם יד ולשים סדי גלגלים. על אדמה רכה מניחים לוח עבה מתחת לכל רגל.</li>
-<li>לשחרר את העיגון בין הקופסה לעגלה.</li>
-<li>בכל פינה: לשלוף את הפין, להוריד את הרגל הנשלפת עד שהיא כמעט נוגעת בקרקע ולנעול בפין.</li>
-<li>לסובב כל ג׳ק עד שהרגל נוגעת בקרקע.</li>
-<li>להרים בסבבים: כ-2 ס״מ בכל פינה, ואז לפינה הבאה. לא לתת להפרש בין הפינות לעבור 2–3 ס״מ.</li>
-<li>כשיש 50 מ״מ לפחות בין תחתית הקופסה למשטח העגלה, מתקינים את התומכות ומוציאים את העגלה לאט ובקו ישר.</li>
-</ol>
-<p><b>העמסה חזרה:</b> נכנסים ברוורס בין הרגליים, מורידים בסבבים עד שהקופסה יושבת על העגלה, ממשיכים לסובב עד שהרגליים באוויר, מרימים את הרגליים הנשלפות ונועלים בפין. אחר כך מעגנים את הקופסה לעגלה. אף אחד לא נכנס מתחת לקופסה כשהיא מורמת.</p>
-
-<h2 id="drawings">שרטוטים</h2>
-<div class="legend"><span><i style="background:var(--pr)"></i>בסיס</span><span><i style="background:var(--ink)"></i>עמודים ומשקופים</span><span><i style="background:#7d8796"></i>אלכסונים</span><span><i style="background:var(--cr)"></i>ג׳קים ורגליים</span><span><i style="background:rgba(11,79,138,.3)"></i>דלתות</span><span><i style="background:#b07a1a"></i>X בגג</span></div>
-<figure><svg viewBox="-502.3 -242.0 1363.8 856.0" role="img" aria-label="מבט איזומטרי של השלד"><defs><marker id="a" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" class="ah"/></marker></defs><polygon class="gnd" points="0.0,73.6 540.4,385.6 207.8,577.6 -332.6,265.6"/><polygon class="tr" points="24.2,50.0 398.4,266.0 183.6,390.0 -190.5,174.0"/><line class="mh" x1="0.0" y1="-88.0" x2="0.0" y2="-123.2" stroke-width="2.9"/><line class="ms" x1="0.0" y1="-8.0" x2="0.0" y2="-88.0" stroke-width="9.4"/><line class="ml" x1="0.0" y1="104.0" x2="0.0" y2="-8.0" stroke-width="7.2"/><line class="ms" x1="0.0" y1="-36.0" x2="0.0" y2="-52.0" stroke-width="5.8"/><line class="mw" x1="0.0" y1="0.0" x2="0.0" y2="-192.0" stroke-width="7.2"/><line class="mr" x1="0.0" y1="64.0" x2="92.8" y2="50.4" stroke-width="5.8"/><line class="md" x1="0.0" y1="0.0" x2="-124.7" y2="-120.0" stroke-width="5.8"/><line class="md" x1="0.0" y1="0.0" x2="152.4" y2="-104.0" stroke-width="5.8"/><line class="mw" x1="-249.4" y1="-48.0" x2="0.0" y2="-192.0" stroke-width="7.2"/><line class="mw" x1="-124.7" y1="72.0" x2="-124.7" y2="-120.0" stroke-width="5.8"/><line class="mb" x1="-249.4" y1="144.0" x2="0.0" y2="0.0" stroke-width="14.4"/><line class="mw" x1="152.4" y1="88.0" x2="152.4" y2="-104.0" stroke-width="5.8"/><line class="md" x1="-249.4" y1="144.0" x2="-124.7" y2="-120.0" stroke-width="5.8"/><line class="mx" x1="0.0" y1="-192.0" x2="-97.0" y2="40.0" stroke-width="4.3"/><line class="mx" x1="-249.4" y1="-48.0" x2="152.4" y2="-104.0" stroke-width="4.3"/><line class="mc" x1="76.2" y1="44.0" x2="-173.2" y2="188.0" stroke-width="11.5"/><line class="mw" x1="0.0" y1="-192.0" x2="457.3" y2="72.0" stroke-width="7.2"/><line class="mb" x1="0.0" y1="0.0" x2="457.3" y2="264.0" stroke-width="14.4"/><line class="mw" x1="-249.4" y1="144.0" x2="-249.4" y2="-48.0" stroke-width="7.2"/><line class="mh" x1="-277.1" y1="72.0" x2="-321.5" y2="62.4" stroke-width="2.9"/><line class="ms" x1="-249.4" y1="108.0" x2="-277.1" y2="108.0" stroke-width="5.8"/><line class="ms" x1="-277.1" y1="152.0" x2="-277.1" y2="72.0" stroke-width="9.4"/><line class="ml" x1="-277.1" y1="264.0" x2="-277.1" y2="152.0" stroke-width="7.2"/><line class="mw" x1="152.4" y1="-104.0" x2="-97.0" y2="40.0" stroke-width="5.8"/><line class="mc" x1="152.4" y1="88.0" x2="-97.0" y2="232.0" stroke-width="11.5"/><line class="mr" x1="-277.1" y1="224.0" x2="-162.1" y2="197.6" stroke-width="5.8"/><line class="mw" x1="304.8" y1="176.0" x2="304.8" y2="-16.0" stroke-width="5.8"/><line class="mc" x1="190.5" y1="110.0" x2="-58.9" y2="254.0" stroke-width="11.5"/><line class="mx" x1="152.4" y1="-104.0" x2="55.4" y2="128.0" stroke-width="4.3"/><line class="mx" x1="-97.0" y1="40.0" x2="304.8" y2="-16.0" stroke-width="4.3"/><line class="mc" x1="228.6" y1="132.0" x2="-20.8" y2="276.0" stroke-width="11.5"/><line class="md" x1="457.3" y1="264.0" x2="304.8" y2="-16.0" stroke-width="5.8"/><line class="mc" x1="266.7" y1="154.0" x2="17.3" y2="298.0" stroke-width="11.5"/><line class="mr" x1="485.0" y1="344.0" x2="370.0" y2="210.4" stroke-width="5.8"/><line class="mw" x1="304.8" y1="-16.0" x2="55.4" y2="128.0" stroke-width="5.8"/><line class="mc" x1="304.8" y1="176.0" x2="55.4" y2="320.0" stroke-width="11.5"/><line class="mw" x1="457.3" y1="264.0" x2="457.3" y2="72.0" stroke-width="7.2"/><line class="mh" x1="485.0" y1="192.0" x2="529.3" y2="182.4" stroke-width="2.9"/><line class="ms" x1="457.3" y1="228.0" x2="485.0" y2="228.0" stroke-width="5.8"/><line class="ms" x1="485.0" y1="272.0" x2="485.0" y2="192.0" stroke-width="9.4"/><line class="ml" x1="485.0" y1="384.0" x2="485.0" y2="272.0" stroke-width="7.2"/><line class="mw" x1="-249.4" y1="-40.0" x2="207.8" y2="224.0" stroke-width="14.4"/><line class="mb" x1="207.8" y1="408.0" x2="-249.4" y2="144.0" stroke-width="14.4"/><line class="mx" x1="304.8" y1="-16.0" x2="207.8" y2="216.0" stroke-width="4.3"/><line class="mx" x1="55.4" y1="128.0" x2="457.3" y2="72.0" stroke-width="4.3"/><line class="mc" x1="381.1" y1="220.0" x2="131.6" y2="364.0" stroke-width="11.5"/><line class="mw" x1="55.4" y1="320.0" x2="55.4" y2="128.0" stroke-width="7.2"/><line class="mw" x1="55.4" y1="320.0" x2="55.4" y2="128.0" stroke-width="7.2"/><line class="mw" x1="457.3" y1="80.0" x2="207.8" y2="224.0" stroke-width="14.4"/><line class="mb" x1="457.3" y1="264.0" x2="207.8" y2="408.0" stroke-width="14.4"/><line class="md" x1="200.9" y1="388.0" x2="58.9" y2="146.0" stroke-width="5.8"/><line class="mr" x1="207.8" y1="504.0" x2="115.0" y2="357.6" stroke-width="5.8"/><line class="mw" x1="207.8" y1="408.0" x2="207.8" y2="216.0" stroke-width="7.2"/><line class="ms" x1="207.8" y1="372.0" x2="207.8" y2="388.0" stroke-width="5.8"/><line class="ms" x1="207.8" y1="432.0" x2="207.8" y2="352.0" stroke-width="9.4"/><line class="ml" x1="207.8" y1="544.0" x2="207.8" y2="432.0" stroke-width="7.2"/><line class="mh" x1="207.8" y1="352.0" x2="207.8" y2="368.0" stroke-width="2.9"/><polygon class="door" points="-242.5,132.0 -412.3,200.7 -412.3,40.7 -242.5,-28.0"/><polygon class="door" points="52.0,302.0 -94.6,386.6 -94.6,226.6 52.0,142.0"/><polygon class="door" points="450.3,252.0 761.5,317.4 761.5,157.4 450.3,92.0"/><polygon class="tbl" points="62.4,284.0 196.8,361.6 134.4,397.6 0.0,320.0"/><polygon class="tbl" points="-9.0,318.0 49.2,351.6 -29.8,397.2 -88.0,363.6"/><line class="ld" x1="-20.8" y1="276.0" x2="9.2" y2="336.0"/><circle class="ldc" cx="-20.8" cy="276.0" r="3"/><text class="co" x="9.2" y="331.0">בסיס RHS 100×60</text><line class="ld" x1="55.4" y1="204.8" x2="115.4" y2="54.8"/><circle class="ldc" cx="55.4" cy="204.8" r="3"/><text class="co" x="115.4" y="49.8">עמוד חוצץ: ⅔ | ⅓</text><line class="ld" x1="207.8" y1="484.0" x2="267.8" y2="524.0"/><circle class="ldc" cx="207.8" cy="484.0" r="3"/><text class="co" x="267.8" y="519.0">ג׳ק על תושבת פינה</text><line class="ld" x1="-62.4" y1="-60.0" x2="-152.4" y2="-90.0"/><circle class="ldc" cx="-62.4" cy="-60.0" r="3"/><text class="co" x="-152.4" y="-95.0">אלכסון (קצה קדמי)</text><line class="ld" x1="20.8" y1="100.0" x2="-99.2" y2="140.0"/><circle class="ldc" cx="20.8" cy="100.0" r="3"/><text class="co" x="-99.2" y="135.0">העגלה (יוצאת מתחת)</text><line class="ld" x1="-406.5" y1="101.3" x2="-466.5" y2="221.3"/><circle class="ldc" cx="-406.5" cy="101.3" r="3"/><text class="co" x="-466.5" y="216.3">כנפי המזווה</text><line class="ld" x1="-20.1" y1="358.0" x2="39.9" y2="468.0"/><circle class="ldc" cx="-20.1" cy="358.0" r="3"/><text class="co" x="39.9" y="463.0">שולחנות בצורת ר</text><line class="ld" x1="605.9" y1="204.7" x2="695.9" y2="164.7"/><circle class="ldc" cx="605.9" cy="204.7" r="3"/><text class="co" x="695.9" y="159.7">דלת אחורית, נפתחת ימינה</text><line class="ld" x1="-48.5" y1="-76.0" x2="-78.5" y2="-136.0"/><circle class="ldc" cx="-48.5" cy="-76.0" r="3"/><text class="co" x="-78.5" y="-141.0">X בגג</text></svg><figcaption style="border:0;font-weight:400;color:var(--mut);text-align:center">השלד עם הדלתות והשולחנות פתוחים, עומד על 4 רגליים. כל המידות במ״מ.</figcaption></figure>
-<div class="views">
-<figure class="wide"><figcaption>דופן שמאל, מבחוץ <small>מזווה ודופן קבועה, השולחנות מקופלים, הקופסה על העגלה</small></figcaption><svg viewBox="0 0 880.0 510.0" role="img" aria-label="דופן שמאל: מזווה ודופן קבועה"><defs><marker id="a" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" class="ah"/></marker></defs><line class="gl" x1="30.0" y1="480.0" x2="850.0" y2="480.0"/><rect class="tr" x="170.0" y="350.0" width="540.0" height="26.0"/><circle class="tr" cx="370.0" cy="424.0" r="56.0"/><circle class="tr" cx="510.0" cy="424.0" r="56.0"/><line class="tr" x1="170.0" y1="366.0" x2="30.0" y2="386.0"/><rect class="fb" x="110.0" y="330.0" width="660.0" height="20.0"/><rect class="fw" x="110.0" y="110.0" width="660.0" height="20.0"/><rect class="fw" x="110.0" y="130.0" width="10.0" height="200.0"/><rect class="fw" x="545.0" y="130.0" width="10.0" height="200.0"/><rect class="fw" x="760.0" y="130.0" width="10.0" height="200.0"/><rect class="awn" x="555.0" y="130.0" width="205.0" height="200.0"/><line class="fd" x1="760.0" y1="330.0" x2="555.0" y2="130.0" stroke-width="8.0"/><rect class="dleaf" x="121.0" y="132.0" width="211.0" height="196.0"/><line class="ddiag" x1="121.0" y1="132.0" x2="332.0" y2="328.0"/><rect class="dleaf" x="334.0" y="132.0" width="210.0" height="196.0"/><line class="ddiag" x1="544.0" y1="132.0" x2="334.0" y2="328.0"/><rect class="tblp" x="560.0" y="210.0" width="190.0" height="90.0"/><rect class="tblp" x="337.0" y="216.0" width="114.0" height="84.0"/><rect class="hinge" x="117.0" y="306.0" width="6" height="16.0"/><rect class="hinge" x="117.0" y="250.0" width="6" height="16.0"/><rect class="hinge" x="117.0" y="194.0" width="6" height="16.0"/><rect class="hinge" x="117.0" y="142.0" width="6" height="16.0"/><rect class="hinge" x="542.0" y="306.0" width="6" height="16.0"/><rect class="hinge" x="542.0" y="250.0" width="6" height="16.0"/><rect class="hinge" x="542.0" y="194.0" width="6" height="16.0"/><rect class="hinge" x="542.0" y="142.0" width="6" height="16.0"/><line class="rod" x1="320.0" y1="132.0" x2="320.0" y2="328.0"/><rect class="hinge" x="316.0" y="210.0" width="8" height="40.0"/><line class="rod" x1="346.0" y1="132.0" x2="346.0" y2="328.0"/><rect class="hinge" x="342.0" y="210.0" width="8" height="40.0"/><rect class="brk" x="90.0" y="260.0" width="20.0" height="90.0"/><rect class="fl" x="85.0" y="360.0" width="10.0" height="15.0"/><rect class="fs" x="83.5" y="260.0" width="13.0" height="100.0"/><rect class="fs" x="81.0" y="244.0" width="18.0" height="16.0"/><rect class="fl" x="75.0" y="373.0" width="30.0" height="2.0"/><rect class="brk" x="770.0" y="260.0" width="20.0" height="90.0"/><rect class="fl" x="785.0" y="360.0" width="10.0" height="15.0"/><rect class="fs" x="783.5" y="260.0" width="13.0" height="100.0"/><rect class="fs" x="781.0" y="244.0" width="18.0" height="16.0"/><rect class="fl" x="775.0" y="373.0" width="30.0" height="2.0"/><line class="ext" x1="120.0" y1="110.0" x2="120.0" y2="60.0"/><line class="ext" x1="545.0" y1="110.0" x2="545.0" y2="60.0"/><line class="dm" x1="120.0" y1="60.0" x2="545.0" y2="60.0" marker-start="url(#a)" marker-end="url(#a)"/><text class="dt" x="332.5" y="54.0">מזווה: פתח 2125</text><line class="ext" x1="555.0" y1="110.0" x2="555.0" y2="60.0"/><line class="ext" x1="760.0" y1="110.0" x2="760.0" y2="60.0"/><line class="dm" x1="555.0" y1="60.0" x2="760.0" y2="60.0" marker-start="url(#a)" marker-end="url(#a)"/><text class="dt" x="657.5" y="54.0">דופן קבועה: 1025</text><line class="ext" x1="810.0" y1="300.0" x2="840.0" y2="300.0"/><line class="ext" x1="810.0" y1="210.0" x2="840.0" y2="210.0"/><line class="dm2" x1="840.0" y1="300.0" x2="840.0" y2="210.0" marker-start="url(#a)" marker-end="url(#a)"/><text class="dt" x="834.0" y="255.0" transform="rotate(-90 834.0 255.0)">450</text><line class="ext" x1="810.0" y1="330.0" x2="840.0" y2="330.0"/><line class="ext" x1="810.0" y1="300.0" x2="840.0" y2="300.0"/><line class="dm2" x1="840.0" y1="330.0" x2="840.0" y2="300.0" marker-start="url(#a)" marker-end="url(#a)"/><text class="dt" x="834.0" y="315.0" transform="rotate(-90 834.0 315.0)">150</text><line class="ext" x1="70.0" y1="480.0" x2="40.0" y2="480.0"/><line class="ext" x1="70.0" y1="300.0" x2="40.0" y2="300.0"/><line class="dm3" x1="40.0" y1="480.0" x2="40.0" y2="300.0" marker-start="url(#a)" marker-end="url(#a)"/><text class="dt" x="34.0" y="390.0" transform="rotate(-90 34.0 390.0)">~900 גובה השולחנות</text><text class="lb" x="226.0" y="195.0">כנף שמאל: עד 150°</text><text class="lb" x="439.0" y="195.0">כנף ימין: 90°</text><text class="lbr" x="655.0" y="260.0">שולחן על הדופן, מקופל</text><text class="lbr" x="394.0" y="263.0">שולחן על הדלת, מקופל</text><text class="lb" x="140.0" y="498.0">← חזית (יצול)</text></svg></figure>
-<figure class="wide"><figcaption>דופן ימין (סגורה) <small>רגליים פתוחות 750 מ״מ</small></figcaption><svg viewBox="0 0 880.0 490.0" role="img" aria-label="מבט צד"><defs><marker id="a" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" class="ah"/></marker></defs><line class="gl" x1="30.0" y1="451.6" x2="850.0" y2="451.6"/><rect class="tr" x="160.0" y="320.0" width="630.0" height="0.0"/><rect class="tr" x="160.0" y="320.0" width="640.0" height="24.0"/><circle class="tr" cx="370.0" cy="394.0" r="56.0"/><circle class="tr" cx="510.0" cy="394.0" r="56.0"/><line class="tr" x1="160.0" y1="332.0" x2="-10.0" y2="390.0"/><rect class="fb" x="110.0" y="280.0" width="660.0" height="20.0"/><rect class="fw" x="110.0" y="60.0" width="660.0" height="10.0"/><rect class="fw" x="110.0" y="70.0" width="10.0" height="210.0"/><rect class="fw" x="760.0" y="70.0" width="10.0" height="210.0"/><rect class="fw" x="326.0" y="70.0" width="8.0" height="210.0"/><rect class="fw" x="546.0" y="70.0" width="8.0" height="210.0"/><line class="fd" x1="120.0" y1="280.0" x2="326.0" y2="70.0" stroke-width="8.0"/><line class="fd" x1="760.0" y1="280.0" x2="554.0" y2="70.0" stroke-width="8.0"/><rect class="brk" x="90.0" y="210.0" width="20.0" height="90.0"/><rect class="fl" x="85.0" y="310.0" width="10.0" height="140.0"/><rect class="fs" x="83.5" y="210.0" width="13.0" height="100.0"/><rect class="fs" x="81.0" y="194.0" width="18.0" height="16.0"/><rect class="fl" x="75.0" y="448.0" width="30.0" height="2.0"/><line class="fr" x1="90.0" y1="400.0" x2="250.0" y2="300.0" stroke-width="8.0"/><rect class="brk" x="770.0" y="210.0" width="20.0" height="90.0"/><rect class="fl" x="785.0" y="310.0" width="10.0" height="140.0"/><rect class="fs" x="783.5" y="210.0" width="13.0" height="100.0"/><rect class="fs" x="781.0" y="194.0" width="18.0" height="16.0"/><rect class="fl" x="775.0" y="448.0" width="30.0" height="2.0"/><line class="fr" x1="790.0" y1="400.0" x2="630.0" y2="300.0" stroke-width="8.0"/><line class="ext" x1="110.0" y1="60.0" x2="110.0" y2="32.0"/><line class="ext" x1="770.0" y1="60.0" x2="770.0" y2="32.0"/><line class="dm" x1="110.0" y1="32.0" x2="770.0" y2="32.0" marker-start="url(#a)" marker-end="url(#a)"/><text class="dt" x="440.0" y="26.0">3300</text><line class="ext" x1="110.0" y1="60.0" x2="110.0" y2="48.0"/><line class="ext" x1="330.0" y1="60.0" x2="330.0" y2="48.0"/><line class="dm2" x1="110.0" y1="48.0" x2="330.0" y2="48.0" marker-start="url(#a)" marker-end="url(#a)"/><text class="dt" x="220.0" y="42.0">1100</text><line class="ext" x1="330.0" y1="60.0" x2="330.0" y2="48.0"/><line class="ext" x1="550.0" y1="60.0" x2="550.0" y2="48.0"/><line class="dm2" x1="330.0" y1="48.0" x2="550.0" y2="48.0" marker-start="url(#a)" marker-end="url(#a)"/><text class="dt" x="440.0" y="42.0">1100</text><line class="ext" x1="806.0" y1="300.0" x2="836.0" y2="300.0"/><line class="ext" x1="806.0" y1="60.0" x2="836.0" y2="60.0"/><line class="dm" x1="836.0" y1="300.0" x2="836.0" y2="60.0" marker-start="url(#a)" marker-end="url(#a)"/><text class="dt" x="830.0" y="180.0" transform="rotate(-90 830.0 180.0)">1200</text><line class="ext" x1="806.0" y1="450.0" x2="836.0" y2="450.0"/><line class="ext" x1="806.0" y1="300.0" x2="836.0" y2="300.0"/><line class="dm" x1="836.0" y1="450.0" x2="836.0" y2="300.0" marker-start="url(#a)" marker-end="url(#a)"/><text class="dt" x="830.0" y="375.0" transform="rotate(-90 830.0 375.0)">750 (מתכוונן)</text><line class="ext" x1="74.0" y1="450.0" x2="49.0" y2="450.0"/><line class="ext" x1="74.0" y1="320.0" x2="49.0" y2="320.0"/><line class="dm2" x1="49.0" y1="450.0" x2="49.0" y2="320.0" marker-start="url(#a)" marker-end="url(#a)"/><text class="dt" x="43.0" y="385.0" transform="rotate(-90 43.0 385.0)">משטח העגלה ~650</text><text class="lbr" x="440.0" y="337.6">מרווח ≥ 50 מעל משטח העגלה לפני היציאה</text><text class="lb" x="242.0" y="469.6">קרקע ישרה וקשה</text></svg></figure>
-<figure><figcaption>קצה קדמי <small>עם אלכסונים. העגלה יוצאת בין הרגליים</small></figcaption><svg viewBox="0 0 596.0 510.0" role="img" aria-label="מבט קצה"><defs><marker id="a" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" class="ah"/></marker></defs><line class="gl" x1="80.0" y1="441.6" x2="580.0" y2="441.6"/><rect class="tr" x="200.0" y="310.0" width="260.0" height="24.0"/><rect class="tr" x="186.0" y="328.0" width="33.0" height="112.0"/><rect class="tr" x="441.0" y="328.0" width="33.0" height="112.0"/><rect class="fb" x="150.0" y="270.0" width="360.0" height="20.0"/><rect class="fw" x="150.0" y="50.0" width="360.0" height="10.0"/><rect class="fw" x="150.0" y="60.0" width="10.0" height="210.0"/><rect class="fw" x="500.0" y="60.0" width="10.0" height="210.0"/><rect class="fw" x="326.0" y="60.0" width="8.0" height="210.0"/><line class="fd" x1="160.0" y1="270.0" x2="326.0" y2="60.0" stroke-width="8.0"/><line class="fd" x1="500.0" y1="270.0" x2="334.0" y2="60.0" stroke-width="8.0"/><rect class="brk" x="130.0" y="200.0" width="20.0" height="90.0"/><rect class="fl" x="125.0" y="300.0" width="10.0" height="140.0"/><rect class="fs" x="123.5" y="200.0" width="13.0" height="100.0"/><rect class="fs" x="121.0" y="184.0" width="18.0" height="16.0"/><rect class="fl" x="115.0" y="438.0" width="30.0" height="2.0"/><rect class="brk" x="510.0" y="200.0" width="20.0" height="90.0"/><rect class="fl" x="525.0" y="300.0" width="10.0" height="140.0"/><rect class="fs" x="523.5" y="200.0" width="13.0" height="100.0"/><rect class="fs" x="521.0" y="184.0" width="18.0" height="16.0"/><rect class="fl" x="515.0" y="438.0" width="30.0" height="2.0"/><line class="ext" x1="150.0" y1="50.0" x2="150.0" y2="28.0"/><line class="ext" x1="510.0" y1="50.0" x2="510.0" y2="28.0"/><line class="dm" x1="150.0" y1="28.0" x2="510.0" y2="28.0" marker-start="url(#a)" marker-end="url(#a)"/><text class="dt" x="330.0" y="22.0">1800</text><line class="ext" x1="115.0" y1="440.0" x2="115.0" y2="478.0"/><line class="ext" x1="545.0" y1="440.0" x2="545.0" y2="478.0"/><line class="dm" x1="115.0" y1="478.0" x2="545.0" y2="478.0" marker-start="url(#a)" marker-end="url(#a)"/><text class="dt" x="330.0" y="472.0">~2150 כולל ג׳קים</text><line class="ext" x1="135.0" y1="400.0" x2="135.0" y2="400.0"/><line class="ext" x1="525.0" y1="400.0" x2="525.0" y2="400.0"/><line class="dm3" x1="135.0" y1="400.0" x2="525.0" y2="400.0" marker-start="url(#a)" marker-end="url(#a)"/><text class="dt" x="330.0" y="394.0">רוחב פנוי ~1950</text><text class="lbr" x="330.0" y="300.0">העגלה כולל כנפיים</text><text class="lbr" x="330.0" y="316.0">צריכה להיות צרה מ-1850</text></svg></figure>
-<figure><figcaption>קצה אחורי <small>מבט מאחור, דלת שנפתחת ימינה</small></figcaption><svg viewBox="0 0 596.0 450.0" role="img" aria-label="קצה אחורי עם דלת צד"><defs><marker id="a" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" class="ah"/></marker></defs><line class="gl" x1="80.0" y1="420.0" x2="580.0" y2="420.0"/><rect class="tr" x="200.0" y="290.0" width="260.0" height="26.0"/><rect class="fb" x="150.0" y="270.0" width="360.0" height="20.0"/><rect class="fw" x="150.0" y="50.0" width="360.0" height="20.0"/><rect class="fw" x="150.0" y="70.0" width="10.0" height="200.0"/><rect class="fw" x="500.0" y="70.0" width="10.0" height="200.0"/><rect class="dleaf" x="161.0" y="71.0" width="338.0" height="198.0"/><line class="ddiag" x1="499.0" y1="71.0" x2="161.0" y2="269.0"/><rect class="hinge" x="497.0" y="246.0" width="6" height="16.0"/><rect class="hinge" x="497.0" y="192.0" width="6" height="16.0"/><rect class="hinge" x="497.0" y="138.0" width="6" height="16.0"/><rect class="hinge" x="497.0" y="86.0" width="6" height="16.0"/><line class="rod" x1="176.0" y1="72.0" x2="176.0" y2="268.0"/><rect class="hinge" x="172.0" y="150.0" width="8" height="40.0"/><rect class="brk" x="550.0" y="200.0" width="20.0" height="90.0"/><rect class="fl" x="535.0" y="300.0" width="10.0" height="15.0"/><rect class="fs" x="536.5" y="200.0" width="13.0" height="100.0"/><rect class="fs" x="539.0" y="184.0" width="18.0" height="16.0"/><rect class="fl" x="545.0" y="313.0" width="30.0" height="2.0"/><rect class="brk" x="130.0" y="200.0" width="20.0" height="90.0"/><rect class="fl" x="135.0" y="300.0" width="10.0" height="15.0"/><rect class="fs" x="136.5" y="200.0" width="13.0" height="100.0"/><rect class="fs" x="139.0" y="184.0" width="18.0" height="16.0"/><rect class="fl" x="145.0" y="313.0" width="30.0" height="2.0"/><line class="ext" x1="160.0" y1="50.0" x2="160.0" y2="26.0"/><line class="ext" x1="500.0" y1="50.0" x2="500.0" y2="26.0"/><line class="dm" x1="160.0" y1="26.0" x2="500.0" y2="26.0" marker-start="url(#a)" marker-end="url(#a)"/><text class="dt" x="330.0" y="20.0">פתח 1700</text><text class="lb" x="330.0" y="131.0">דלת אחורית, כנף אחת</text><text class="lb" x="330.0" y="183.0">צירים בצד ימין, נפתחת עד ~115°</text><text class="lb" x="330.0" y="350.0">מבט מאחור: ימין הקופסה בצד ימין של השרטוט</text></svg></figure>
-<figure class="wide"><figcaption>תוכנית בסיס <small>מבט מלמעלה, בלי דפנות</small></figcaption><svg viewBox="0 0 810.0 522.0" role="img" aria-label="תוכנית בסיס"><defs><marker id="a" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" class="ah"/></marker></defs><rect class="fb" x="60.0" y="76.0" width="660.0" height="10.0"/><rect class="fb" x="60.0" y="426.0" width="660.0" height="10.0"/><rect class="fb" x="60.0" y="86.0" width="10.0" height="340.0"/><rect class="fb" x="710.0" y="86.0" width="10.0" height="340.0"/><rect class="fc" x="166.0" y="86.0" width="8.0" height="340.0"/><rect class="fc" x="276.0" y="86.0" width="8.0" height="340.0"/><rect class="fc" x="331.0" y="86.0" width="8.0" height="340.0"/><rect class="fc" x="386.0" y="86.0" width="8.0" height="340.0"/><rect class="fc" x="441.0" y="86.0" width="8.0" height="340.0"/><rect class="fc" x="496.0" y="86.0" width="8.0" height="340.0"/><rect class="fc" x="606.0" y="86.0" width="8.0" height="340.0"/><line class="brkl" x1="60.0" y1="76.0" x2="40.0" y2="56.0"/><rect class="fs" x="33.6" y="49.6" width="13.0" height="13.0"/><line class="brkl" x1="720.0" y1="76.0" x2="740.0" y2="56.0"/><rect class="fs" x="733.6" y="49.6" width="13.0" height="13.0"/><line class="brkl" x1="60.0" y1="436.0" x2="40.0" y2="456.0"/><rect class="fs" x="33.6" y="449.6" width="13.0" height="13.0"/><line class="brkl" x1="720.0" y1="436.0" x2="740.0" y2="456.0"/><rect class="fs" x="733.6" y="449.6" width="13.0" height="13.0"/><text class="tag" x="170.0" y="260.0">C</text><text class="tag" x="280.0" y="260.0">C</text><text class="tag" x="335.0" y="260.0">C</text><text class="tag" x="390.0" y="260.0">C</text><text class="tag" x="445.0" y="260.0">C</text><text class="tag" x="500.0" y="260.0">C</text><text class="tag" x="610.0" y="260.0">C</text><text class="tag" x="390.0" y="85.0">A</text><text class="tag" x="65.0" y="260.0">B</text><text class="tag2" x="40.0" y="60.0">J</text><line class="ext" x1="60.0" y1="452.0" x2="60.0" y2="476.0"/><line class="ext" x1="170.0" y1="452.0" x2="170.0" y2="476.0"/><line class="dm2" x1="60.0" y1="476.0" x2="170.0" y2="476.0" marker-start="url(#a)" marker-end="url(#a)"/><text class="dt" x="115.0" y="470.0">550</text><line class="ext" x1="170.0" y1="452.0" x2="170.0" y2="476.0"/><line class="ext" x1="280.0" y1="452.0" x2="280.0" y2="476.0"/><line class="dm2" x1="170.0" y1="476.0" x2="280.0" y2="476.0" marker-start="url(#a)" marker-end="url(#a)"/><text class="dt" x="225.0" y="470.0">550</text><line class="ext" x1="280.0" y1="452.0" x2="280.0" y2="476.0"/><line class="ext" x1="335.0" y1="452.0" x2="335.0" y2="476.0"/><line class="dm2" x1="280.0" y1="476.0" x2="335.0" y2="476.0" marker-start="url(#a)" marker-end="url(#a)"/><text class="dt" x="307.5" y="470.0">275</text><line class="ext" x1="335.0" y1="452.0" x2="335.0" y2="476.0"/><line class="ext" x1="390.0" y1="452.0" x2="390.0" y2="476.0"/><line class="dm2" x1="335.0" y1="476.0" x2="390.0" y2="476.0" marker-start="url(#a)" marker-end="url(#a)"/><text class="dt" x="362.5" y="470.0">275</text><line class="ext" x1="390.0" y1="452.0" x2="390.0" y2="476.0"/><line class="ext" x1="445.0" y1="452.0" x2="445.0" y2="476.0"/><line class="dm2" x1="390.0" y1="476.0" x2="445.0" y2="476.0" marker-start="url(#a)" marker-end="url(#a)"/><text class="dt" x="417.5" y="470.0">275</text><line class="ext" x1="445.0" y1="452.0" x2="445.0" y2="476.0"/><line class="ext" x1="500.0" y1="452.0" x2="500.0" y2="476.0"/><line class="dm2" x1="445.0" y1="476.0" x2="500.0" y2="476.0" marker-start="url(#a)" marker-end="url(#a)"/><text class="dt" x="472.5" y="470.0">275</text><line class="ext" x1="500.0" y1="452.0" x2="500.0" y2="476.0"/><line class="ext" x1="610.0" y1="452.0" x2="610.0" y2="476.0"/><line class="dm2" x1="500.0" y1="476.0" x2="610.0" y2="476.0" marker-start="url(#a)" marker-end="url(#a)"/><text class="dt" x="555.0" y="470.0">550</text><line class="ext" x1="610.0" y1="452.0" x2="610.0" y2="476.0"/><line class="ext" x1="720.0" y1="452.0" x2="720.0" y2="476.0"/><line class="dm2" x1="610.0" y1="476.0" x2="720.0" y2="476.0" marker-start="url(#a)" marker-end="url(#a)"/><text class="dt" x="665.0" y="470.0">550</text><line class="ext" x1="60.0" y1="452.0" x2="60.0" y2="504.0"/><line class="ext" x1="720.0" y1="452.0" x2="720.0" y2="504.0"/><line class="dm" x1="60.0" y1="504.0" x2="720.0" y2="504.0" marker-start="url(#a)" marker-end="url(#a)"/><text class="dt" x="390.0" y="498.0">3300</text><line class="ext" x1="720.0" y1="76.0" x2="756.0" y2="76.0"/><line class="ext" x1="720.0" y1="436.0" x2="756.0" y2="436.0"/><line class="dm" x1="756.0" y1="76.0" x2="756.0" y2="436.0" marker-start="url(#a)" marker-end="url(#a)"/><text class="dt" x="750.0" y="256.0" transform="rotate(-90 750.0 256.0)">1800</text></svg></figure>
-<figure><figcaption>פרט ג׳ק ותושבת פינה <small>אפשרות א׳</small></figcaption><svg viewBox="0 0 872.6 619.2" role="img" aria-label="פרט ג׳ק עם רגל נשלפת"><defs><marker id="a" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" class="ah"/></marker></defs><rect class="fb" x="20.0" y="232.2" width="268.8" height="42.0"/><rect class="fw" x="267.8" y="22.2" width="21.0" height="210.0"/><text class="tag" x="99.8" y="258.2">A</text><text class="tag" x="278.3" y="56.6">D</text><rect class="gus" x="288.8" y="85.2" width="34.4" height="189.0"/><rect class="gus" x="288.8" y="85.2" width="58.8" height="5.0"/><rect class="gus" x="288.8" y="269.2" width="58.8" height="5.0"/><rect class="fs" x="323.2" y="85.2" width="27.3" height="210.0"/><rect class="fs" x="319.9" y="60.0" width="34.0" height="25.2"/><line class="fh" x1="353.9" y1="72.6" x2="444.2" y2="72.6"/><line class="fh" x1="444.2" y1="72.6" x2="444.2" y2="47.4"/><rect class="fl" x="324.9" y="295.2" width="23.9" height="71.4"/><rect class="fl" x="326.4" y="366.6" width="21.0" height="222.6"/><circle class="hole" cx="336.9" cy="383.4" r="3.4"/><circle class="hole" cx="336.9" cy="406.5" r="3.4"/><circle class="hole" cx="336.9" cy="429.6" r="3.4"/><circle class="hole" cx="336.9" cy="452.7" r="3.4"/><circle class="hole" cx="336.9" cy="475.8" r="3.4"/><circle class="hole" cx="336.9" cy="498.9" r="3.4"/><line class="pinl" x1="318.2" y1="333.0" x2="356.0" y2="333.0"/><rect class="fl" x="295.1" y="585.0" width="84.0" height="4.2"/><line class="fr" x1="326.2" y1="484.2" x2="53.6" y2="274.2" stroke-width="16.8"/><rect class="fs" x="322.4" y="473.7" width="29.4" height="21.0"/><line class="trl" x1="293.0" y1="326.7" x2="364.4" y2="326.7"/><line class="ld" x1="343.4" y1="68.4" x2="480.2" y2="51.8"/><circle class="ldc" cx="343.4" cy="68.4" r="2.5"/><text class="co" x="486.2" y="55.8" direction="rtl" style="text-anchor:end">J — ג׳ק ריתוך מרובע, ≥1,000 ק״ג</text><line class="ld" x1="444.2" y1="60.0" x2="480.2" y2="77.0"/><circle class="ldc" cx="444.2" cy="60.0" r="2.5"/><text class="co" x="486.2" y="81.0" direction="rtl" style="text-anchor:end">ידית סיבוב צדדית (או מברגה)</text><line class="ld" x1="309.8" y1="148.2" x2="480.2" y2="127.4"/><circle class="ldc" cx="309.8" cy="148.2" r="2.5"/><text class="co" x="486.2" y="131.4" direction="rtl" style="text-anchor:end">N — תושבת פינה 45°: פלטה 10 מ״מ + 2 מדפים</text><line class="ld" x1="356.0" y1="333.0" x2="480.2" y2="320.6"/><circle class="ldc" cx="356.0" cy="333.0" r="2.5"/><text class="co" x="486.2" y="324.6" direction="rtl" style="text-anchor:end">פין הרגל הנשלפת</text><line class="ld" x1="347.6" y1="412.8" x2="480.2" y2="400.4"/><circle class="ldc" cx="347.6" cy="412.8" r="2.5"/><text class="co" x="486.2" y="404.4" direction="rtl" style="text-anchor:end">רגל נשלפת: מהלך ~350, חורים</text><line class="ld" x1="192.2" y1="389.7" x2="480.2" y2="450.8"/><circle class="ldc" cx="192.2" cy="389.7" r="2.5"/><text class="co" x="486.2" y="454.8" direction="rtl" style="text-anchor:end">S — תומכת נשלפת</text><line class="ld" x1="351.8" y1="463.2" x2="480.2" y2="488.6"/><circle class="ldc" cx="351.8" cy="463.2" r="2.5"/><text class="co" x="486.2" y="492.6" direction="rtl" style="text-anchor:end">קולר לתומכת, M12</text><line class="ld" x1="377.0" y1="582.9" x2="480.2" y2="568.4"/><circle class="ldc" cx="377.0" cy="582.9" r="2.5"/><text class="co" x="486.2" y="572.4" direction="rtl" style="text-anchor:end">פלטת רגל של הג׳ק</text><line class="ld" x1="364.4" y1="326.7" x2="480.2" y2="354.2"/><circle class="ldc" cx="364.4" cy="326.7" r="2.5"/><text class="co" x="486.2" y="358.2" direction="rtl" style="text-anchor:end">קו מקווקו: תחתית הג׳ק בנסיעה, ~125 מתחת לבסיס</text><line class="ext" x1="356.0" y1="274.2" x2="419.0" y2="274.2"/><line class="ext" x1="356.0" y1="589.2" x2="419.0" y2="589.2"/><line class="dm" x1="419.0" y1="274.2" x2="419.0" y2="589.2" marker-start="url(#a)" marker-end="url(#a)"/><text class="dt" x="413.0" y="431.7" transform="rotate(-90 413.0 431.7)">750 (עד ~860)</text><rect class="fb" x="137.6" y="509.4" width="130.0" height="30.0"/><rect class="fb" x="137.6" y="509.4" width="25.0" height="130.0"/><line class="brkl" x1="137.6" y1="509.4" x2="87.6" y2="459.4" style="stroke-width:5"/><rect class="fs" x="71.6" y="443.4" width="32.5" height="32.5"/><text class="lb" x="197.6" y="659.4">מבט מלמעלה: הג׳ק 100 מ״מ החוצה בכל כיוון</text></svg></figure>
-<figure><figcaption>אפשרות ב׳ לרגל <small>רגל עם פין + ג׳ק בקבוק נייד</small></figcaption><svg viewBox="0 0 843.2 574.0" role="img" aria-label="פרט רגל עם פין וג׳ק בקבוק"><defs><marker id="a" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" class="ah"/></marker></defs><rect class="fb" x="20.0" y="187.0" width="268.8" height="42.0"/><rect class="fw" x="267.8" y="-23.0" width="21.0" height="210.0"/><text class="tag" x="99.8" y="213.0">A</text><rect class="fl" x="290.9" y="40.0" width="29.4" height="504.0"/><rect class="fs" x="288.8" y="40.0" width="33.6" height="189.0"/><circle class="hole" cx="305.6" cy="212.2" r="4.4"/><circle class="hole" cx="305.6" cy="243.7" r="4.4"/><circle class="hole" cx="305.6" cy="275.2" r="4.4"/><circle class="hole" cx="305.6" cy="306.7" r="4.4"/><circle class="hole" cx="305.6" cy="338.2" r="4.4"/><circle class="hole" cx="305.6" cy="369.7" r="4.4"/><circle class="hole" cx="305.6" cy="401.2" r="4.4"/><circle class="hole" cx="305.6" cy="432.7" r="4.4"/><circle class="hole" cx="305.6" cy="464.2" r="4.4"/><circle class="hole" cx="305.6" cy="495.7" r="4.4"/><line class="pinl" x1="282.5" y1="212.2" x2="332.9" y2="212.2"/><polygon class="gus" points="288.8,229.0 288.8,292.0 225.8,229.0"/><rect class="gus" x="322.4" y="224.8" width="54.6" height="4.2"/><polygon class="gus" points="322.4,224.8 322.4,182.8 364.4,224.8"/><rect class="fs" x="288.8" y="338.2" width="33.6" height="42.0"/><rect class="gus" x="322.4" y="376.0" width="63.0" height="4.2"/><line class="pinl" x1="282.5" y1="359.2" x2="332.9" y2="359.2"/><rect class="bj" x="332.9" y="296.2" width="42.0" height="75.6"/><rect class="bj" x="347.6" y="229.0" width="12.6" height="67.2"/><rect class="fl" x="263.6" y="540.6" width="84.0" height="3.4"/><line class="ld" x1="351.8" y1="224.8" x2="450.8" y2="199.8"/><circle class="ldc" cx="351.8" cy="224.8" r="2.5"/><text class="co" x="456.8" y="203.8" direction="rtl" style="text-anchor:end">אוזן הרמה, פח 10 מ״מ על השרוול</text><line class="ld" x1="332.9" y1="212.2" x2="450.8" y2="166.2"/><circle class="ldc" cx="332.9" cy="212.2" r="2.5"/><text class="co" x="456.8" y="170.2" direction="rtl" style="text-anchor:end">פין ראשי Ø20</text><line class="ld" x1="368.6" y1="271.0" x2="450.8" y2="267.0"/><circle class="ldc" cx="368.6" cy="271.0" r="2.5"/><text class="co" x="456.8" y="271.0" direction="rtl" style="text-anchor:end">ג׳ק בקבוק 2–3 טון</text><line class="ld" x1="364.4" y1="373.9" x2="450.8" y2="363.6"/><circle class="ldc" cx="364.4" cy="373.9" r="2.5"/><text class="co" x="456.8" y="367.6" direction="rtl" style="text-anchor:end">מדף נשלף, ננעל בפין בחורי הרגל</text><line class="ld" x1="320.3" y1="439.0" x2="450.8" y2="426.6"/><circle class="ldc" cx="320.3" cy="439.0" r="2.5"/><text class="co" x="456.8" y="430.6" direction="rtl" style="text-anchor:end">רגל SHS 70×70×4, חורי Ø21 כל 75</text></svg></figure>
-</div>
-
-<h2 id="cut">רשימת חיתוך</h2>
-<p>פלדה ST37 (S235). המשקלים מחושבים לפי שטח החתך. כדאי להוסיף כ-10% לפחת.</p>
-<table class="stack" style="width:100%;border-collapse:collapse">
-<thead><tr><th>סימון</th><th>חלק</th><th>פרופיל</th><th>אורך (מ״מ)</th><th>כמות</th><th>ק״ג</th><th>הערה</th></tr></thead>
-<tbody><tr><td><b>A</b></td><td>קורת בסיס אורכית</td><td>RHS 100×60×5</td><td>3300</td><td>2</td><td>77.7</td><td>גובה 100 אנכי</td></tr><tr><td><b>B</b></td><td>קורת בסיס קצה</td><td>RHS 100×50×4</td><td>1680</td><td>2</td><td>30.0</td><td>B אחורית נושאת את ציר הדלת</td></tr><tr><td><b>C</b></td><td>קורת רוחב רצפה</td><td>RHS 80×40×2</td><td>1680</td><td>7</td><td>42.8</td><td>כל 550, ועוד 2 מתחת למיכל</td></tr><tr><td><b>D</b></td><td>עמוד פינה</td><td>SHS 50×50×4</td><td>1050</td><td>4</td><td>24.3</td><td>דופן עבה: 3 פינות פתוחות</td></tr><tr><td><b>E</b></td><td>עמוד ביניים, דופן ימין</td><td>SHS 40×40×2</td><td>1050</td><td>2</td><td>5.0</td><td>ב-1100 וב-2200</td></tr><tr><td><b>F</b></td><td>עמוד ביניים, קצה קדמי</td><td>SHS 40×40×2</td><td>1050</td><td>1</td><td>2.5</td><td>במרכז</td></tr><tr><td><b>G</b></td><td>מסגרת עליונה, דופן ימין</td><td>SHS 50×50×2</td><td>3300</td><td>1</td><td>9.9</td><td></td></tr><tr><td><b>Gd</b></td><td>משקוף דלתות, דופן שמאל</td><td>RHS 100×50×3</td><td>3300</td><td>1</td><td>22.4</td><td>100 אנכי, מגשר על כל הפתח</td></tr><tr><td><b>H</b></td><td>מסגרת עליונה, קצה קדמי</td><td>SHS 50×50×2</td><td>1700</td><td>1</td><td>5.1</td><td></td></tr><tr><td><b>Hr</b></td><td>משקוף דלת אחורית</td><td>RHS 100×50×3</td><td>1700</td><td>1</td><td>11.5</td><td>100 אנכי</td></tr><tr><td><b>J</b></td><td>קורת רוחב עליונה</td><td>SHS 40×40×2</td><td>1700</td><td>2</td><td>8.1</td><td>ב-1100 וב-2200</td></tr><tr><td><b>K</b></td><td>אלכסון דופן ימין</td><td>SHS 40×40×2</td><td>1500</td><td>2</td><td>7.2</td><td>נשאר: הדופן החזקה</td></tr><tr><td><b>M</b></td><td>אלכסון קצה קדמי</td><td>SHS 40×40×2</td><td>1370</td><td>2</td><td>6.5</td><td>נשאר</td></tr><tr><td><b>Dd</b></td><td>עמוד חוצץ, דופן שמאל</td><td>SHS 50×50×3</td><td>1000</td><td>1</td><td>4.4</td><td>ב-2,200: ⅔ מזווה | ⅓ שולחנות</td></tr><tr><td><b>T</b></td><td>קורת גיבוי לציר השולחן</td><td>SHS 40×40×2</td><td>1025</td><td>1</td><td>2.4</td><td>בגובה 250, בדופן הקבועה</td></tr><tr><td><b>Kf</b></td><td>אלכסון בדופן הקבועה</td><td>SHS 40×40×2</td><td>1450</td><td>1</td><td>3.5</td><td>מהפינה האחורית לעמוד החוצץ</td></tr><tr><td><b>Q</b></td><td>מסגרת כנף מזווה + אלכסון פנימי</td><td>SHS 30×30×2</td><td>5560</td><td>2</td><td>19.6</td><td>כנף ~1,060×990</td></tr><tr><td><b>Qr</b></td><td>מסגרת דלת אחורית + אלכסון</td><td>SHS 30×30×2</td><td>7330</td><td>1</td><td>12.9</td><td>~1,690×990, צירים בצד ימין</td></tr><tr><td><b>S</b></td><td>תומכת רגל נשלפת</td><td>SHS 40×40×2</td><td>1000</td><td>8</td><td>19.1</td><td>קולר עם בורג M12 על הרגל</td></tr><tr><td><b>N</b></td><td>תושבת פינה לג׳ק: פלטה 150×450 + 2 מדפים 200×200</td><td>פח 10 מ״מ</td><td>—</td><td>4</td><td>46.3</td><td>ב-45° מהפינה, מרותכת ל-A, B ו-D</td></tr><tr><td><b>P</b></td><td>פלטת הרמה 150×150</td><td>פח 8 מ״מ</td><td>—</td><td>4</td><td>5.7</td><td>מתחת לפינת הבסיס, לג׳ק חירום</td></tr><tr><td><b>W</b></td><td>גאסט פינה 200×200</td><td>פח 6 מ״מ</td><td>—</td><td>12</td><td>11.3</td><td>למעלה ולמטה בכל עמוד בפינה פתוחה</td></tr><tr><td><b>X</b></td><td>אלכסון X בגג</td><td>פס 40×5</td><td>2030</td><td>6</td><td>19.1</td><td>X בכל אחד מ-3 שדות הגג</td></tr><tr><td><b>J</b></td><td>ג׳ק ריתוך מרובע עם רגל נשלפת (קנוי)</td><td>צינור 57–65 מ״מ</td><td>—</td><td>4</td><td>לפי יצרן</td><td>כושר הרמה ≥ 1,000 ק״ג לג׳ק</td></tr><tr><td><b>Z</b></td><td>ציר דלת כבד מנירוסטה (קנוי)</td><td>—</td><td>—</td><td>12</td><td>לפי יצרן</td><td>4 לכל כנף מזווה, 4 לדלת האחורית</td></tr><tr><td><b>Y</b></td><td>מנעול מוט לדלת משאית (קנוי)</td><td>—</td><td>—</td><td>3</td><td>לפי יצרן</td><td>לכל כנף מזווה ולדלת האחורית</td></tr><tr><td><b>Ys</b></td><td>מעצור דלת ב-90° (קנוי)</td><td>—</td><td>—</td><td>1</td><td>לפי יצרן</td><td>נועל את כנף המזווה הימנית כשהשולחן פתוח</td></tr><tr><td><b>Yh</b></td><td>וו החזקה לדלת פתוחה (קנוי)</td><td>—</td><td>—</td><td>2</td><td>לפי יצרן</td><td>לכנף השמאלית ולדלת האחורית</td></tr><tr><td><b>Pt</b></td><td>משטח שולחן: דיקט 18 מ״מ + פורמייקה</td><td>—</td><td>—</td><td>2</td><td>לפי יצרן</td><td>~950×450 על הדופן, ~570×420 על הדלת</td></tr><tr><td><b>Lt</b></td><td>סגר נעילה לשולחן מקופל (קנוי)</td><td>—</td><td>—</td><td>4</td><td>לפי יצרן</td><td>מחזיק את השולחנות מקופלים בנסיעה</td></tr><tr><td><b>Bt</b></td><td>זרוע מתקפלת לשולחן ≥ 60 ק״ג (קנוי)</td><td>—</td><td>—</td><td>4</td><td>לפי יצרן</td><td>2 לכל שולחן</td></tr></tbody>
-<tfoot><tr><td></td><td colspan="4"><b>סה״כ פלדה</b></td><td><b>~397</b></td><td></td></tr></tfoot>
-</table>
-
-<h2 id="strength">בדיקת חוזק: מלאה, על 4 רגליים</h2>
-<p>עומס כולל כ-1597 ק״ג. בחישוב השמרני כל קורת בסיס אורכית נושאת את הצד שלה לבד, על מפתח של 3.3 מ׳. המיכל נחשב עומס מרוכז באמצע הצד הימני.</p>
-<table style="width:100%;border-collapse:collapse" class="stack">
-<thead><tr><th>רכיב</th><th>בדיקה</th><th>תוצאה</th><th>מסקנה</th></tr></thead>
-<tbody>
-<tr><td>קורה A ימין, עם המיכל</td><td>כפיפה / שקיעה</td><td>125 MPa / ~12 מ״מ</td><td>מקדם ביטחון 1.9 בלי עזרת הדופן. האלכסונים בדופן הימנית מחזקים עוד הרבה</td></tr>
-<tr><td>קורה A שמאל, צד הדלתות</td><td>כפיפה</td><td>68 MPa</td><td>מקדם ביטחון 3.5</td></tr>
-<tr><td>קורות C מתחת למיכל</td><td>חמישית מהמיכל לכל קורה</td><td>25 MPa</td><td>תקין</td></tr>
-<tr><td>קורת C רגילה</td><td>200 ק״ג מרוכזים באמצע</td><td>85 MPa</td><td>מקדם ביטחון 2.8</td></tr>
-<tr><td>עמידות לעיוות</td><td>בלי אלכסונים בצד ובגב</td><td>—</td><td>דופן ימין וקצה קדמי עם אלכסונים, X בגג, רצפה מוברגת וגאסטים בפינות</td></tr>
-<tr><td>ג׳ק בצד הימני</td><td>עומס לג׳ק</td><td>~469 ק״ג</td><td>מתחת למחצית מכושר של 1,000 ק״ג</td></tr>
-</tbody></table>
-
-<h2 id="open">מה צריך למדוד ולהחליט</h2>
-<ul>
-<li><b>העגלה:</b> המשקל הכולל המותר ברישיון, רוחב כולל כנפיים (פחות מ-1,850 מ״מ כדי לצאת בין הג׳קים), גובה המשטח ומיקום הסרנים.</li>
-<li><b>מיכל המים:</b> הדגם והמידות המדויקות.</li>
-<li><b>חומר הדפנות והגג.</b></li>
-<li><b>השולחנות:</b> לאשר את המידות ואת הגובה (כ-90 ס״מ). האם המזווה קדימה והדופן הקבועה מאחור?</li>
-<li><b>הציוד:</b> מה האורך של הפריט הכי ארוך? אם הוא ארוך מ-1,700 מ״מ, הוא נכנס רק לאורך הקופסה, דרך הדלת האחורית.</li>
-</ul>
-
-<h2 id="build">ייצור</h2>
-<ul>
-<li>להניח את הבסיס על משטח ישר, לבדוק אלכסונים שווים, לרתך בנקודות ורק אחר כך לרתך מלא.</li>
-<li>בזמן הריתוך מבריגים פס זמני באלכסון על פני כל פתח. מסירים אותו רק אחרי שה-X בגג, הרצפה והחיפוי מחוברים, אחרת השלד יתעוות.</li>
-<li>תושבות הג׳קים מרותכות ריתוך מלא לקורות הבסיס ולעמוד הפינה. הג׳ק מרותך לתושבת לפי הוראות היצרן, וידית הסיבוב פונה החוצה.</li>
-<li>צבע יסוד נגד חלודה וצבע עליון, או גלוון באמבט.</li>
-</ul>
-<p class="lb" style="text-align:start;padding:20px 0 40px">זה תכנון ראשוני על סמך הנחות. המידות, הפרופילים והמשקלים צריכים לעבור אישור של מסגר או מהנדס לפני ייצור. אסור להיכנס מתחת לקופסה כשהיא מורמת או עומדת על הרגליים.</p>
 </main>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<noscript><p class="wrap">העמוד צריך JavaScript. אפשר לקרוא את המסמכים ישירות: <a href="../docs/requirements.md">דרישות</a>, <a href="../docs/design.md">תכנון</a>.</p></noscript>
+
+<script src="https://cdn.jsdelivr.net/npm/marked@18.4.2/lib/marked.umd.js" integrity="sha384-QvXNYvhpa+lukFijvdYPjJP+Qm5GmSdn1bMcP3nmWpGuIacZRn49EQA41RxKqYFT" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.5.2/dist/purify.min.js" integrity="sha384-Zde7GXYEqivtf6MDEdlJYlSvFw8HvMuFNe97MxA/ZaALvsMNSB/+vUheqcIZyTlL" crossorigin="anonymous"></script>
+<script>
+// ניווט והצגת המסמכים. כתובות: #model, #requirements, #design, ולפרק מסוים: #design/5.2
+{
+const ROOT = new URL('../', location.href.split('#')[0]);   // שורש המאגר, יחסית ל-site/
+const DOCS = {
+  requirements: { title: 'אפיון דרישות', path: 'docs/requirements.md' },
+  design: { title: 'מסמך תכנון', path: 'docs/design.md' }
+};
+const SITE = 'קופסת ציוד לעגלה';
+const el = id => document.getElementById(id);
+const viewModel = el('viewModel'), viewDoc = el('viewDoc'), md = el('md'), toc = el('toc'), tocNav = toc.querySelector('nav');
+const cache = {};
+let shown = null;
+
+// נתיב במאגר → קישור בתוך האתר, או null אם זה לא מסמך שמוצג כאן
+function routeFor(path) {
+  const key = Object.keys(DOCS).find(k => DOCS[k].path === path);
+  return key ? '#' + key : path === 'site/index.html' ? '#model' : null;
+}
+
+function render(key, text) {
+  const base = new URL(DOCS[key].path, ROOT);
+  const box = document.createElement('template');
+  box.innerHTML = DOMPurify.sanitize(marked.parse(text));
+  const root = box.content;
+
+  // נתיבים יחסיים במסמך הם יחסית לקובץ ה-md, לא לעמוד הזה
+  root.querySelectorAll('img[src]').forEach(i => { i.src = new URL(i.getAttribute('src'), base); i.loading = 'lazy'; });
+  root.querySelectorAll('a[href]').forEach(a => {
+    const h = a.getAttribute('href');
+    if (h.startsWith('#')) return;
+    const u = new URL(h, base);
+    const r = u.href.startsWith(ROOT.href) && routeFor(decodeURI(u.pathname).slice(decodeURI(ROOT.pathname).length));
+    if (r) a.href = r; else { a.href = u; a.target = '_blank'; a.rel = 'noopener'; }
+  });
+  // שמות קבצים שמוזכרים כקוד הופכים לקישורים
+  root.querySelectorAll('code').forEach(c => {
+    if (c.closest('pre, a')) return;
+    const t = c.textContent, path = /^[\w-]+\.md$/.test(t) ? 'docs/' + t : t;
+    const r = routeFor(path), img = /^docs\/assets\/[\w.-]+$/.test(path);
+    if (!r && !img || r === '#' + key) return;
+    const a = document.createElement('a');
+    a.href = r || new URL(path, ROOT);
+    if (img) { a.target = '_blank'; a.rel = 'noopener'; }
+    c.replaceWith(a); a.append(c);
+  });
+  root.querySelectorAll('table').forEach(t => {
+    const head = t.tHead;
+    if (head && !head.textContent.trim()) head.remove();
+    const w = document.createElement('div');
+    w.className = 'tw' + (t.rows[0] && t.rows[0].cells.length > 3 ? ' wide' : '');
+    w.tabIndex = 0;                                           // גלילה הצידה גם מהמקלדת
+    t.replaceWith(w); w.append(t);
+  });
+  // עוגנים: מספר הפרק אם יש, אחרת הטקסט
+  const used = new Set(), links = document.createDocumentFragment();
+  root.querySelectorAll('h2, h3').forEach(h => {
+    const t = h.textContent.trim(), n = t.match(/^(\d+(?:\.\d+)*)\.?\s/);
+    const s = n ? n[1] : t.replace(/[^\p{L}\p{N}.]+/gu, '-').replace(/^-+|-+$/g, '');
+    let id = s; for (let i = 2; used.has(id); i++) id = s + '-' + i;
+    used.add(id); h.id = key + '/' + id;
+    if (h.tagName === 'H2') { const a = document.createElement('a'); a.href = '#' + h.id; a.textContent = t; links.append(a); }
+  });
+  return { body: root, links };
+}
+
+function message(text, retry) {
+  const p = document.createElement('p'); p.className = 'msg'; p.textContent = text;
+  if (retry) { const a = document.createElement('a'); a.href = retry; a.textContent = 'לפתיחת הקובץ עצמו'; p.append(' ', a); }
+  md.replaceChildren(p); tocNav.replaceChildren(); toc.hidden = true;
+}
+
+async function load(key) {
+  const url = new URL(DOCS[key].path, ROOT);
+  if (location.protocol === 'file:') throw new Error('המסמכים לא נטענים כשפותחים את הקובץ ישירות. מריצים python3 -m http.server בתיקיית הפרויקט ופותחים את localhost:8000/site/.');
+  if (!window.marked || !window.DOMPurify) throw new Error('לא הצלחנו לטעון את הספריות שמציגות את המסמך. בדקו את החיבור לאינטרנט ורעננו את הדף.');
+  let r;
+  try { r = await fetch(url, { cache: 'no-cache' }); } catch { throw new Error('לא הצלחנו לטעון את המסמך. בדקו את החיבור לאינטרנט ורעננו את הדף.'); }
+  if (!r.ok) throw new Error('המסמך לא נמצא בשרת (שגיאה ' + r.status + ').');
+  return r.text();
+}
+
+async function route() {
+  let hash = location.hash.slice(1);
+  try { hash = decodeURIComponent(hash); } catch { /* כתובת פגומה: נשארים עם הטקסט כמו שהוא */ }
+  const key = hash.split('/')[0], doc = Object.hasOwn(DOCS, key) ? DOCS[key] : null;
+  const changed = shown !== (doc ? key : 'model');
+  shown = doc ? key : 'model';
+  viewModel.hidden = !!doc; viewDoc.hidden = !doc;
+  document.querySelectorAll('.tabs a').forEach(a => {
+    if (a.hash === '#' + shown) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+  });
+  document.title = doc ? doc.title + ' · ' + SITE : SITE;
+  if (!doc) { if (changed) scrollTo(0, 0); return; }
+  if (changed) {
+    message('טוען את המסמך…');
+    try {
+      cache[key] ??= await load(key);
+      if (shown !== key) return;                              // המשתמש עבר ללשונית אחרת בזמן הטעינה
+      const out = render(key, cache[key]);
+      md.replaceChildren(out.body); tocNav.replaceChildren(out.links); toc.hidden = false;
+    } catch (e) {
+      if (shown === key) message(e.message, new URL(doc.path, ROOT).href);
+      console.error(e); return;
+    }
+  }
+  let now = location.hash.slice(1);
+  try { now = decodeURIComponent(now); } catch { /* כנ״ל */ }
+  const target = now.includes('/') && document.getElementById(now);
+  if (target) target.scrollIntoView(); else scrollTo(0, 0);
+}
+
+const wide = matchMedia('(min-width:901px)');
+const syncToc = () => { toc.open = wide.matches; };
+wide.addEventListener('change', syncToc); syncToc();
+tocNav.addEventListener('click', e => { if (e.target.closest('a') && !wide.matches) toc.open = false; });
+history.scrollRestoration = 'manual';
+addEventListener('hashchange', route);
+route();
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -771,7 +748,7 @@ function start() {
       st.tg = a.tg.map((v, i) => v + (b.tg[i] - v) * k);
       if (camAnim.k >= 1) camAnim = null;
     }
-    apply(); placeCam(); R.render(S, cam);
+    if (stage.clientWidth) { apply(); placeCam(); R.render(S, cam); }   // לא מציירים כשלשונית אחרת פתוחה
     requestAnimationFrame(loop);
   }
   function boot(data) {
