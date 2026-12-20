@@ -60,6 +60,7 @@ a{color:var(--pr)}
 .dim{color:var(--mut);font-size:15px;margin:0}
 .old{background:var(--pan);border-bottom:1px solid var(--ln)}
 .old p{margin-block:0;padding-block:10px;font-size:15px}
+.warn{padding-bottom:10px;font-size:15px;color:var(--cr)}.warn ul,#load ul{margin:4px 0;padding-inline-start:1.2em;text-align:start}
 @media(max-width:640px){
 #stat,.hud .sep{display:none}
 .stage{height:68vh;height:68svh}
@@ -141,7 +142,7 @@ a{color:var(--pr)}
 
 <main>
 <div id="viewModel">
-<div class="old"><p class="wrap">ההדמיה מציגה את התכנון הקודם (3,300 × 1,800 × 1,200 מ״מ). המידות והפרטים העדכניים נמצאים ב<a href="#design">מסמך התכנון</a>.</p></div>
+<div class="old" id="modelInfo" hidden><p class="wrap">ההדמיה נבנית מהמידות שב<a href="#design">מסמך התכנון</a>: <span id="modelSize"></span>.</p></div>
 <section class="stage" id="stage">
 <canvas id="cv" aria-label="מודל תלת-ממדי של קופסת הציוד על העגלה"></canvas>
 <div id="load">טוען את המודל…</div>
@@ -184,7 +185,7 @@ a{color:var(--pr)}
 </div>
 <div>
 <h2>איך משתמשים</h2>
-<p class="dim">גוררים כדי לסובב, גלגלת או צביטה להגדלה, ו-Shift או לחצן ימני להזזה. הכפתורים למטה פותחים וסוגרים דלתות, ו„על הרגליים״ מראה את הקופסה יורדת מהעגלה. העגלה במודל היא עגלה שטוחה טיפוסית עם שני סרנים, והציוד בפנים הוא להמחשה.</p>
+<p class="dim">גוררים כדי לסובב, גלגלת או צביטה להגדלה, ו-Shift או לחצן ימני להזזה. הכפתורים למטה פותחים וסוגרים דלתות, ו„על הרגליים״ מראה את הקופסה יורדת מהעגלה. הציוד בפנים ומבנה העגלה הם להמחשה.</p>
 </div>
 </section>
 </div>
@@ -290,6 +291,8 @@ const openTalk = (() => {
   };
 })();
 
+let loadDoc;   // מחזיר את תוכן המסמך. משמש גם את ההדמיה
+
 // ניווט והצגת המסמכים. כתובות: #model, #requirements, #design, ולפרק מסוים: #design/5.2
 {
 const ROOT = new URL('../', location.href.split('#')[0]);   // שורש המאגר, יחסית ל-site/
@@ -306,7 +309,7 @@ let shown = null;
 // נתיב במאגר → קישור בתוך האתר, או null אם זה לא מסמך שמוצג כאן
 function routeFor(path) {
   const key = Object.keys(DOCS).find(k => DOCS[k].path === path);
-  return key ? '#' + key : path === 'site/index.html' ? '#model' : null;
+  return key ? '#' + key : path === 'index.html' || path === 'site/index.html' ? '#model' : null;
 }
 
 function render(key, text) {
@@ -361,15 +364,16 @@ function message(text, retry) {
   md.replaceChildren(p); tocNav.replaceChildren(); toc.hidden = true;
 }
 
-async function load(key) {
+async function fetchDoc(key) {
   const url = new URL(DOCS[key].path, ROOT);
   if (location.protocol === 'file:') throw new Error('המסמכים לא נטענים כשפותחים את הקובץ ישירות. מריצים python3 -m http.server בתיקיית הפרויקט ופותחים את localhost:8000/site/.');
-  if (!window.marked || !window.DOMPurify) throw new Error('לא הצלחנו לטעון את הספריות שמציגות את המסמך. בדקו את החיבור לאינטרנט ורעננו את הדף.');
   let r;
   try { r = await fetch(url, { cache: 'no-cache' }); } catch { throw new Error('לא הצלחנו לטעון את המסמך. בדקו את החיבור לאינטרנט ורעננו את הדף.'); }
   if (!r.ok) throw new Error('המסמך לא נמצא בשרת (שגיאה ' + r.status + ').');
   return r.text();
 }
+
+loadDoc = key => cache[key] ??= fetchDoc(key).catch(e => { delete cache[key]; throw e; });
 
 async function route() {
   let hash = location.hash.slice(1);
@@ -387,9 +391,10 @@ async function route() {
   if (changed) {
     message('טוען את המסמך…');
     try {
-      cache[key] ??= await load(key);
+      const text = await loadDoc(key);
       if (shown !== key) return;                              // המשתמש עבר ללשונית אחרת בזמן הטעינה
-      const out = render(key, cache[key]);
+      if (!window.marked || !window.DOMPurify) throw new Error('לא הצלחנו לטעון את הספריות שמציגות את המסמך. בדקו את החיבור לאינטרנט ורעננו את הדף.');
+      const out = render(key, text);
       md.replaceChildren(out.body); tocNav.replaceChildren(out.links); toc.hidden = false;
     } catch (e) {
       if (shown === key) message(e.message, new URL(doc.path, ROOT).href);
@@ -411,15 +416,28 @@ addEventListener('hashchange', route);
 route();
 }
 </script>
+<script src="spec.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
 const loadEl = $('load');
 if (!window.THREE) { loadEl.textContent = 'לא הצלחנו לטעון את מנוע התלת-ממד. נסו לרענן את הדף.'; }
-else { try { start(); } catch (e) { loadEl.textContent = 'שגיאה בטעינת המודל: ' + e.message; console.error(e); } }
+else loadDoc('design').then(text => {
+  const spec = readSpec(text), info = $('modelInfo');
+  const list = (title, items) => { const ul = document.createElement('ul'); ul.append(...items.map(i => { const li = document.createElement('li'); li.textContent = i; return li; })); return [title, ul]; };
+  if (spec.errors.length) {
+    const d = document.createElement('div'); d.append(...list('אי אפשר לבנות את ההדמיה מהנתונים שבמסמך התכנון:', spec.errors));
+    loadEl.replaceChildren(d); return;
+  }
+  const n = k => spec.mm[k].toLocaleString('en-US');
+  $('modelSize').textContent = n('box.length') + ' × ' + n('box.width') + ' × ' + n('box.height') + ' מ״מ';
+  if (spec.notes.length) { const d = document.createElement('div'); d.className = 'wrap warn'; d.append(...list('ההדמיה לא מציגה את כל מה שבמסמך:', spec.notes)); info.append(d); }
+  info.hidden = false;
+  start(spec);
+}).catch(e => { loadEl.textContent = 'ההדמיה לא נטענה. ' + e.message; console.error(e); });
 
-function start() {
+function start(spec) {
   const T = THREE, V3 = (x, y, z) => new T.Vector3(x, y, z);
   const stage = $('stage'), cv = $('cv');
   const R = new T.WebGLRenderer({ canvas: cv, antialias: true, alpha: true });
@@ -526,58 +544,82 @@ function start() {
   ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; S.add(ground);
 
   // =============== BOX (local: x length front→rear, y up from base bottom, z right(0)→left(W)) ===============
-  const L = 3.3, W = 1.8, H = 1.2, BED = 0.65, YF = 0.118;
+  // כל המידות מגיעות מ-design.md דרך spec.js: v = טבלת נתוני ההדמיה (במטרים), q = רשימת החיתוך
+  const v = spec.v, q = spec.marks;
+  const L = v['box.length'], W = v['box.width'], H = v['box.height'], BED = v['trailer.deck_height'];
+  const BH = q.A.a, YF = BH + 0.012, PO = q.D.a;                         // base height, floor top, open-corner post
+  const XD = v['pantry.divider'], XD0 = XD - q.Dd.a / 2, XD1 = XD + q.Dd.a / 2;
+  const YL = H - q.Gd.a, YR = H - q.Hr.a;                               // underside of left / rear headers
+  const even = (n, len) => Array.from({ length: n }, (_, i) => len * (i + 1) / (n + 1));
   const box = new T.Group(); S.add(box);
 
   // ---- frame ----
   const gF = new T.Group(); box.add(gF);
-  bx(gF, mFrame, 0, L, 0, 0.1, 0, 0.06); bx(gF, mFrame, 0, L, 0, 0.1, W - 0.06, W);
-  bx(gF, mFrame, 0, 0.05, 0, 0.1, 0.06, W - 0.06); bx(gF, mFrame, L - 0.05, L, 0, 0.1, 0.06, W - 0.06);
-  [0.55, 1.1, 1.375, 1.65, 1.925, 2.2, 2.75].forEach(x => bx(gF, mFrame, x - 0.02, x + 0.02, 0.02, 0.1, 0.06, W - 0.06));
-  [[0, 0], [L - 0.05, 0], [0, W - 0.05], [L - 0.05, W - 0.05]].forEach(([x, z]) => bx(gF, mFrame, x, x + 0.05, 0.1, H - 0.05, z, z + 0.05));
-  [1.1, 2.2].forEach(x => bx(gF, mFrame, x - 0.02, x + 0.02, 0.1, H - 0.05, 0.005, 0.045));      // right wall posts
-  bx(gF, mFrame, 0.005, 0.045, 0.1, H - 0.05, W / 2 - 0.02, W / 2 + 0.02);                     // front mid post
-  bx(gF, mFrame, 2.175, 2.225, 0.1, H - 0.1, W - 0.05, W);                                    // left divider post (2/3 | 1/3)
-  bx(gF, mFrame, 2.225, L - 0.05, 0.21, 0.25, W - 0.04, W);                                   // table hinge backing rail
-  beam(gF, mFrame, V3(L - 0.05, 0.1, W - 0.025), V3(2.225, H - 0.1, W - 0.025), 0.04);       // diagonal in the fixed 1/3 wall
-  bx(gF, mFrame, 0, L, H - 0.05, H, 0, 0.05);                                                 // right top rail
-  bx(gF, mFrame, 0, L, H - 0.1, H, W - 0.05, W);                                              // left header 100
-  bx(gF, mFrame, 0, 0.05, H - 0.05, H, 0.05, W - 0.05);                                       // front top
-  bx(gF, mFrame, L - 0.05, L, H - 0.1, H, 0.05, W - 0.05);                                    // rear header 100
-  [1.1, 2.2].forEach(x => bx(gF, mFrame, x - 0.02, x + 0.02, H - 0.045, H - 0.005, 0.05, W - 0.05));
-  beam(gF, mFrame, V3(0.05, 0.1, 0.025), V3(1.08, H - 0.05, 0.025), 0.04);                   // right wall diagonals
-  beam(gF, mFrame, V3(L - 0.05, 0.1, 0.025), V3(2.22, H - 0.05, 0.025), 0.04);
-  beam(gF, mFrame, V3(0.025, 0.1, 0.06), V3(0.025, H - 0.05, W / 2 - 0.02), 0.04);           // front end diagonals
-  beam(gF, mFrame, V3(0.025, 0.1, W - 0.06), V3(0.025, H - 0.05, W / 2 + 0.02), 0.04);
-  [[0, 1.1], [1.1, 2.2], [2.2, L]].forEach(([a, b]) => {                                     // roof X, flat bar 40x5
-    beam(gF, mFrame, V3(a + 0.03, H + 0.003, 0.03), V3(b - 0.03, H + 0.003, W - 0.03), 0.005, 0.04);
-    beam(gF, mFrame, V3(a + 0.03, H + 0.003, W - 0.03), V3(b - 0.03, H + 0.003, 0.03), 0.005, 0.04);
-  });
-  // corner gussets at open corners (left & rear)
-  [[0.05, W - 0.05, 1, -1], [L - 0.05, W - 0.05, -1, -1], [L - 0.05, 0.05, -1, 1]].forEach(([x, z, sx, sz]) => {
-    [0.1, H - 0.1].forEach((y, k) => beam(gF, mFrame, V3(x, y + (k ? -0.09 : 0.09), z), V3(x + sx * 0.1, y, z), 0.006, 0.02));
+  const ab = q.A.b, bb = q.B.b;
+  bx(gF, mFrame, 0, L, 0, BH, 0, ab); bx(gF, mFrame, 0, L, 0, BH, W - ab, W);
+  bx(gF, mFrame, 0, bb, 0, BH, ab, W - ab); bx(gF, mFrame, L - bb, L, 0, BH, ab, W - ab);
+  even(q.C.n, L).forEach(x => bx(gF, mFrame, x - q.C.b / 2, x + q.C.b / 2, BH - q.C.a, BH, ab, W - ab));
+  const d2 = q.D2.a;
+  bx(gF, mFrame, 0, d2, BH, H - q.G.a, 0, d2);                                                // front-right post
+  bx(gF, mFrame, 0, PO, BH, YL, W - PO, W); bx(gF, mFrame, L - PO, L, BH, YL, W - PO, W);      // left posts
+  bx(gF, mFrame, L - PO, L, BH, YR, 0, PO);                                                   // rear-right post
+  bx(gF, mFrame, XD0, XD1, BH, YL, W - q.Dd.b, W);                                            // pantry divider
+  const eX = even(q.E.n, L), fZ = even(q.F.n, W);
+  eX.forEach(x => bx(gF, mFrame, x - q.E.a / 2, x + q.E.a / 2, BH, H - q.G.a, 0.002, q.E.b));
+  fZ.forEach(z => bx(gF, mFrame, 0.002, q.F.b, BH, H - q.H.a, z - q.F.a / 2, z + q.F.a / 2));
+  const HY = v['tables.hinge_height'], ym = (BH + H) / 2;
+  bx(gF, mFrame, XD1, L - PO, HY - q.T.a / 2, HY + q.T.a / 2, W - q.T.b, W - 0.002);           // table hinge backing
+  bx(gF, mFrame, 0.004, L - 0.004, ym, ym + q.Gi.a, 0.004, q.Gi.b);                           // mid belts
+  bx(gF, mFrame, 0.004, q.Gf.b, ym, ym + q.Gf.a, 0.004, W - PO);
+  bx(gF, mFrame, XD1, L - PO, ym, ym + q.Gk.a, W - q.Gk.b, W - 0.004);
+  beam(gF, mFrame, V3(L - PO, BH, W - 0.025), V3(XD1, YL, W - 0.025), q.Kf.a);                // diagonal in the fixed wall
+  bx(gF, mFrame, 0, L, H - q.G.a, H, 0, q.G.b);                                               // top frame
+  bx(gF, mFrame, 0, L, YL, H, W - q.Gd.b, W);
+  bx(gF, mFrame, 0, q.H.b, H - q.H.a, H, q.G.b, W - q.Gd.b);
+  bx(gF, mFrame, L - q.Hr.b, L, YR, H, q.G.b, W - q.Gd.b);
+  even(q.R.n, L).forEach(x => bx(gF, mFrame, x - q.R.b / 2, x + q.R.b / 2, H - q.R.a - 0.002, H - 0.002, q.G.b, W - q.Gd.b));
+  const kf = eX.length ? eX[0] : L, kr = eX.length ? eX[eX.length - 1] : 0;                    // right wall diagonals
+  beam(gF, mFrame, V3(d2, BH, 0.025), V3(kf, H - q.G.a, 0.025), q.K.a, q.K.b * 0.9);
+  beam(gF, mFrame, V3(L - PO, BH, 0.025), V3(kr, H - q.G.a, 0.025), q.K.a, q.K.b * 0.9);
+  beam(gF, mFrame, V3(0.025, BH, d2), V3(0.025, H - q.H.a, W / 2), q.M.a, q.M.b * 0.9);        // front diagonals
+  beam(gF, mFrame, V3(0.025, BH, W - PO), V3(0.025, H - q.H.a, W / 2), q.M.a, q.M.b * 0.9);
+  const bays = Math.max(1, Math.round(q.X.n / 2));                                            // roof X, flat bar
+  for (let i = 0; i < bays; i++) {
+    const a = L * i / bays + 0.03, b = L * (i + 1) / bays - 0.03;
+    beam(gF, mFrame, V3(a, H + 0.002, 0.03), V3(b, H + 0.002, W - 0.03), q.X.b, q.X.a);
+    beam(gF, mFrame, V3(a, H + 0.002, W - 0.03), V3(b, H + 0.002, 0.03), q.X.b, q.X.a);
+  }
+  // corner gussets at the open corners (both directions, top and bottom)
+  [[PO, W - 0.025, 1, -1, YL], [L - PO, W - 0.025, -1, -1, YL], [L - PO, 0.025, -1, 1, YR]].forEach(([x, z, sx, sz, top]) => {
+    [[BH, 1], [top, -1]].forEach(([y, s]) => {
+      beam(gF, mFrame, V3(x, y + s * 0.13, z), V3(x + sx * 0.13, y, z), 0.04, 0.006);
+      const xe = x - sx * 0.025, ze = z + sz * 0.025;
+      beam(gF, mFrame, V3(xe, y + s * 0.13, ze), V3(xe, y, ze + sz * 0.13), 0.006, 0.04);
+    });
   });
 
   // ---- floor ----
   const gGear = new T.Group(); box.add(gGear);
-  bx(gGear, mPly, 0.05, L - 0.05, 0.1, YF, 0.06, W - 0.06);
+  bx(gGear, mPly, 0.05, L - 0.05, BH, YF, 0.05, W - 0.05);
 
   // ---- skin (outside faces) ----
   const gSkin = new T.Group(); box.add(gSkin);
   const t = 0.004;
-  bx(gSkin, mSkin, 0, L, 0, H, -t, 0);                 // right wall
-  bx(gSkin, mSkin, -t, 0, 0, H, 0, W);                 // front wall
-  bx(gSkin, mSkin, -t, L + t, H + 0.006, H + 0.01, -t, W + t); // roof
-  bx(gSkin, mSkin, 0, L, H - 0.1, H, W, W + t);        // left header strip
-  bx(gSkin, mSkin, 0, L, 0, 0.1, W, W + t);            // left base strip
-  bx(gSkin, mSkin, L, L + t, H - 0.1, H, 0, W);        // rear header strip
-  bx(gSkin, mSkin, L, L + t, 0, 0.1, 0, W);            // rear base strip
-  [[0, 0.05], [W - 0.05, W]].forEach(([a, b]) => bx(gSkin, mSkin, L, L + t, 0.1, H - 0.1, a, b)); // rear posts
-  [[0, 0.05], [2.175, 2.225], [L - 0.05, L]].forEach(([a, b]) => bx(gSkin, mSkin, a, b, 0.1, H - 0.1, W, W + t)); // left posts
-  bx(gSkin, mSkin, 2.225, L - 0.05, 0.1, H - 0.1, W, W + t);                                  // fixed 1/3 wall
+  bx(gSkin, mSkin, 0, L, 0, H, -t, 0);                          // right wall
+  bx(gSkin, mSkin, -t, 0, 0, H, 0, W);                          // front wall
+  bx(gSkin, mSkin, -t, L + t, H + 0.006, H + 0.01, -t, W + t);  // roof
+  bx(gSkin, mSkin, 0, L, YL, H, W, W + t);                      // left header strip
+  bx(gSkin, mSkin, 0, L, 0, BH, W, W + t);                      // left base strip
+  bx(gSkin, mSkin, L, L + t, YR, H, 0, W);                      // rear header strip
+  bx(gSkin, mSkin, L, L + t, 0, BH, 0, W);                      // rear base strip
+  [[0, PO], [W - PO, W]].forEach(([a, b]) => bx(gSkin, mSkin, L, L + t, BH, YR, a, b));        // rear posts
+  [[0, PO], [XD0, XD1], [L - PO, L]].forEach(([a, b]) => bx(gSkin, mSkin, a, b, BH, YL, W, W + t)); // left posts
+  bx(gSkin, mSkin, XD1, L - PO, BH, YL, W, W + t);                                            // fixed wall
+  const FX = (XD1 + L - PO) / 2, FW = L - PO - XD1;                                           // fixed wall centre, width
+  [-0.25, 0.25].forEach(f => [0, 1, 2].forEach(i => bx(gSkin, mDark, FX + f * FW - 0.09, FX + f * FW + 0.09, BH + 0.03 + i * 0.022, BH + 0.04 + i * 0.022, W + t, W + t + 0.002)));  // low vents
 
-  // ---- left side: pantry wing doors (2/3) + table-station door (1/3) ----
-  const DT = 0.03;
+  // ---- left side: pantry wing doors ----
+  const DT = 0.03, OP = XD0 - PO, LW = (OP - 0.009) / 2;
   function leaf(hx, dir, lw, y0, y1) {
     const piv = new T.Group(); piv.position.set(hx, 0, W + DT + 0.002); box.add(piv);
     const x0 = dir > 0 ? 0 : -lw, x1 = dir > 0 ? lw : 0, lh = y1 - y0;
@@ -589,72 +631,81 @@ function start() {
     [0.15, 0.4, 0.65, 0.88].forEach(f => cyl(piv, mSteel, 0.012, 0.08, 'y', 0, y0 + lh * f, 0.004, 12));
     return piv;
   }
-  const leafA = leaf(0.05, 1, 1.058, 0.105, 1.095), leafB = leaf(2.175, -1, 1.058, 0.105, 1.095);
-  // ---- ר tables: one on the OUTER face of the right pantry door (opened 90°), one on the outer face of the fixed wall ----
+  const leafA = leaf(PO, 1, LW, BH + 0.005, YL - 0.005), leafB = leaf(XD0, -1, LW, BH + 0.005, YL - 0.005);
+  // ---- ר tables: one on the OUTER face of the right pantry door, one on the outer face of the fixed wall ----
   const mTop = M(0xe9e4da, 0, 0.45);
-  const dtp = new T.Group(); dtp.position.set(-0.755, 0.25, 0.002); leafB.add(dtp);
-  bx(dtp, mTop, -0.285, 0.285, 0, 0.42, 0, 0.025);
-  const dBr = [-0.22, 0.22].map(x => beam(leafB, mSteel, V3(-0.755 + x, 0.03, 0.004), V3(-0.755 + x, 0.235, 0.3), 0.02));
-  const stp = new T.Group(); stp.position.set(2.725, 0.25, W + t + 0.002); box.add(stp);
-  bx(stp, mTop, -0.475, 0.475, 0, 0.45, 0, 0.025);
-  const sBr = [-0.38, 0.38].map(x => beam(box, mSteel, V3(2.725 + x, 0.1, W + t + 0.004), V3(2.725 + x, 0.235, W + 0.33), 0.02));
-  [-0.3, 0.3].forEach(x => bx(stp, mSteel, x - 0.03, x + 0.03, 0.4, 0.43, 0.025, 0.035));   // stow latches
+  const SL = v['table_short.length'], SD = v['table_short.depth'], LL = v['table_long.length'], LD = v['table_long.depth'];
+  const SX = -(LW - 0.018 - SL / 2);
+  function table(parent, x, z, len, dep) {
+    const g = new T.Group(); g.position.set(x, HY, z); parent.add(g);
+    bx(g, mTop, -len / 2, len / 2, 0, dep, 0, 0.025);
+    [-0.3, 0.3].forEach(f => bx(g, mSteel, f * len - 0.03, f * len + 0.03, dep - 0.05, dep - 0.02, 0.025, 0.035));   // stow latches
+    const br = [-0.39, 0.39].map(f => beam(parent, mSteel, V3(x + f * len, BH + 0.015, z), V3(x + f * len, HY - 0.015, z + dep * 0.7), 0.02));
+    return [g, br];
+  }
+  const [dtp, dBr] = table(leafB, SX, 0.002, SL, SD);
+  const [stp, sBr] = table(box, FX, W + t + 0.002, LL, LD);
 
   // ---- rear door: side-hinged on the right corner, swings out and to the right ----
-  const RDW = 1.69;
-  const rpiv = new T.Group(); rpiv.position.set(L + 0.034, 0, 0.055); box.add(rpiv);
-  bx(rpiv, mSkin, -DT, 0, 0.105, 1.095, 0, RDW);
-  bx(rpiv, mSeal, -DT - 0.006, -DT, 0.11, 1.09, 0.01, RDW - 0.01);
-  cyl(rpiv, mSteel, 0.009, 0.95, 'y', 0.012, 0.6, RDW - 0.08, 12);
-  bx(rpiv, mSteel, 0.006, 0.03, 0.5, 0.7, RDW - 0.1, RDW - 0.06);
-  [0.18, 0.45, 0.72, 0.98].forEach(y => cyl(rpiv, mSteel, 0.012, 0.08, 'y', 0.004, y, 0, 12));
+  const RDW = W - 2 * PO - 0.01, ry0 = BH + 0.005, ry1 = YR - 0.005, rh = ry1 - ry0;
+  const rpiv = new T.Group(); rpiv.position.set(L + 0.034, 0, PO + 0.005); box.add(rpiv);
+  bx(rpiv, mSkin, -DT, 0, ry0, ry1, 0, RDW);
+  bx(rpiv, mSeal, -DT - 0.006, -DT, ry0 + 0.005, ry1 - 0.005, 0.01, RDW - 0.01);
+  cyl(rpiv, mSteel, 0.009, rh - 0.04, 'y', 0.012, ry0 + rh / 2, RDW - 0.08, 12);
+  bx(rpiv, mSteel, 0.006, 0.03, ry0 + rh * 0.4, ry0 + rh * 0.6, RDW - 0.1, RDW - 0.06);
+  [0.08, 0.35, 0.65, 0.92].forEach(f => cyl(rpiv, mSteel, 0.012, 0.08, 'y', 0.004, ry0 + rh * f, 0, 12));
 
-  // ---- gear inside ----
-  // water tank 500 L
-  bx(gGear, mTank, 1.13, 2.17, YF, YF + 0.64, 0.07, 0.84);
-  cyl(gGear, mDark, 0.08, 0.05, 'y', 1.65, YF + 0.665, 0.45, 24);
-  [1.35, 1.95].forEach(x => bx(gGear, mStrap, x - 0.025, x + 0.025, YF, YF + 0.645, 0.068, 0.842));
-  cyl(gGear, mDark, 0.015, 0.06, 'z', 1.2, YF + 0.05, 0.86, 10);
-  // shelf over tank with cushions + poles
-  bx(gGear, mPly, 1.1, 3.25, 0.82, 0.838, 0.06, 0.86);
-  for (let i = 0; i < 4; i++) bx(gGear, fab[i], 1.13 + i * 0.26, 1.37 + i * 0.26, 0.838, 0.838 + 0.12 + (i % 2) * 0.05, 0.1, 0.62);
-  for (let i = 0; i < 6; i++) cyl(gGear, mPole, 0.018, 2.0, 'x', 2.2, 0.858 + (i % 2) * 0.036, 0.68 + Math.floor(i / 2) * 0.04, 12);
-  // front-right: kitchen gear
-  bx(gGear, mCool, 0.12, 0.62, YF, YF + 0.42, 0.1, 0.45);
-  bx(gGear, mWhite, 0.12, 0.62, YF + 0.42, YF + 0.45, 0.1, 0.45);
-  bx(gGear, mCrate2, 0.66, 1.06, YF, YF + 0.3, 0.1, 0.4);
-  bx(gGear, mCrate, 0.66, 1.06, YF + 0.3, YF + 0.6, 0.1, 0.4);
-  bx(gGear, mCrate2, 0.12, 0.52, YF, YF + 0.3, 0.48, 0.8);
-  // rear-right: folding tables + crates (long items zone)
-  for (let i = 0; i < 3; i++) bx(gGear, mDark, 2.25, 3.2, YF + i * 0.05, YF + i * 0.05 + 0.045, 0.1, 0.8);
-  bx(gGear, mCrate, 2.3, 2.7, YF + 0.15, YF + 0.45, 0.12, 0.42);
-  // rolled mats + shade nets on the rear part of the high shelf
-  for (let i = 0; i < 3; i++) cyl(gGear, fab[(i + 2) % 6], 0.085, 0.9, 'x', 2.75, 0.93, 0.15 + i * 0.18, 18);
-  for (let i = 0; i < 2; i++) cyl(gGear, mNet, 0.12, 0.9, 'x', 2.75, 0.96, 0.66 + i * 0.0, 18);
-  // ---- pantry: shelving behind the two wing doors ----
-  [0.08, 0.6, 1.12, 1.64, 2.14].forEach(x => bx(gGear, mPly, x - 0.009, x + 0.009, YF, 1.06, 0.95, 1.72));
-  [0.43, 0.76].forEach(y => bx(gGear, mPly, 0.08, 2.14, y, y + 0.018, 0.95, 1.72));
+  // ---- gear inside (layout: design.md chapter 3) ----
   const binC = [mCrate, mCrate2, M(0xd9534f, 0, 0.6), M(0xe8c547, 0, 0.6), M(0x4f9d69, 0, 0.6), mWhite];
-  [[YF, 0.28], [0.448, 0.26], [0.778, 0.24]].forEach(([y, h], row) => {
-    for (let i = 0; i < 8; i++) {
-      const x = 0.1 + i * 0.255 + (i % 2 ? 0.01 : 0);
-      if (x + 0.22 > 2.13) continue;
-      const hh = h * (0.7 + ((i * 7 + row * 3) % 4) * 0.08);
-      bx(gGear, binC[(i + row * 2) % binC.length], x, x + 0.22, y, y + hh, 1.0 + (i % 3) * 0.04, 1.62);
-    }
-  });
-  // ---- table station: burner box, water can, utensils ----
-  bx(gGear, mDark, 2.3, 2.75, YF, YF + 0.16, 1.0, 1.6);
-  bx(gGear, mCool, 2.8, 3.15, YF, YF + 0.38, 1.0, 1.25);
-  bx(gGear, mCrate2, 2.8, 3.2, YF, YF + 0.25, 1.32, 1.62);
-  bx(gGear, mPly, 2.25, 3.25, 0.62, 0.638, 0.95, 1.72);
-  bx(gGear, mCrate, 2.3, 2.7, 0.638, 0.87, 1.0, 1.4); bx(gGear, fab[1], 2.75, 3.15, 0.638, 0.78, 1.0, 1.5);
+  // toilet-cabin frames and black sheets, standing along the right wall
+  const frL = Math.min(2.1, L - 0.12), frH = Math.min(1.15, H - BH - 0.12);
+  for (let i = 0; i < 3; i++) {
+    const z = 0.055 + i * 0.02, x0 = 0.06, x1 = x0 + frL;
+    bx(gGear, mPole, x0, x1, YF, YF + 0.03, z, z + 0.016); bx(gGear, mPole, x0, x1, YF + frH - 0.03, YF + frH, z, z + 0.016);
+    [x0, (x0 + x1) / 2 - 0.015, x1 - 0.03].forEach(x => bx(gGear, mPole, x, x + 0.03, YF + 0.03, YF + frH - 0.03, z, z + 0.016));
+  }
+  for (let i = 0; i < 2; i++) bx(gGear, mDark, 0.06, Math.min(2.06, L - 0.06), YF, YF + Math.min(1, frH), 0.12 + i * 0.015, 0.13 + i * 0.015);
+  // folding tables, standing at the rear right
+  const ZR = 0.16, XR = L - 0.06, FN = v['folding_tables.count'], FS = v['folding_tables.size'], FT = FN ? v['folding_tables.stack'] : 0;
+  for (let i = 0; i < FN; i++) bx(gGear, mWhite, XR - FS, XR, YF, YF + FS, ZR + FT * i / FN + 0.004, ZR + FT * (i + 1) / FN - 0.004);
+  if (FN) bx(gGear, mStrap, XR - FS / 2 - 0.025, XR - FS / 2 + 0.025, YF, YF + FS + 0.006, ZR - 0.004, ZR + FT + 0.004);
+  // empty water tank, in front of the rear door
+  const TL = v['tank.length'], TW = v['tank.width'], TH = v['tank.height'], tz = ZR + FT + 0.01, txa = XR - TL;
+  bx(gGear, mTank, txa, XR, YF, YF + TH, tz, tz + TW);
+  cyl(gGear, mDark, 0.08, 0.05, 'y', txa + TL / 2, YF + TH + 0.025, tz + TW / 2, 24);
+  [0.22, 0.78].forEach(f => bx(gGear, mStrap, txa + TL * f - 0.025, txa + TL * f + 0.025, YF, YF + TH + 0.005, tz - 0.002, tz + TW + 0.002));
+  // gas bottle and generator, rear-left corner behind the fixed wall
+  const gz = W - 0.08;
+  cyl(gGear, M(0x9aa3a8, 0.3, 0.5), 0.15, 0.48, 'y', XR - 0.17, YF + 0.24, gz - 0.16, 28); cyl(gGear, mRed, 0.05, 0.07, 'y', XR - 0.17, YF + 0.515, gz - 0.16, 16);
+  bx(gGear, mRed, XR - 0.97, XR - 0.37, YF + 0.04, YF + 0.45, gz - 0.47, gz - 0.02); bx(gGear, mDark, XR - 0.95, XR - 0.39, YF, YF + 0.04, gz - 0.45, gz - 0.04);
+  // crates behind the pantry: electrical x2, tarps, toilet-cabin parts
+  [[0.6, 0.4, 0, mCrate], [0.6, 0.4, 0.4, mCrate2]].forEach(([w, h, y, m]) => bx(gGear, m, 0.12, 0.12 + w, YF + y, YF + y + h - 0.01, 0.18, 0.58));
+  bx(gGear, fab[4], 0.78, 1.58, YF, YF + 0.5, 0.18, 0.78);
+  bx(gGear, mCrate, 0.12, 0.62, YF, YF + 0.32, 0.64, 0.98);
+  // high shelf on the right, up to the folding tables: cushions and shade nets
+  const sy = YF + v['top_shelf.height'], sx1 = FN ? XR - FS - 0.03 : XR, room = H - 0.05 - sy;
+  if (sx1 > 0.5 && room > 0.1) {
+    bx(gGear, mPly, 0.06, sx1, sy - 0.018, sy, ZR, ZR + 0.65);
+    const n = Math.max(1, Math.floor((sx1 - 0.1) / 0.6));
+    for (let i = 0; i < n; i++) { const net = i === n - 1; bx(gGear, net ? mNet : fab[i % 4], 0.1 + i * 0.6, 0.64 + i * 0.6, sy, sy + room * (net ? 0.6 : 0.85), ZR + 0.04, ZR + 0.6); }
+  }
+  // ---- pantry: shelving behind the two wing doors ----
+  const px0 = PO + 0.03, px1 = XD0 - 0.035, pz1 = W - 0.08, pz0 = W - 0.05 - v['pantry.depth'], pn = v['pantry.shelves'];
+  const ptop = YL - 0.04, ph = (ptop - YF) / pn, cols = Math.max(1, Math.round((px1 - px0) / 0.52)), cw = (px1 - px0) / cols;
+  for (let i = 0; i <= cols; i++) bx(gGear, mPly, px0 + i * cw - 0.009, px0 + i * cw + 0.009, YF, ptop, pz0, pz1);
+  for (let i = 1; i < pn; i++) bx(gGear, mPly, px0, px1, YF + i * ph, YF + i * ph + 0.018, pz0, pz1);
+  for (let row = 0; row < pn; row++) for (let i = 0; i < cols * 2; i++) {
+    const x = px0 + i * cw / 2 + 0.018, y = YF + row * ph + (row ? 0.018 : 0), hh = (ph - 0.05) * (0.6 + ((i * 7 + row * 3) % 4) * 0.1);
+    bx(gGear, binC[(i + row * 2) % binC.length], x, x + cw / 2 - 0.036, y, y + hh, pz0 + 0.04 + (i % 3) * 0.03, pz1 - 0.08);
+  }
 
   // ---- jacks on 45° corner brackets ----
+  const OFF = v['jack.offset'], LIFT = v['jack.lift'];
+  const DROP = Math.min(0.35, BED - 0.173), SCREW = BED - 0.123 - DROP;   // drop-leg travel, then screw travel until the foot touches the ground
   const gJ = new T.Group(); box.add(gJ);
   const jacks = [];
   [[0, 0, -1, -1], [L, 0, 1, -1], [0, W, -1, 1], [L, W, 1, 1]].forEach(([cx, cz, sx, sz]) => {
-    const xc = cx + sx * 0.1, zc = cz + sz * 0.1;
+    const xc = cx + sx * OFF, zc = cz + sz * OFF;
     const j = { xc, zc, sx, sz };
     beam(gJ, mFrame, V3(cx - sx * 0.02, 0.225, cz - sz * 0.02), V3(xc, 0.225, zc), 0.45, 0.012);   // bracket web
     [0.005, 0.44].forEach(y => bx(gJ, mFrame, Math.min(cx, xc) - 0.04, Math.max(cx, xc) + 0.04, y, y + 0.012, Math.min(cz, zc) - 0.04, Math.max(cz, zc) + 0.04));
@@ -688,52 +739,55 @@ function start() {
 
   // =============== TRAILER (world) ===============
   const tr = new T.Group(); S.add(tr);
-  const tx0 = 0.3, tx1 = 3.0, zc = W / 2;
-  bx(tr, mWood, tx0, tx1, 0.62, 0.648, zc - 0.775, zc + 0.775);
-  bx(tr, mGalv, tx0, tx1, 0.6, 0.65, zc - 0.795, zc - 0.775); bx(tr, mGalv, tx0, tx1, 0.6, 0.65, zc + 0.775, zc + 0.795);
-  bx(tr, mGalv, tx0 - 0.02, tx0, 0.6, 0.65, zc - 0.795, zc + 0.795); bx(tr, mGalv, tx1, tx1 + 0.02, 0.6, 0.65, zc - 0.795, zc + 0.795);
-  [-0.5, 0.5].forEach(o => bx(tr, mGalv, tx0, tx1, 0.52, 0.62, zc + o - 0.025, zc + o + 0.025));
-  [tx0 + 0.05, 1.2, 2.1, tx1 - 0.05].forEach(x => bx(tr, mGalv, x - 0.025, x + 0.025, 0.54, 0.62, zc - 0.775, zc + 0.775));
-  const AXS = [1.3, 2.0], RW = 0.28, wheels = [];
+  const DLen = v['trailer.deck_length'], hw = v['trailer.deck_width'] / 2, tx0 = (L - DLen) / 2, tx1 = tx0 + DLen, zc = W / 2, rz = hw * 0.62;
+  bx(tr, mWood, tx0, tx1, BED - 0.03, BED - 0.002, zc - hw + 0.02, zc + hw - 0.02);
+  [-1, 1].forEach(s => bx(tr, mGalv, tx0, tx1, BED - 0.05, BED, zc + s * (hw - 0.01) - 0.01, zc + s * (hw - 0.01) + 0.01));
+  bx(tr, mGalv, tx0 - 0.02, tx0, BED - 0.05, BED, zc - hw, zc + hw); bx(tr, mGalv, tx1, tx1 + 0.02, BED - 0.05, BED, zc - hw, zc + hw);
+  [-rz, rz].forEach(o => bx(tr, mGalv, tx0, tx1, BED - 0.13, BED - 0.03, zc + o - 0.025, zc + o + 0.025));
+  for (let i = 0; i < 5; i++) { const x = tx0 + 0.05 + (DLen - 0.1) * i / 4; bx(tr, mGalv, x - 0.025, x + 0.025, BED - 0.11, BED - 0.03, zc - hw + 0.02, zc + hw - 0.02); }
+  // wheels sit outside the deck, under the overhanging box
+  const RW = Math.min(0.28, (BED - 0.06) / 2), GAP = RW * 2 + 0.14, nA = v['trailer.axles'], wheels = [];
+  const wz = v['trailer.total_width'] / 2 - 0.1, AXS = Array.from({ length: nA }, (_, i) => L / 2 + (i - (nA - 1) / 2) * GAP);
   AXS.forEach(AX => {
-    cyl(tr, mGalv, 0.03, 1.25, 'z', AX, RW, zc);
-    [-0.5, 0.5].forEach(o => {
-      bx(tr, mGalv, AX - 0.32, AX + 0.32, 0.33, 0.36, zc + o - 0.03, zc + o + 0.03);
-      bx(tr, mGalv, AX - 0.34, AX - 0.3, 0.33, 0.52, zc + o - 0.02, zc + o + 0.02);
-      bx(tr, mGalv, AX + 0.3, AX + 0.34, 0.33, 0.52, zc + o - 0.02, zc + o + 0.02);
+    cyl(tr, mGalv, 0.03, wz * 2, 'z', AX, RW, zc);
+    [-rz, rz].forEach(o => {
+      bx(tr, mGalv, AX - 0.32, AX + 0.32, RW + 0.05, RW + 0.08, zc + o - 0.03, zc + o + 0.03);
+      [-0.32, 0.32].forEach(k => bx(tr, mGalv, AX + k - 0.02, AX + k + 0.02, RW + 0.05, Math.max(RW + 0.09, BED - 0.13), zc + o - 0.02, zc + o + 0.02));
     });
-    [-0.62, 0.62].forEach(o => {
+    [-wz, wz].forEach(o => {
       const spin = new T.Group(); spin.position.set(AX, RW, zc + o); tr.add(spin); wheels.push([spin, RW]);
-      cyl(spin, mTire, RW, 0.165, 'z', 0, 0, 0, 36); cyl(spin, mRim, 0.17, 0.168, 'z', 0, 0, 0, 30); cyl(spin, mGalv, 0.05, 0.172, 'z', 0, 0, 0, 16);
+      cyl(spin, mTire, RW, 0.165, 'z', 0, 0, 0, 36); cyl(spin, mRim, RW * 0.6, 0.168, 'z', 0, 0, 0, 30); cyl(spin, mGalv, 0.05, 0.172, 'z', 0, 0, 0, 16);
       for (let k = 0; k < 5; k++) { const a = k * Math.PI * 2 / 5; cyl(spin, mJack, 0.012, 0.176, 'z', Math.cos(a) * 0.09, Math.sin(a) * 0.09, 0, 8); }
     });
   });
-  [-0.62, 0.62].forEach(o => {
-    const gd = new T.Mesh(new T.CylinderGeometry(0.36, 0.36, 0.2, 32, 1, true, -Math.PI / 2 - 1.15, 2.3), M(0x2a2c2f, 0.3, 0.55, { side: T.DoubleSide }));
-    gd.rotation.x = Math.PI / 2; gd.scale.set(1.35, 1, 0.62); gd.position.set(1.65, RW + 0.06, zc + o); gd.castShadow = true; tr.add(gd);
+  const fe = (nA - 1) / 2 * GAP + RW * 0.75, fy = RW * 2 + 0.015, mGuard = M(0x2a2c2f, 0.3, 0.55);
+  [-wz, wz].forEach(o => {                                                                     // flat mudguards
+    bx(tr, mGuard, L / 2 - fe, L / 2 + fe, fy, fy + 0.012, zc + o - 0.095, zc + o + 0.095);
+    [-1, 1].forEach(s => beam(tr, mGuard, V3(L / 2 + s * fe, fy + 0.006, zc + o), V3(L / 2 + s * (fe + 0.16), RW * 1.15, zc + o), 0.012, 0.19));
   });
-  const CP = V3(-1.25, 0.47, zc);
-  beam(tr, mGalv, V3(tx0, 0.57, zc - 0.5), CP, 0.08); beam(tr, mGalv, V3(tx0, 0.57, zc + 0.5), CP, 0.08);
-  bx(tr, mGalv, -1.55, -1.2, 0.43, 0.52, zc - 0.05, zc + 0.05);
-  cyl(tr, mJack, 0.045, 0.06, 'y', -1.48, 0.4, zc, 20); bx(tr, mJack, -1.45, -1.25, 0.52, 0.56, zc - 0.03, zc + 0.03);
-  cyl(tr, mGalv, 0.028, 0.6, 'y', -0.7, 0.42, zc + 0.12, 16); cyl(tr, mJack, 0.012, 0.15, 'y', -0.7, 0.78, zc + 0.12, 8);
-  bx(tr, mGalv, -0.73, -0.67, 0.1, 0.14, zc + 0.08, zc + 0.16);
-  const jw = new T.Group(); jw.position.set(-0.7, 0.1, zc + 0.12); tr.add(jw); wheels.push([jw, 0.1]);
+  const HX = tx0 - 1.55, hy = BED - 0.65, CP = V3(HX, 0.47, zc);                               // drawbar and coupling
+  [-rz, rz].forEach(o => beam(tr, mGalv, V3(tx0, 0.57 + hy, zc + o), CP, 0.08));
+  bx(tr, mGalv, HX - 0.3, HX + 0.05, 0.43, 0.52, zc - 0.05, zc + 0.05);
+  cyl(tr, mJack, 0.045, 0.06, 'y', HX - 0.23, 0.4, zc, 20); bx(tr, mJack, HX - 0.2, HX, 0.52, 0.56, zc - 0.03, zc + 0.03);
+  const jx = HX + 0.35, jz = zc + 0.12;
+  cyl(tr, mGalv, 0.028, 0.6, 'y', jx, 0.42, jz, 16); cyl(tr, mJack, 0.012, 0.15, 'y', jx, 0.78, jz, 8);
+  bx(tr, mGalv, jx - 0.03, jx + 0.03, 0.1, 0.14, jz - 0.04, jz + 0.04);
+  const jw = new T.Group(); jw.position.set(jx, 0.1, jz); tr.add(jw); wheels.push([jw, 0.1]);
   cyl(jw, mTire, 0.1, 0.05, 'z', 0, 0, 0, 24); cyl(jw, mRim, 0.05, 0.052, 'z', 0, 0, 0, 16);
-  [zc - 0.65, zc + 0.5].forEach(z => bx(tr, mRed, tx1 + 0.02, tx1 + 0.045, 0.56, 0.61, z, z + 0.15));
-  bx(tr, mWhite, tx1 + 0.02, tx1 + 0.025, 0.5, 0.6, zc - 0.17, zc + 0.17);
-  bx(tr, M(0xf4c430, 0, 0.5), tx1 + 0.025, tx1 + 0.027, 0.51, 0.59, zc - 0.16, zc + 0.16);
+  [zc - hw + 0.1, zc + hw - 0.25].forEach(z => bx(tr, mRed, tx1 + 0.02, tx1 + 0.045, BED - 0.09, BED - 0.04, z, z + 0.15));
+  bx(tr, mWhite, tx1 + 0.02, tx1 + 0.025, BED - 0.15, BED - 0.05, zc - 0.17, zc + 0.17);
+  bx(tr, M(0xf4c430, 0, 0.5), tx1 + 0.025, tx1 + 0.027, BED - 0.14, BED - 0.06, zc - 0.16, zc + 0.16);
 
   // =============== camera ===============
   const cam = new T.PerspectiveCamera(38, 1, 0.05, 200);
-  const tgt = V3(1.65, 0.9, 1.1);
+  const tgt = V3(), big = Math.hypot(L, W, H) / 3.95, mid = BED + H * 0.3;
   const VIEWS = {
-    iso: { th: 0.72, ph: 1.12, r: 9.2, t: [1.7, 0.85, 1.3] },
-    side: { th: Math.PI / 2, ph: 1.38, r: 8.6, t: [1.65, 0.9, 1.6] },
-    rear: { th: -0.35, ph: 1.22, r: 7.4, t: [3.2, 0.9, 0.6] },
-    pan: { th: 1.45, ph: 1.2, r: 4.6, t: [1.1, 0.95, 2.0] },
-    tab: { th: 0.95, ph: 1.08, r: 4.0, t: [2.6, 0.95, 2.3] },
-    top: { th: Math.PI / 2, ph: 0.02, r: 10, t: [1.65, 0.5, 1.4] }
+    iso: { th: 0.72, ph: 1.12, r: 8.6 * big, t: [L / 2, mid, W * 0.7] },
+    side: { th: Math.PI / 2, ph: 1.38, r: 8.6 * big, t: [L / 2, mid, W * 0.9] },
+    rear: { th: -0.35, ph: 1.22, r: 7.4 * big, t: [L, mid, W * 0.33] },
+    pan: { th: 1.45, ph: 1.2, r: 4.6 * big, t: [XD / 2, mid, W + 0.2] },
+    tab: { th: 0.95, ph: 1.08, r: 4.0 * big, t: [FX - 0.1, BED + HY + 0.05, W + 0.5] },
+    top: { th: Math.PI / 2, ph: 0.02, r: 10 * big, t: [L / 2, 0.5, W * 0.75] }
   };
   const st = { t: 0, pan: 1, rear: 1, tab: 1, th: VIEWS.iso.th, ph: VIEWS.iso.ph, r: VIEWS.iso.r, tg: VIEWS.iso.t.slice(),
     paint: 'primer', skin: 'alu', lSkin: true, lFrame: true, lGear: true, lJacks: true, lTrailer: true };
@@ -742,8 +796,8 @@ function start() {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   function placeCam() {
     tgt.set(st.tg[0], st.tg[1], st.tg[2]);
-    const sp = Math.sin(st.ph);
-    cam.position.set(tgt.x + st.r * sp * Math.cos(st.th), tgt.y + st.r * Math.cos(st.ph), tgt.z + st.r * sp * Math.sin(st.th));
+    const sp = Math.sin(st.ph), r = st.r * Math.max(1, 1.05 / cam.aspect);   // במסך צר מתרחקים כדי שהכול ייכנס
+    cam.position.set(tgt.x + r * sp * Math.cos(st.th), tgt.y + r * Math.cos(st.ph), tgt.z + r * sp * Math.sin(st.th));
     cam.lookAt(tgt);
   }
   const ptrs = new Map(); let pinch0 = 0, r0 = 0;
@@ -774,26 +828,26 @@ function start() {
   // =============== state application ===============
   const ease = x => x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
   const clamp = x => Math.min(1, Math.max(0, x));
-  const tmpA = V3(), tmpB = V3();
+  const RAD = Math.PI / 180;
   function apply() {
     const t = st.t;
-    const d = ease(clamp(t / 0.25)) * 0.35;
-    const sc = t < 0.25 ? 0 : t < 0.35 ? (t - 0.25) / 0.1 * 0.175 : 0.175 + clamp((t - 0.35) / 0.2) * 0.1;
-    const lift = Math.max(0, sc - 0.175);
+    const d = ease(clamp(t / 0.25)) * DROP;
+    const sc = t < 0.25 ? 0 : t < 0.35 ? (t - 0.25) / 0.1 * SCREW : SCREW + clamp((t - 0.35) / 0.2) * LIFT;
+    const lift = Math.max(0, sc - SCREW);
     box.position.y = BED + 0.002 + lift;
     setJacks(d, sc, t >= 0.57);
-    const tx = t > 0.6 ? -ease(clamp((t - 0.6) / 0.4)) * 5.4 : 0;
+    const tx = t > 0.6 ? -ease(clamp((t - 0.6) / 0.4)) * (DLen + 2.1) : 0;
     tr.position.x = tx;
     wheels.forEach(([w, r]) => { w.rotation.z = -tx / r; });
     // doors
     const kTab = ease(clamp(st.tab / 0.5)), kT = ease(clamp((st.tab - 0.5) / 0.5));
-    leafA.rotation.y = -ease(st.pan) * 150 * Math.PI / 180;
-    leafB.rotation.y = Math.max(ease(st.pan), kTab) * Math.PI / 2;          // right pantry door: 90°
+    leafA.rotation.y = -ease(st.pan) * RAD * v['pantry.left_angle'];
+    leafB.rotation.y = Math.max(ease(st.pan), kTab) * RAD * v['pantry.right_angle'];
     dtp.rotation.x = kT * Math.PI / 2; stp.rotation.x = kT * Math.PI / 2;
     dBr.forEach(m => { m.visible = kT > 0.97; });
     sBr.forEach(m => { m.visible = kT > 0.97 && st.lSkin; });
     stp.visible = st.lSkin;
-    rpiv.rotation.y = ease(st.rear) * 115 * Math.PI / 180;
+    rpiv.rotation.y = ease(st.rear) * RAD * v['rear.angle'];
     // status
     const stage = t === 0 ? 'על העגלה' : t < 0.25 ? 'מורידים רגליים נשלפות' : t < 0.35 ? 'הרגליים יורדות לקרקע' : t < 0.55 ? 'מרימים בסבבים' : t < 0.6 ? 'מתקינים תומכות' : t < 1 ? 'העגלה יוצאת' : 'עומד על 4 רגליים';
     const open = [st.pan > 0.5 && 'מזווה', st.tab > 0.5 && 'שולחנות', st.rear > 0.5 && 'דלת אחורית'].filter(Boolean);
