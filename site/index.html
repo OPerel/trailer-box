@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>קופסת ציוד לעגלה</title>
+<meta name="claude:search" content="תיק פרויקט של קופסת ציוד בגודל 3.3 על 1.8 מטר לעגלה נגררת עם שני סרנים: מזווה מאחורי שתי כנפי דלת, עמדת שולחנות מתקפלים בצורת ר, דלת אחורית שנפתחת למטה, מיכל מים של 500 ליטר וארבעה ג׳קים בפינות. כולל הדמיה תלת-ממדית שאפשר לסובב ולפתוח בה דלתות, פריסת פנים, שרטוטי שלד, רשימת חיתוך, משקלים וחישוב חוזק.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@600;700&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e6e9ef);--mut:light-dark(#5a6170,#9aa3b2);--pr:light-dark(#0b4f8a,#6fb0ea);--cr:light-dark(#c1121f,#ff5a63);--ln:light-dark(#d9dde4,#2a313c);--pan:light-dark(#f3f6fa,#161b23)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Heebo,Arial,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Frank Ruhl Libre",Georgia,serif;line-height:1.1;margin:0 0 .4em}
+h1{font-size:clamp(30px,5vw,48px)}h2{font-size:clamp(22px,3vw,30px);margin-top:1.6em}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.scroll{overflow-x:auto}
+svg{width:100%;height:auto;display:block;direction:ltr}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--ln)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+<style>
+.top{border-bottom:3px solid var(--pr);padding:28px 0 8px}
+.lead{font-size:18px;max-width:68ch;margin:.2em 0 1em}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;border-block:1px solid var(--ln);margin:12px 0}
+.kpis div{padding:12px 14px;border-inline-start:1px solid var(--ln)}
+.kpis div:first-child{border:0}
+.kpis b{display:block;font:700 30px/1.1 "Frank Ruhl Libre",serif;color:var(--pr)}
+.kpis b.c{color:var(--cr)}
+.kpis span{font-size:14px;color:var(--mut)}
+.warn{background:var(--cr);color:#fff;padding:12px 16px;font-weight:500;margin:14px 0}
+.hero{background:var(--pan);margin:10px 0 0}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:14px;color:var(--mut);padding:8px 0}
+.legend i{display:inline-block;width:22px;height:6px;margin-inline-end:6px;vertical-align:middle}
+.mb,.fb{stroke:var(--pr);fill:var(--pr)}
+.mc,.fc{stroke:light-dark(#4d84b8,#4f88bd);fill:light-dark(#4d84b8,#4f88bd)}
+.mw,.fw{stroke:var(--ink);fill:var(--ink)}
+.md,.fd{stroke:light-dark(#7d8796,#7a8494);fill:none}
+.ml,.fl{stroke:var(--cr);fill:var(--cr)}
+.ms,.fs{stroke:light-dark(#7a0c14,#ff9aa0);fill:light-dark(#7a0c14,#ff9aa0)}
+.mr,.fr{stroke:var(--cr);stroke-dasharray:6 4;fill:none}
+line.mb,line.mc,line.mw,line.md,line.ml,line.ms,line.mr{stroke-linecap:round}
+.fb,.fc,.fw,.fl,.fs{stroke-width:.5;fill-opacity:.9}
+.tr{fill:none;stroke:var(--mut);stroke-dasharray:5 4;stroke-width:1.3}
+.gnd{fill:light-dark(#e6ebf1,#1d2430);stroke:none}
+.gl{stroke:var(--ink);stroke-width:2}
+.ext{stroke:var(--mut);stroke-width:.6}
+.dm,.dm2,.dm3{stroke:var(--ink);stroke-width:.9}.dm2{stroke:var(--mut)}.dm3{stroke:var(--cr)}
+.ah{fill:var(--ink)}
+.dt{font:600 12px Heebo,sans-serif;fill:var(--ink);text-anchor:middle}
+.lb{font:500 12px Heebo,sans-serif;fill:var(--mut);text-anchor:middle}
+.lbr{font:600 12px Heebo,sans-serif;fill:var(--cr);text-anchor:middle}
+.tag{font:700 13px Heebo,sans-serif;fill:#fff;text-anchor:middle;paint-order:stroke;stroke:var(--pr);stroke-width:4px}
+.tag2{font:700 11px Heebo,sans-serif;fill:#fff;text-anchor:middle}
+.ld{stroke:var(--ink);stroke-width:.8}.ldc{fill:var(--ink)}
+.co{font:600 13px Heebo,sans-serif;fill:var(--ink);text-anchor:middle}
+.co,.dt,.lb,.lbr{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}.hero .co{stroke:light-dark(#f3f6fa,#161b23)}
+.mh,.fh{stroke:var(--ink);stroke-width:2.5;stroke-linecap:round;fill:none}.fh2{fill:var(--ink)}.trl{stroke:var(--cr);stroke-dasharray:3 3;stroke-width:1}.bj{fill:light-dark(#f4c542,#b8901e);stroke:var(--ink);stroke-width:.8}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px}.opt{border:1px solid var(--ln);padding:16px 18px}.opt.rec{border:2px solid var(--pr)}.opt h3{margin:0 0 .4em;font-size:19px}.opt h3 span{font-size:13px;background:var(--pr);color:#fff;padding:2px 8px;margin-inline-start:6px;vertical-align:middle}.opt ul{margin:.4em 0 0;padding-inline-start:1.2em}
+.door{fill:light-dark(rgba(11,79,138,.12),rgba(111,176,234,.15));stroke:var(--pr);stroke-width:1.2}.dleaf{fill:light-dark(rgba(11,79,138,.07),rgba(111,176,234,.08));stroke:var(--pr);stroke-width:1.4}.hinge{fill:var(--ink)}.rod{stroke:var(--ink);stroke-width:1.6}.awn{fill:light-dark(#e9edf2,#222a35);stroke:var(--mut);stroke-width:.8}
+.shell{fill:var(--pan);stroke:none}.wall{stroke:var(--ink);stroke-width:4}.dopen{stroke:var(--pr);stroke-width:3}.swing{fill:none;stroke:var(--pr);stroke-width:.8;stroke-dasharray:4 3}.axle{fill:var(--ink)}
+.zl,.zs,.zt,.zk,.zw{stroke:var(--bg);stroke-width:3}.zl{fill:light-dark(#dfe6ee,#243041)}.zs{fill:light-dark(#e9e3d6,#3a3428)}.zt{fill:light-dark(#d6e4f0,#1d3550)}.zk{fill:light-dark(#f6d3d5,#4a2025)}.zw{fill:light-dark(#9cc6ea,#1f4f7a)}.zko{fill:none;stroke:var(--cr);stroke-dasharray:5 4;stroke-width:1.3}
+text.zt{font:700 13px Heebo,sans-serif;fill:var(--ink);text-anchor:middle;stroke:none}.zs2{font:500 11px Heebo,sans-serif;fill:var(--mut);text-anchor:middle}
+.mx{stroke:light-dark(#b07a1a,#e0a640);stroke-dasharray:10 5;fill:none}.ddiag{stroke:var(--pr);stroke-width:1;stroke-dasharray:6 4}.rdoor{fill:light-dark(rgba(11,79,138,.1),rgba(111,176,234,.12));stroke:var(--pr);stroke-width:1.3;stroke-dasharray:5 3}
+.tbl{fill:light-dark(rgba(193,18,31,.18),rgba(255,90,99,.2));stroke:var(--cr);stroke-width:1.2}.tblp{fill:light-dark(#f1d2a8,#6a4a22);stroke:var(--cr);stroke-width:1.2}.tblst{fill:none;stroke:var(--cr);stroke-dasharray:5 4;stroke-width:1.1}.brk{fill:light-dark(#9aa3ad,#56606b)}.brkl{stroke:light-dark(#7a0c14,#ff9aa0);stroke-width:3}
+.nav{display:flex;gap:6px 14px;flex-wrap:nowrap;overflow-x:auto;padding:10px 0;font-size:15px;border-top:1px solid var(--ln)}.nav a{flex:none;color:var(--pr);text-decoration:none;padding:6px 0}.nav a:hover{text-decoration:underline}
+@media(min-width:900px){.navw{position:sticky;top:0;z-index:5;background:var(--bg)}}
+h2{scroll-margin-top:60px}
+.stage{position:relative;height:min(74vh,760px);min-height:440px;background:linear-gradient(#a9c3dc,#e8edf1 60%,#cfcac1);touch-action:none;overflow:hidden}
+.stage canvas{display:block;width:100%;height:100%;cursor:grab}
+.stage canvas:active{cursor:grabbing}
+#load{position:absolute;inset:0;display:grid;place-items:center;color:#10131a;font-weight:500;padding:20px;text-align:center}
+.hud{position:absolute;inset-inline:12px;bottom:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:rgba(255,255,255,.9);color:#10131a;padding:8px 10px;border-radius:4px;box-shadow:0 2px 12px rgba(0,0,0,.15)}
+.hud .seg{display:flex;border:1px solid #b8c0cc;flex-wrap:wrap}
+.hud button{border:0;background:transparent;padding:0 12px;min-height:44px;cursor:pointer;color:#10131a}
+.hud button[aria-pressed=true]{background:#0b4f8a;color:#fff}
+.hud .sep{width:1px;align-self:stretch;background:#c9d0da}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #c1121f;outline-offset:2px}
+.vbtn{position:absolute;top:12px;inset-inline-start:12px;display:flex;gap:6px;flex-wrap:wrap;max-width:60%}
+.vbtn button{background:rgba(255,255,255,.9);color:#10131a;border:0;padding:0 12px;min-height:40px;border-radius:4px;cursor:pointer;box-shadow:0 1px 6px rgba(0,0,0,.12)}
+#stat{position:absolute;top:12px;inset-inline-end:12px;background:rgba(16,19,26,.8);color:#fff;padding:8px 12px;border-radius:4px;font-size:14px;max-width:min(300px,38%)}
+#stat b{color:#ffd0d3}
+@media(max-width:640px){#stat{display:none}.vbtn{max-width:100%}}
+.vpanel{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px 28px;padding:18px 16px 40px}
+.vpanel h2{font:700 20px/1.2 "Frank Ruhl Libre",serif;margin:0 0 8px}
+.vpanel label{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+.vpanel input[type=checkbox]{width:20px;height:20px;accent-color:#0b4f8a}
+.vpanel select{min-height:44px;padding:0 10px;border:1px solid var(--ln);background:var(--bg);width:100%;font-size:16px;margin-bottom:8px}
+.dim{color:var(--mut);font-size:15px}
+.vpanel ul{margin:0;padding-inline-start:1.2em}
+
+.hole{fill:var(--bg);stroke:light-dark(#7a0c14,#ff9aa0);stroke-width:.8}
+.pin{fill:var(--ink)}.pinl{stroke:var(--ink);stroke-width:2.5}
+.gus{fill:light-dark(#f0a3a8,#7a2a30);stroke:var(--cr);stroke-width:.8}
+.views{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:28px 36px}
+figure{margin:0}.wide{grid-column:1/-1}.hero svg{max-height:78vh}figcaption{font-weight:700;border-bottom:1px solid var(--ln);padding-bottom:4px;margin-bottom:8px}
+figcaption small{font-weight:400;color:var(--mut)}
+</style>
+<header class="top" style="border-bottom:0;padding-bottom:0"><div class="wrap">
+<h1>קופסת ציוד לעגלה: מזווה, עמדת שולחנות ומחסן לאירועים</h1>
+<p class="lead">קופסה של 3,300 × 1,800 × 1,200 מ״מ על שלד פלדה, לעגלה עם שני סרנים. בדופן השמאלית שני שליש מזווה מאחורי שתי כנפי דלת. השליש הנותר הוא דופן קבועה, ומבחוץ שני שולחנות מתקפלים יוצרים ר: אחד על הדופן ואחד על כנף המזווה הימנית, שנפתחת ל-90°. הדופן האחורית היא דלת אחת שנפתחת הצידה לימין. מיכל מים של 500 ליטר יושב נמוך מעל הסרנים. בפינות יש 4 ג׳קים עם רגל נשלפת ופין, כך שהקופסה יכולה לעמוד בשטח בלי העגלה.</p>
+<div class="kpis">
+<div><b class="c">~1597 ק״ג</b><span>משקל כולל, מיכל מלא</span></div>
+<div><b>~1097 ק״ג</b><span>עם מיכל ריק</span></div>
+<div><b>~397 ק״ג</b><span>שלד הפלדה</span></div>
+<div><b>1.9+</b><span>מקדם ביטחון מינימלי, חישוב שמרני</span></div>
+</div>
+<div class="warn">משקל: מלאה, הקופסה מגיעה לכ-1597 ק״ג. בדקו את המשקל הכולל המותר ברישיון העגלה ואת כושר הגרירה של הרכב. כדאי לנסוע עם מיכל ריק ולמלא באתר: זה חוסך 500 ק״ג.</div>
+</div></header>
+<div class="navw"><nav class="wrap nav" aria-label="ניווט בעמוד">
+<a href="#model">הדמיה</a><a href="#decisions">החלטות</a><a href="#layout">פריסה</a><a href="#materials">חומרים</a><a href="#weight">משקל</a><a href="#frame">שלד</a><a href="#jacks">ג׳קים והורדה</a><a href="#drawings">שרטוטים</a><a href="#cut">רשימת חיתוך</a><a href="#strength">חוזק</a><a href="#open">פתוח להחלטה</a>
+</nav></div>
+
+<h2 id="model" class="wrap" style="margin-top:.6em">הדמיה תלת-ממדית</h2>
+<section class="stage" id="stage">
+<canvas id="cv" aria-label="מודל תלת-ממדי של קופסת הציוד על העגלה"></canvas>
+<div id="load">טוען את המודל…</div>
+<div class="vbtn" role="group" aria-label="מבטים">
+<button data-v="iso">כללי</button><button data-v="side">דופן שמאל</button><button data-v="pan">מזווה</button><button data-v="tab">שולחנות</button><button data-v="rear">אחור</button><button data-v="top">מלמעלה</button>
+</div>
+<div id="stat" aria-live="polite"></div>
+<div class="hud">
+<div class="seg" role="group" aria-label="פתיחה">
+<button id="dPan" aria-pressed="true">מזווה</button><button id="dTab" aria-pressed="true">שולחנות</button><button id="dRear" aria-pressed="true">דלת אחורית</button>
+</div>
+<button id="dAll">סגור הכול</button>
+<span class="sep"></span>
+<div class="seg" role="group" aria-label="מיקום">
+<button id="bOn" aria-pressed="true">על העגלה</button><button id="bOff" aria-pressed="false">על הרגליים</button>
+</div>
+</div>
+</section>
+<section class="wrap vpanel">
+<div>
+<h2 style="margin:0 0 8px;font-size:20px">שכבות</h2>
+<label><input type="checkbox" id="lSkin" checked> דפנות, גג ודלתות</label>
+<label><input type="checkbox" id="lFrame" checked> שלד פלדה</label>
+<label><input type="checkbox" id="lGear" checked> מדפים וציוד בפנים</label>
+<label><input type="checkbox" id="lJacks" checked> ג׳קים</label>
+<label><input type="checkbox" id="lTrailer" checked> עגלה</label>
+</div>
+<div>
+<h2 style="margin:0 0 8px;font-size:20px">חיפוי וצבע</h2>
+<select id="skin" aria-label="חיפוי">
+<option value="alu">חיפוי אלומיניום</option>
+<option value="white">חיפוי לבן צבוע</option>
+<option value="glass">חיפוי שקוף (לראות פנימה)</option>
+</select>
+<select id="paint" aria-label="צבע השלד">
+<option value="primer">שלד: צבע יסוד אפור</option>
+<option value="galv">שלד: מגולוון</option>
+<option value="black">שלד: שחור משי</option>
+</select>
+</div>
+<div>
+<h2 style="margin:0 0 8px;font-size:20px">איך משתמשים</h2>
+<p class="dim">גוררים כדי לסובב, גלגלת או צביטה להגדלה, ו-Shift או לחצן ימני להזזה. הכפתורים למטה פותחים וסוגרים דלתות, ו„על הרגליים״ מראה את הקופסה יורדת מהעגלה. העגלה במודל היא עגלה שטוחה טיפוסית עם שני סרנים, והציוד בפנים הוא להמחשה.</p>
+</div>
+</section>
+
+<main class="wrap">
+<h2 id="decisions">מה הוחלט עד כה</h2>
+<div class="opts">
+<div class="opt"><h3>החלטות שלכם</h3>
+<ul>
+<li>קופסה של 3.3 × 1.8 מ׳, לציוד קמפינג להפקת אירועים קטנים בשטח.</li>
+<li>עגלה עם שני סרנים.</li>
+<li>רגל עם פין בכל פינה, על ג׳ק ריתוך עם רגל נשלפת.</li>
+<li>דופן שמאל מחולקת: ⅔ מזווה עם שתי כנפי דלת, ⅓ דופן קבועה בלי דלת.</li>
+<li>כנף המזווה הימנית נפתחת ל-90°.</li>
+<li>שולחנות מתקפלים בצורת ר על הצד החיצוני: על הדופן הקבועה ועל כנף המזווה הימנית.</li>
+<li>הדופן האחורית נפתחת הצידה, לכיוון ימין.</li>
+<li>ויתור על אלכסונים בשלד במקומות שהם חוסמים גישה.</li>
+<li>בפנים: מזווה, אחסון לכריות, מחצלות ורשתות צל, ומיכל מים של 500 ליטר.</li>
+</ul></div>
+<div class="opt rec"><h3>הנחות שלי, לאישור <span>לבדוק</span></h3>
+<ul>
+<li><b>סדר החלוקה:</b> המזווה בחלק הקדמי (2.2 מ׳ מהיצול) והדופן הקבועה מאחור. „כנף ימין״ היא הכנף שמימין למי שעומד מול הדופן השמאלית, הקרובה לדופן הקבועה. אפשר להפוך את הסדר.</li>
+<li><b>השולחנות:</b> שולחן ארוך (~950 × 450) על הדופן הקבועה, ושולחן קצר (~570 × 420) על הצד החיצוני של כנף המזווה הימנית, בחלק הרחוק מהציר. כשהכנף פתוחה ל-90°, השולחנות נפגשים בפינה ויוצרים ר. הגובה כ-90 ס״מ מהקרקע. בנסיעה שניהם מקופלים כלפי מעלה, צמודים לדופן ולכנף, ונעולים בסגרים.</li>
+<li><b>הדלת האחורית:</b> כנף אחת ברוחב 1.69 מ׳ על צירים בפינה האחורית-ימנית. בגלל תושבת הג׳ק בפינה היא נפתחת עד כ-115°, לא 180°.</li>
+<li><b>ג׳קים:</b> על תושבות אלכסוניות שבולטות 10 ס״מ מכל פינה, כדי לא לחסום את צירי הדלתות. במיקום הקודם, על הדופן, הג׳קים חסמו את כנפי הדלת.</li>
+<li><b>מיקום הסרנים</b> במודל ובשרטוטים הוא בערך. צריך למדוד את העגלה.</li>
+</ul></div>
+</div>
+
+<h2 id="layout">פריסת הקופסה</h2>
+<p>הכלל: כבד, נמוך ובמרכז; מה שמשתמשים בו הכי הרבה, קרוב לפתחים. מהפתח מגיעים בנוחות לעומק של כ-80 ס״מ, ולכן החצי שליד הדלתות מיועד לגישה מהירה והחצי הרחוק לאחסון שפחות זז.</p>
+<figure><svg viewBox="0 0 1189.0 854.4" role="img" aria-label="פריסת פנים"><defs><marker id="a" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" class="ah"/></marker></defs><rect class="shell" x="70.0" y="190.0" width="726.0" height="396.0"/><rect class="zs" x="81.0" y="201.0" width="231.0" height="176.0"/><text class="zt" x="196.5" y="285.0">ציוד מטבח</text><text class="zs2" x="196.5" y="302.0">סירים, צידניות, גזייה</text><rect class="zw" x="312.0" y="201.0" width="242.0" height="176.0"/><text class="zt" x="433.0" y="285.0">מיכל מים 500 ל׳</text><text class="zs2" x="433.0" y="302.0">נמוך, מעל הסרנים. מעליו: כריות</text><rect class="zl" x="554.0" y="201.0" width="231.0" height="176.0"/><text class="zt" x="669.5" y="285.0">ציוד ארוך</text><text class="zs2" x="669.5" y="302.0">עמודים, שולחנות. מעל: מחצלות ורשתות</text><rect class="zk" x="81.0" y="388.0" width="467.5" height="187.0"/><text class="zt" x="314.8" y="477.5">מזווה</text><text class="zs2" x="314.8" y="494.5">מדפים ב-3 קומות עם ארגזים</text><rect class="zt" x="559.5" y="388.0" width="225.5" height="187.0"/><text class="zt" x="672.2" y="477.5">ציוד לשולחנות</text><text class="zs2" x="672.2" y="494.5">כירה, מים, כלים. גישה מהדלת האחורית</text><line class="dopen" x1="81.0" y1="586.0" x2="81.0" y2="818.8"/><path class="swing" d="M313.8,586.0 A232.8,232.8 0 0 1 81.0,818.8"/><line class="dopen" x1="548.5" y1="586.0" x2="548.5" y2="818.8"/><path class="swing" d="M315.7,586.0 A232.8,232.8 0 0 0 548.5,818.8"/><rect class="tblp" x="565.0" y="586.0" width="209.0" height="99.0"/><rect class="tblp" x="555.1" y="689.4" width="92.4" height="125.4"/><text class="zs2" x="669.5" y="641.0">שולחן על הדופן</text><text class="zs2" x="601.3" y="753.2" transform="rotate(-90 601.3 753.2)">שולחן על הדלת</text><line class="dopen" x1="796.0" y1="201.0" x2="1133.0" y2="43.9"/><path class="swing" d="M796.0,572.8 A371.8,371.8 0 0 0 1133.0,43.9"/><text class="zs2" x="932.4" y="132.8">דלת אחורית נפתחת ימינה</text><line class="wall" x1="70.0" y1="190.0" x2="796.0" y2="190.0"/><line class="wall" x1="70.0" y1="190.0" x2="70.0" y2="586.0"/><line class="wall" x1="548.5" y1="586.0" x2="796.0" y2="586.0"/><line class="brkl" x1="70.0" y1="190.0" x2="48.0" y2="168.0"/><rect class="fs" x="41.0" y="161.0" width="14.3" height="14.3"/><line class="brkl" x1="796.0" y1="190.0" x2="818.0" y2="168.0"/><rect class="fs" x="811.0" y="161.0" width="14.3" height="14.3"/><line class="brkl" x1="70.0" y1="586.0" x2="48.0" y2="608.0"/><rect class="fs" x="41.0" y="601.0" width="14.3" height="14.3"/><line class="brkl" x1="796.0" y1="586.0" x2="818.0" y2="608.0"/><rect class="fs" x="811.0" y="601.0" width="14.3" height="14.3"/><text class="lb" x="202.0" y="178.0">דופן ימין (סגורה, עם אלכסונים)</text><text class="lbr" x="433.0" y="839.0">דופן שמאל: ⅔ מזווה (2 כנפיים) | ⅓ דופן קבועה עם שולחנות</text><text class="lb" x="64.5" y="388.0" transform="rotate(-90 64.5 388.0)">חזית (יצול) ←</text><circle class="axle" cx="356.0" cy="180.1" r="4"/><circle class="axle" cx="510.0" cy="180.1" r="4"/><text class="lb" x="521.0" y="184.1" direction="rtl" style="text-anchor:end">2 סרנים, בערך</text></svg></figure>
+<div class="opts">
+<div class="opt"><h3>מזווה (⅔ הקדמיים)</h3>
+<ul>
+<li>פתח של 2,125 מ״מ עם 2 כנפיים של כ-1,060 × 990. כל כנף על 4 צירי נירוסטה: השמאלית בעמוד הפינה הקדמי, הימנית בעמוד החוצץ. הכנפיים נפגשות באמצע וננעלות במנעול מוט של דלת משאית.</li>
+<li>מדפים ב-3 קומות לעומק של כ-80 ס״מ, עם ארגזים שנשלפים החוצה. המדפים מוברגים לשלד ולרצפה, וכל ארגז נקשר כדי שלא ייפול בנסיעה.</li>
+<li>הכנף השמאלית נפתחת עד כ-150° ומתחברת לדופן עם וו. הכנף הימנית נפתחת ל-90° ונשארת שם, כי עליה השולחן.</li>
+</ul></div>
+<div class="opt"><h3>שולחנות בצורת ר</h3>
+<ul>
+<li><b>על הדופן הקבועה</b> (⅓ האחורי, 1,025 מ״מ): שולחן של כ-950 × 450 מ״מ על צירים בגובה 250 מ״מ מעל תחתית הבסיס. מבפנים יש קורת גיבוי לצירים, ובדופן יש גם אלכסון, כי אין בה פתח.</li>
+<li><b>על כנף המזווה הימנית:</b> שולחן של כ-570 × 420 מ״מ על הצד החיצוני, בחלק הרחוק מהציר. כשהכנף פתוחה ל-90° הוא פונה אחורה, אל השולחן שעל הדופן, ויחד הם יוצרים ר.</li>
+<li>כל שולחן נשען על 2 זרועות מתקפלות. בנסיעה הוא מקופל כלפי מעלה ונעול בסגרים.</li>
+<li>מעצור ב-90° נועל את הכנף הימנית כשהשולחן פתוח, כדי שרוח או מישהו שנשען לא יזיזו אותה.</li>
+<li>גובה: כ-90 ס״מ מהקרקע על העגלה, וכ-1 מ׳ על הרגליים. אפשר להנמיך את קו הצירים.</li>
+<li>הציוד לשולחנות (כירה, מים, כלים) נמצא מאחורי הדופן הקבועה, ומגיעים אליו מהדלת האחורית.</li>
+</ul></div>
+<div class="opt"><h3>מיכל המים</h3>
+<ul>
+<li>מיכל מלבני נמוך, בסביבות 110 × 80 × 65 ס״מ (לבדוק מול הדגם), צמוד לדופן הימנית ובין שני הסרנים.</li>
+<li>יושב על 5 קורות רצפה, 2 מהן נוספו בגללו, עם רצועות קשירה לשלד.</li>
+<li>הצד הימני נושא כ-938 ק״ג והצד השמאלי כ-660 ק״ג. הדופן הימנית נשארה סגורה ועם אלכסונים, והיא הצד החזק.</li>
+</ul></div>
+<div class="opt"><h3>אחסון ודלת אחורית</h3>
+<ul>
+<li><b>ציוד ארוך</b> (עמודים ושולחנות מתקפלים) מחליקים פנימה דרך הדלת האחורית, לאורך הדופן הימנית.</li>
+<li><b>מדף מעל המיכל והציוד הארוך:</b> כריות, מחצלות מגולגלות ורשתות צל.</li>
+<li><b>דלת אחורית:</b> כנף אחת של כ-1,690 × 990 מ״מ על 4 צירים בצד ימין. היא נפתחת הצידה לימין עד כ-115° ונתפסת בוו. זו כנף רחבה, ולכן יש בה אלכסון פנימי נגד שקיעה ומנעול מוט. כדאי לא לפתוח אותה ברוח חזקה.</li>
+<li>דרך הדלת האחורית מגיעים לציוד הארוך ולציוד של השולחנות.</li>
+<li>אטם EPDM סביב כל הפתחים. הצד השמאלי פונה לכביש, אז בעצירה בצד הדרך פותחים אותו רק כשבטוח.</li>
+</ul></div>
+</div>
+
+<h2 id="materials">חומרי דפנות וגג: עוד לא נבחרו</h2>
+<p>שטח הדפנות והגג יחד הוא כ-18 מ״ר. בצד הדלתות ובגב אין אלכסונים, ולכן חיפוי שמודבק ומסומרר לשלד גם מוסיף לו קשיחות.</p>
+<table class="stack" style="width:100%;border-collapse:collapse">
+<thead><tr><th>חומר</th><th>משקל לכל הקופסה</th><th>יתרונות</th><th>חסרונות</th></tr></thead>
+<tbody>
+<tr><td>פח אלומיניום 2 מ״מ, מסמרות ודבק</td><td>~100 ק״ג</td><td>קל, לא מחליד, כמעט בלי תחזוקה</td><td>בלי בידוד, מתחמם בשמש, נשקע במכה</td></tr>
+<tr><td>פאנל מבודד (סנדוויץ׳) 30–40 מ״מ</td><td>~200 ק״ג</td><td>בידוד טוב למזווה ולמים בשמש, נראה גמור</td><td>כבד, יקר, מקטין את הפנים</td></tr>
+<tr><td>דיקט ימי 12 מ״מ, צבוע או מצופה</td><td>~140 ק״ג</td><td>קל לעבודה, קל לחבר אליו מדפים</td><td>צריך איטום וצביעה כל כמה שנים</td></tr>
+<tr><td>פח פלדה מגולוון 1 מ״מ</td><td>~145 ק״ג</td><td>זול, חזק למכות</td><td>כבד, חלודה בחורי ברגים, חם</td></tr>
+</tbody></table>
+<p>מה שהייתי בוחר: דפנות מאלומיניום, וגג מאלומיניום בצבע לבן או מפאנל מבודד דק. ברצפה דיקט ימי 18 מ״מ עם ציפוי נגד החלקה. למזווה בשמש הישראלית כדאי לשקול בידוד, לפחות בגג.</p>
+
+<h2 id="weight">משקל</h2>
+<table style="width:100%;border-collapse:collapse" class="stack">
+<thead><tr><th>רכיב</th><th>ק״ג</th></tr></thead>
+<tbody><tr><td>שלד, פלטות ותומכות</td><td>397</td></tr><tr><td>4 ג׳קים (הערכה)</td><td>50</td></tr><tr><td>רצפה: דיקט ימי 18 מ״מ</td><td>75</td></tr><tr><td>דפנות וגג (הערכה, אלומיניום 2 מ״מ)</td><td>100</td></tr><tr><td>2 כנפי מזווה, דלת אחורית וצירים</td><td>70</td></tr><tr><td>מדפי מזווה</td><td>60</td></tr><tr><td>2 שולחנות מתקפלים ופרזול</td><td>30</td></tr><tr><td>מדפים נוספים</td><td>30</td></tr><tr><td>מיכל מים ריק</td><td>35</td></tr><tr><td>מים, 500 ליטר</td><td>500</td></tr><tr><td>ציוד: כריות, מחצלות, רשתות, כלים (הנחה)</td><td>250</td></tr></tbody>
+<tfoot><tr><td><b>סה״כ מלא</b></td><td><b>~1597</b></td></tr><tr><td>עם מיכל ריק</td><td>~1097</td></tr></tfoot>
+</table>
+<p class="lb" style="text-align:start">הציוד, הג׳קים והדפנות הם הערכות. כדאי לעדכן אותם כשתדעו מה נכנס.</p>
+
+<h2 id="frame">השלד: איך הוא נשאר קשיח עם כל הפתחים</h2>
+<ul>
+<li><b>נשארו עם אלכסונים:</b> הדופן הימנית והקצה הקדמי, הקירות שאין בהם פתחים. הם מחזיקים את הקופסה ישרה.</li>
+<li><b>X בגג:</b> פסי פלדה 40×5 באלכסון בכל אחד מ-3 שדות הגג. הם מעבירים את הכוחות מהצדדים הפתוחים לצדדים הסגורים. הרצפה עושה את אותה עבודה בתנאי שהדיקט מוברג לכל קורה, בורג כל 15 ס״מ.</li>
+<li><b>דופן שמאל:</b> עמוד חוצץ ב-2,200 מ״מ, ומשקוף RHS 100×50×3 לכל האורך. בפתח המזווה אין אלכסונים. בשליש האחורי, שהוא דופן קבועה, יש אלכסון וקורת גיבוי לצירי השולחן.</li>
+<li><b>קצה אחורי:</b> אין אלכסונים ואין עמוד אמצעי. יש משקוף RHS 100×50×3, ועמוד הפינה האחורי-ימני נושא את צירי הדלת.</li>
+<li><b>עמודי הפינה</b> עבו ל-SHS 50×50×4, עם גאסטים למעלה ולמטה בכל פינה פתוחה.</li>
+<li><b>קורות בסיס אורכיות</b> RHS 100×60×5, ועוד 2 קורות רצפה מתחת למיכל.</li>
+<li><b>תושבות לג׳קים</b> בכל פינה, באלכסון של 45° החוצה, מרותכות לקורות הבסיס ולעמוד הפינה.</li>
+</ul>
+
+<h2 id="jacks">ג׳קים והורדת הקופסה מהעגלה</h2>
+<div class="opts">
+<div class="opt rec"><h3>א׳ — ג׳ק ריתוך מרובע עם רגל נשלפת <span>מומלץ</span></h3>
+<p>ג׳ק עגלה שקונים מוכן (Square weld-on jack, drop leg). הרגל הנשלפת יורדת לקרקע וננעלת בפין, ואז מסובבים ידית והבורג מרים. דגמים נפוצים של 7,000 lb: מהלך רגל נשלפת כ-350 מ״מ, מהלך בורג כ-385 מ״מ, צינור חיצוני 57–65 מ״מ. יש דגמים שאפשר לסובב עם מברגה נטענת.</p></div>
+<div class="opt"><h3>ב׳ — רגל עם פין שלכם + ג׳ק בקבוק נייד</h3>
+<p>רגל טלסקופית מתוצרת עצמית (שרוול 80×80, רגל 70×70, פין Ø20) עם אוזן הרמה ומדף נשלף. ג׳ק בקבוק אחד של 2–3 טון עובר מפינה לפינה. זה זול יותר, אבל איטי, ובכל צעד הפינה נשענת רק על הג׳ק.</p></div>
+</div>
+<p>כושר ההרמה של כל ג׳ק צריך להיות לפחות 1,000 ק״ג. בפועל כל פינה נושאת עד כ-469 ק״ג, אבל הקופסה לא תמיד מאוזנת.</p>
+<h3>הורדה מהעגלה (אפשרות א׳)</h3>
+<ol>
+<li>לחנות על משטח ישר וקשה, להשאיר את העגלה מחוברת לרכב, למשוך בלם יד ולשים סדי גלגלים. על אדמה רכה מניחים לוח עבה מתחת לכל רגל.</li>
+<li>לשחרר את העיגון בין הקופסה לעגלה.</li>
+<li>בכל פינה: לשלוף את הפין, להוריד את הרגל הנשלפת עד שהיא כמעט נוגעת בקרקע ולנעול בפין.</li>
+<li>לסובב כל ג׳ק עד שהרגל נוגעת בקרקע.</li>
+<li>להרים בסבבים: כ-2 ס״מ בכל פינה, ואז לפינה הבאה. לא לתת להפרש בין הפינות לעבור 2–3 ס״מ.</li>
+<li>כשיש 50 מ״מ לפחות בין תחתית הקופסה למשטח העגלה, מתקינים את התומכות ומוציאים את העגלה לאט ובקו ישר.</li>
+</ol>
+<p><b>העמסה חזרה:</b> נכנסים ברוורס בין הרגליים, מורידים בסבבים עד שהקופסה יושבת על העגלה, ממשיכים לסובב עד שהרגליים באוויר, מרימים את הרגליים הנשלפות ונועלים בפין. אחר כך מעגנים את הקופסה לעגלה. אף אחד לא נכנס מתחת לקופסה כשהיא מורמת.</p>
+
+<h2 id="drawings">שרטוטים</h2>
+<div class="legend"><span><i style="background:var(--pr)"></i>בסיס</span><span><i style="background:var(--ink)"></i>עמודים ומשקופים</span><span><i style="background:#7d8796"></i>אלכסונים</span><span><i style="background:var(--cr)"></i>ג׳קים ורגליים</span><span><i style="background:rgba(11,79,138,.3)"></i>דלתות</span><span><i style="background:#b07a1a"></i>X בגג</span></div>
+<figure><svg viewBox="-502.3 -242.0 1363.8 856.0" role="img" aria-label="מבט איזומטרי של השלד"><defs><marker id="a" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" class="ah"/></marker></defs><polygon class="gnd" points="0.0,73.6 540.4,385.6 207.8,577.6 -332.6,265.6"/><polygon class="tr" points="24.2,50.0 398.4,266.0 183.6,390.0 -190.5,174.0"/><line class="mh" x1="0.0" y1="-88.0" x2="0.0" y2="-123.2" stroke-width="2.9"/><line class="ms" x1="0.0" y1="-8.0" x2="0.0" y2="-88.0" stroke-width="9.4"/><line class="ml" x1="0.0" y1="104.0" x2="0.0" y2="-8.0" stroke-width="7.2"/><line class="ms" x1="0.0" y1="-36.0" x2="0.0" y2="-52.0" stroke-width="5.8"/><line class="mw" x1="0.0" y1="0.0" x2="0.0" y2="-192.0" stroke-width="7.2"/><line class="mr" x1="0.0" y1="64.0" x2="92.8" y2="50.4" stroke-width="5.8"/><line class="md" x1="0.0" y1="0.0" x2="-124.7" y2="-120.0" stroke-width="5.8"/><line class="md" x1="0.0" y1="0.0" x2="152.4" y2="-104.0" stroke-width="5.8"/><line class="mw" x1="-249.4" y1="-48.0" x2="0.0" y2="-192.0" stroke-width="7.2"/><line class="mw" x1="-124.7" y1="72.0" x2="-124.7" y2="-120.0" stroke-width="5.8"/><line class="mb" x1="-249.4" y1="144.0" x2="0.0" y2="0.0" stroke-width="14.4"/><line class="mw" x1="152.4" y1="88.0" x2="152.4" y2="-104.0" stroke-width="5.8"/><line class="md" x1="-249.4" y1="144.0" x2="-124.7" y2="-120.0" stroke-width="5.8"/><line class="mx" x1="0.0" y1="-192.0" x2="-97.0" y2="40.0" stroke-width="4.3"/><line class="mx" x1="-249.4" y1="-48.0" x2="152.4" y2="-104.0" stroke-width="4.3"/><line class="mc" x1="76.2" y1="44.0" x2="-173.2" y2="188.0" stroke-width="11.5"/><line class="mw" x1="0.0" y1="-192.0" x2="457.3" y2="72.0" stroke-width="7.2"/><line class="mb" x1="0.0" y1="0.0" x2="457.3" y2="264.0" stroke-width="14.4"/><line class="mw" x1="-249.4" y1="144.0" x2="-249.4" y2="-48.0" stroke-width="7.2"/><line class="mh" x1="-277.1" y1="72.0" x2="-321.5" y2="62.4" stroke-width="2.9"/><line class="ms" x1="-249.4" y1="108.0" x2="-277.1" y2="108.0" stroke-width="5.8"/><line class="ms" x1="-277.1" y1="152.0" x2="-277.1" y2="72.0" stroke-width="9.4"/><line class="ml" x1="-277.1" y1="264.0" x2="-277.1" y2="152.0" stroke-width="7.2"/><line class="mw" x1="152.4" y1="-104.0" x2="-97.0" y2="40.0" stroke-width="5.8"/><line class="mc" x1="152.4" y1="88.0" x2="-97.0" y2="232.0" stroke-width="11.5"/><line class="mr" x1="-277.1" y1="224.0" x2="-162.1" y2="197.6" stroke-width="5.8"/><line class="mw" x1="304.8" y1="176.0" x2="304.8" y2="-16.0" stroke-width="5.8"/><line class="mc" x1="190.5" y1="110.0" x2="-58.9" y2="254.0" stroke-width="11.5"/><line class="mx" x1="152.4" y1="-104.0" x2="55.4" y2="128.0" stroke-width="4.3"/><line class="mx" x1="-97.0" y1="40.0" x2="304.8" y2="-16.0" stroke-width="4.3"/><line class="mc" x1="228.6" y1="132.0" x2="-20.8" y2="276.0" stroke-width="11.5"/><line class="md" x1="457.3" y1="264.0" x2="304.8" y2="-16.0" stroke-width="5.8"/><line class="mc" x1="266.7" y1="154.0" x2="17.3" y2="298.0" stroke-width="11.5"/><line class="mr" x1="485.0" y1="344.0" x2="370.0" y2="210.4" stroke-width="5.8"/><line class="mw" x1="304.8" y1="-16.0" x2="55.4" y2="128.0" stroke-width="5.8"/><line class="mc" x1="304.8" y1="176.0" x2="55.4" y2="320.0" stroke-width="11.5"/><line class="mw" x1="457.3" y1="264.0" x2="457.3" y2="72.0" stroke-width="7.2"/><line class="mh" x1="485.0" y1="192.0" x2="529.3" y2="182.4" stroke-width="2.9"/><line class="ms" x1="457.3" y1="228.0" x2="485.0" y2="228.0" stroke-width="5.8"/><line class="ms" x1="485.0" y1="272.0" x2="485.0" y2="192.0" stroke-width="9.4"/><line class="ml" x1="485.0" y1="384.0" x2="485.0" y2="272.0" stroke-width="7.2"/><line class="mw" x1="-249.4" y1="-40.0" x2="207.8" y2="224.0" stroke-width="14.4"/><line class="mb" x1="207.8" y1="408.0" x2="-249.4" y2="144.0" stroke-width="14.4"/><line class="mx" x1="304.8" y1="-16.0" x2="207.8" y2="216.0" stroke-width="4.3"/><line class="mx" x1="55.4" y1="128.0" x2="457.3" y2="72.0" stroke-width="4.3"/><line class="mc" x1="381.1" y1="220.0" x2="131.6" y2="364.0" stroke-width="11.5"/><line class="mw" x1="55.4" y1="320.0" x2="55.4" y2="128.0" stroke-width="7.2"/><line class="mw" x1="55.4" y1="320.0" x2="55.4" y2="128.0" stroke-width="7.2"/><line class="mw" x1="457.3" y1="80.0" x2="207.8" y2="224.0" stroke-width="14.4"/><line class="mb" x1="457.3" y1="264.0" x2="207.8" y2="408.0" stroke-width="14.4"/><line class="md" x1="200.9" y1="388.0" x2="58.9" y2="146.0" stroke-width="5.8"/><line class="mr" x1="207.8" y1="504.0" x2="115.0" y2="357.6" stroke-width="5.8"/><line class="mw" x1="207.8" y1="408.0" x2="207.8" y2="216.0" stroke-width="7.2"/><line class="ms" x1="207.8" y1="372.0" x2="207.8" y2="388.0" stroke-width="5.8"/><line class="ms" x1="207.8" y1="432.0" x2="207.8" y2="352.0" stroke-width="9.4"/><line class="ml" x1="207.8" y1="544.0" x2="207.8" y2="432.0" stroke-width="7.2"/><line class="mh" x1="207.8" y1="352.0" x2="207.8" y2="368.0" stroke-width="2.9"/><polygon class="door" points="-242.5,132.0 -412.3,200.7 -412.3,40.7 -242.5,-28.0"/><polygon class="door" points="52.0,302.0 -94.6,386.6 -94.6,226.6 52.0,142.0"/><polygon class="door" points="450.3,252.0 761.5,317.4 761.5,157.4 450.3,92.0"/><polygon class="tbl" points="62.4,284.0 196.8,361.6 134.4,397.6 0.0,320.0"/><polygon class="tbl" points="-9.0,318.0 49.2,351.6 -29.8,397.2 -88.0,363.6"/><line class="ld" x1="-20.8" y1="276.0" x2="9.2" y2="336.0"/><circle class="ldc" cx="-20.8" cy="276.0" r="3"/><text class="co" x="9.2" y="331.0">בסיס RHS 100×60</text><line class="ld" x1="55.4" y1="204.8" x2="115.4" y2="54.8"/><circle class="ldc" cx="55.4" cy="204.8" r="3"/><text class="co" x="115.4" y="49.8">עמוד חוצץ: ⅔ | ⅓</text><line class="ld" x1="207.8" y1="484.0" x2="267.8" y2="524.0"/><circle class="ldc" cx="207.8" cy="484.0" r="3"/><text class="co" x="267.8" y="519.0">ג׳ק על תושבת פינה</text><line class="ld" x1="-62.4" y1="-60.0" x2="-152.4" y2="-90.0"/><circle class="ldc" cx="-62.4" cy="-60.0" r="3"/><text class="co" x="-152.4" y="-95.0">אלכסון (קצה קדמי)</text><line class="ld" x1="20.8" y1="100.0" x2="-99.2" y2="140.0"/><circle class="ldc" cx="20.8" cy="100.0" r="3"/><text class="co" x="-99.2" y="135.0">העגלה (יוצאת מתחת)</text><line class="ld" x1="-406.5" y1="101.3" x2="-466.5" y2="221.3"/><circle class="ldc" cx="-406.5" cy="101.3" r="3"/><text class="co" x="-466.5" y="216.3">כנפי המזווה</text><line class="ld" x1="-20.1" y1="358.0" x2="39.9" y2="468.0"/><circle class="ldc" cx="-20.1" cy="358.0" r="3"/><text class="co" x="39.9" y="463.0">שולחנות בצורת ר</text><line class="ld" x1="605.9" y1="204.7" x2="695.9" y2="164.7"/><circle class="ldc" cx="605.9" cy="204.7" r="3"/><text class="co" x="695.9" y="159.7">דלת אחורית, נפתחת ימינה</text><line class="ld" x1="-48.5" y1="-76.0" x2="-78.5" y2="-136.0"/><circle class="ldc" cx="-48.5" cy="-76.0" r="3"/><text class="co" x="-78.5" y="-141.0">X בגג</text></svg><figcaption style="border:0;font-weight:400;color:var(--mut);text-align:center">השלד עם הדלתות והשולחנות פתוחים, עומד על 4 רגליים. כל המידות במ״מ.</figcaption></figure>
+<div class="views">
+<figure class="wide"><figcaption>דופן שמאל, מבחוץ <small>מזווה ודופן קבועה, השולחנות מקופלים, הקופסה על העגלה</small></figcaption><svg viewBox="0 0 880.0 510.0" role="img" aria-label="דופן שמאל: מזווה ודופן קבועה"><defs><marker id="a" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" class="ah"/></marker></defs><line class="gl" x1="30.0" y1="480.0" x2="850.0" y2="480.0"/><rect class="tr" x="170.0" y="350.0" width="540.0" height="26.0"/><circle class="tr" cx="370.0" cy="424.0" r="56.0"/><circle class="tr" cx="510.0" cy="424.0" r="56.0"/><line class="tr" x1="170.0" y1="366.0" x2="30.0" y2="386.0"/><rect class="fb" x="110.0" y="330.0" width="660.0" height="20.0"/><rect class="fw" x="110.0" y="110.0" width="660.0" height="20.0"/><rect class="fw" x="110.0" y="130.0" width="10.0" height="200.0"/><rect class="fw" x="545.0" y="130.0" width="10.0" height="200.0"/><rect class="fw" x="760.0" y="130.0" width="10.0" height="200.0"/><rect class="awn" x="555.0" y="130.0" width="205.0" height="200.0"/><line class="fd" x1="760.0" y1="330.0" x2="555.0" y2="130.0" stroke-width="8.0"/><rect class="dleaf" x="121.0" y="132.0" width="211.0" height="196.0"/><line class="ddiag" x1="121.0" y1="132.0" x2="332.0" y2="328.0"/><rect class="dleaf" x="334.0" y="132.0" width="210.0" height="196.0"/><line class="ddiag" x1="544.0" y1="132.0" x2="334.0" y2="328.0"/><rect class="tblp" x="560.0" y="210.0" width="190.0" height="90.0"/><rect class="tblp" x="337.0" y="216.0" width="114.0" height="84.0"/><rect class="hinge" x="117.0" y="306.0" width="6" height="16.0"/><rect class="hinge" x="117.0" y="250.0" width="6" height="16.0"/><rect class="hinge" x="117.0" y="194.0" width="6" height="16.0"/><rect class="hinge" x="117.0" y="142.0" width="6" height="16.0"/><rect class="hinge" x="542.0" y="306.0" width="6" height="16.0"/><rect class="hinge" x="542.0" y="250.0" width="6" height="16.0"/><rect class="hinge" x="542.0" y="194.0" width="6" height="16.0"/><rect class="hinge" x="542.0" y="142.0" width="6" height="16.0"/><line class="rod" x1="320.0" y1="132.0" x2="320.0" y2="328.0"/><rect class="hinge" x="316.0" y="210.0" width="8" height="40.0"/><line class="rod" x1="346.0" y1="132.0" x2="346.0" y2="328.0"/><rect class="hinge" x="342.0" y="210.0" width="8" height="40.0"/><rect class="brk" x="90.0" y="260.0" width="20.0" height="90.0"/><rect class="fl" x="85.0" y="360.0" width="10.0" height="15.0"/><rect class="fs" x="83.5" y="260.0" width="13.0" height="100.0"/><rect class="fs" x="81.0" y="244.0" width="18.0" height="16.0"/><rect class="fl" x="75.0" y="373.0" width="30.0" height="2.0"/><rect class="brk" x="770.0" y="260.0" width="20.0" height="90.0"/><rect class="fl" x="785.0" y="360.0" width="10.0" height="15.0"/><rect class="fs" x="783.5" y="260.0" width="13.0" height="100.0"/><rect class="fs" x="781.0" y="244.0" width="18.0" height="16.0"/><rect class="fl" x="775.0" y="373.0" width="30.0" height="2.0"/><line class="ext" x1="120.0" y1="110.0" x2="120.0" y2="60.0"/><line class="ext" x1="545.0" y1="110.0" x2="545.0" y2="60.0"/><line class="dm" x1="120.0" y1="60.0" x2="545.0" y2="60.0" marker-start="url(#a)" marker-end="url(#a)"/><text class="dt" x="332.5" y="54.0">מזווה: פתח 2125</text><line class="ext" x1="555.0" y1="110.0" x2="555.0" y2="60.0"/><line class="ext" x1="760.0" y1="110.0" x2="760.0" y2="60.0"/><line class="dm" x1="555.0" y1="60.0" x2="760.0" y2="60.0" marker-start="url(#a)" marker-end="url(#a)"/><text class="dt" x="657.5" y="54.0">דופן קבועה: 1025</text><line class="ext" x1="810.0" y1="300.0" x2="840.0" y2="300.0"/><line class="ext" x1="810.0" y1="210.0" x2="840.0" y2="210.0"/><line class="dm2" x1="840.0" y1="300.0" x2="840.0" y2="210.0" marker-start="url(#a)" marker-end="url(#a)"/><text class="dt" x="834.0" y="255.0" transform="rotate(-90 834.0 255.0)">450</text><line class="ext" x1="810.0" y1="330.0" x2="840.0" y2="330.0"/><line class="ext" x1="810.0" y1="300.0" x2="840.0" y2="300.0"/><line class="dm2" x1="840.0" y1="330.0" x2="840.0" y2="300.0" marker-start="url(#a)" marker-end="url(#a)"/><text class="dt" x="834.0" y="315.0" transform="rotate(-90 834.0 315.0)">150</text><line class="ext" x1="70.0" y1="480.0" x2="40.0" y2="480.0"/><line class="ext" x1="70.0" y1="300.0" x2="40.0" y2="300.0"/><line class="dm3" x1="40.0" y1="480.0" x2="40.0" y2="300.0" marker-start="url(#a)" marker-end="url(#a)"/><text class="dt" x="34.0" y="390.0" transform="rotate(-90 34.0 390.0)">~900 גובה השולחנות</text><text class="lb" x="226.0" y="195.0">כנף שמאל: עד 150°</text><text class="lb" x="439.0" y="195.0">כנף ימין: 90°</text><text class="lbr" x="655.0" y="260.0">שולחן על הדופן, מקופל</text><text class="lbr" x="394.0" y="263.0">שולחן על הדלת, מקופל</text><text class="lb" x="140.0" y="498.0">← חזית (יצול)</text></svg></figure>
+<figure class="wide"><figcaption>דופן ימין (סגורה) <small>רגליים פתוחות 750 מ״מ</small></figcaption><svg viewBox="0 0 880.0 490.0" role="img" aria-label="מבט צד"><defs><marker id="a" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" class="ah"/></marker></defs><line class="gl" x1="30.0" y1="451.6" x2="850.0" y2="451.6"/><rect class="tr" x="160.0" y="320.0" width="630.0" height="0.0"/><rect class="tr" x="160.0" y="320.0" width="640.0" height="24.0"/><circle class="tr" cx="370.0" cy="394.0" r="56.0"/><circle class="tr" cx="510.0" cy="394.0" r="56.0"/><line class="tr" x1="160.0" y1="332.0" x2="-10.0" y2="390.0"/><rect class="fb" x="110.0" y="280.0" width="660.0" height="20.0"/><rect class="fw" x="110.0" y="60.0" width="660.0" height="10.0"/><rect class="fw" x="110.0" y="70.0" width="10.0" height="210.0"/><rect class="fw" x="760.0" y="70.0" width="10.0" height="210.0"/><rect class="fw" x="326.0" y="70.0" width="8.0" height="210.0"/><rect class="fw" x="546.0" y="70.0" width="8.0" height="210.0"/><line class="fd" x1="120.0" y1="280.0" x2="326.0" y2="70.0" stroke-width="8.0"/><line class="fd" x1="760.0" y1="280.0" x2="554.0" y2="70.0" stroke-width="8.0"/><rect class="brk" x="90.0" y="210.0" width="20.0" height="90.0"/><rect class="fl" x="85.0" y="310.0" width="10.0" height="140.0"/><rect class="fs" x="83.5" y="210.0" width="13.0" height="100.0"/><rect class="fs" x="81.0" y="194.0" width="18.0" height="16.0"/><rect class="fl" x="75.0" y="448.0" width="30.0" height="2.0"/><line class="fr" x1="90.0" y1="400.0" x2="250.0" y2="300.0" stroke-width="8.0"/><rect class="brk" x="770.0" y="210.0" width="20.0" height="90.0"/><rect class="fl" x="785.0" y="310.0" width="10.0" height="140.0"/><rect class="fs" x="783.5" y="210.0" width="13.0" height="100.0"/><rect class="fs" x="781.0" y="194.0" width="18.0" height="16.0"/><rect class="fl" x="775.0" y="448.0" width="30.0" height="2.0"/><line class="fr" x1="790.0" y1="400.0" x2="630.0" y2="300.0" stroke-width="8.0"/><line class="ext" x1="110.0" y1="60.0" x2="110.0" y2="32.0"/><line class="ext" x1="770.0" y1="60.0" x2="770.0" y2="32.0"/><line class="dm" x1="110.0" y1="32.0" x2="770.0" y2="32.0" marker-start="url(#a)" marker-end="url(#a)"/><text class="dt" x="440.0" y="26.0">3300</text><line class="ext" x1="110.0" y1="60.0" x2="110.0" y2="48.0"/><line class="ext" x1="330.0" y1="60.0" x2="330.0" y2="48.0"/><line class="dm2" x1="110.0" y1="48.0" x2="330.0" y2="48.0" marker-start="url(#a)" marker-end="url(#a)"/><text class="dt" x="220.0" y="42.0">1100</text><line class="ext" x1="330.0" y1="60.0" x2="330.0" y2="48.0"/><line class="ext" x1="550.0" y1="60.0" x2="550.0" y2="48.0"/><line class="dm2" x1="330.0" y1="48.0" x2="550.0" y2="48.0" marker-start="url(#a)" marker-end="url(#a)"/><text class="dt" x="440.0" y="42.0">1100</text><line class="ext" x1="806.0" y1="300.0" x2="836.0" y2="300.0"/><line class="ext" x1="806.0" y1="60.0" x2="836.0" y2="60.0"/><line class="dm" x1="836.0" y1="300.0" x2="836.0" y2="60.0" marker-start="url(#a)" marker-end="url(#a)"/><text class="dt" x="830.0" y="180.0" transform="rotate(-90 830.0 180.0)">1200</text><line class="ext" x1="806.0" y1="450.0" x2="836.0" y2="450.0"/><line class="ext" x1="806.0" y1="300.0" x2="836.0" y2="300.0"/><line class="dm" x1="836.0" y1="450.0" x2="836.0" y2="300.0" marker-start="url(#a)" marker-end="url(#a)"/><text class="dt" x="830.0" y="375.0" transform="rotate(-90 830.0 375.0)">750 (מתכוונן)</text><line class="ext" x1="74.0" y1="450.0" x2="49.0" y2="450.0"/><line class="ext" x1="74.0" y1="320.0" x2="49.0" y2="320.0"/><line class="dm2" x1="49.0" y1="450.0" x2="49.0" y2="320.0" marker-start="url(#a)" marker-end="url(#a)"/><text class="dt" x="43.0" y="385.0" transform="rotate(-90 43.0 385.0)">משטח העגלה ~650</text><text class="lbr" x="440.0" y="337.6">מרווח ≥ 50 מעל משטח העגלה לפני היציאה</text><text class="lb" x="242.0" y="469.6">קרקע ישרה וקשה</text></svg></figure>
+<figure><figcaption>קצה קדמי <small>עם אלכסונים. העגלה יוצאת בין הרגליים</small></figcaption><svg viewBox="0 0 596.0 510.0" role="img" aria-label="מבט קצה"><defs><marker id="a" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" class="ah"/></marker></defs><line class="gl" x1="80.0" y1="441.6" x2="580.0" y2="441.6"/><rect class="tr" x="200.0" y="310.0" width="260.0" height="24.0"/><rect class="tr" x="186.0" y="328.0" width="33.0" height="112.0"/><rect class="tr" x="441.0" y="328.0" width="33.0" height="112.0"/><rect class="fb" x="150.0" y="270.0" width="360.0" height="20.0"/><rect class="fw" x="150.0" y="50.0" width="360.0" height="10.0"/><rect class="fw" x="150.0" y="60.0" width="10.0" height="210.0"/><rect class="fw" x="500.0" y="60.0" width="10.0" height="210.0"/><rect class="fw" x="326.0" y="60.0" width="8.0" height="210.0"/><line class="fd" x1="160.0" y1="270.0" x2="326.0" y2="60.0" stroke-width="8.0"/><line class="fd" x1="500.0" y1="270.0" x2="334.0" y2="60.0" stroke-width="8.0"/><rect class="brk" x="130.0" y="200.0" width="20.0" height="90.0"/><rect class="fl" x="125.0" y="300.0" width="10.0" height="140.0"/><rect class="fs" x="123.5" y="200.0" width="13.0" height="100.0"/><rect class="fs" x="121.0" y="184.0" width="18.0" height="16.0"/><rect class="fl" x="115.0" y="438.0" width="30.0" height="2.0"/><rect class="brk" x="510.0" y="200.0" width="20.0" height="90.0"/><rect class="fl" x="525.0" y="300.0" width="10.0" height="140.0"/><rect class="fs" x="523.5" y="200.0" width="13.0" height="100.0"/><rect class="fs" x="521.0" y="184.0" width="18.0" height="16.0"/><rect class="fl" x="515.0" y="438.0" width="30.0" height="2.0"/><line class="ext" x1="150.0" y1="50.0" x2="150.0" y2="28.0"/><line class="ext" x1="510.0" y1="50.0" x2="510.0" y2="28.0"/><line class="dm" x1="150.0" y1="28.0" x2="510.0" y2="28.0" marker-start="url(#a)" marker-end="url(#a)"/><text class="dt" x="330.0" y="22.0">1800</text><line class="ext" x1="115.0" y1="440.0" x2="115.0" y2="478.0"/><line class="ext" x1="545.0" y1="440.0" x2="545.0" y2="478.0"/><line class="dm" x1="115.0" y1="478.0" x2="545.0" y2="478.0" marker-start="url(#a)" marker-end="url(#a)"/><text class="dt" x="330.0" y="472.0">~2150 כולל ג׳קים</text><line class="ext" x1="135.0" y1="400.0" x2="135.0" y2="400.0"/><line class="ext" x1="525.0" y1="400.0" x2="525.0" y2="400.0"/><line class="dm3" x1="135.0" y1="400.0" x2="525.0" y2="400.0" marker-start="url(#a)" marker-end="url(#a)"/><text class="dt" x="330.0" y="394.0">רוחב פנוי ~1950</text><text class="lbr" x="330.0" y="300.0">העגלה כולל כנפיים</text><text class="lbr" x="330.0" y="316.0">צריכה להיות צרה מ-1850</text></svg></figure>
+<figure><figcaption>קצה אחורי <small>מבט מאחור, דלת שנפתחת ימינה</small></figcaption><svg viewBox="0 0 596.0 450.0" role="img" aria-label="קצה אחורי עם דלת צד"><defs><marker id="a" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" class="ah"/></marker></defs><line class="gl" x1="80.0" y1="420.0" x2="580.0" y2="420.0"/><rect class="tr" x="200.0" y="290.0" width="260.0" height="26.0"/><rect class="fb" x="150.0" y="270.0" width="360.0" height="20.0"/><rect class="fw" x="150.0" y="50.0" width="360.0" height="20.0"/><rect class="fw" x="150.0" y="70.0" width="10.0" height="200.0"/><rect class="fw" x="500.0" y="70.0" width="10.0" height="200.0"/><rect class="dleaf" x="161.0" y="71.0" width="338.0" height="198.0"/><line class="ddiag" x1="499.0" y1="71.0" x2="161.0" y2="269.0"/><rect class="hinge" x="497.0" y="246.0" width="6" height="16.0"/><rect class="hinge" x="497.0" y="192.0" width="6" height="16.0"/><rect class="hinge" x="497.0" y="138.0" width="6" height="16.0"/><rect class="hinge" x="497.0" y="86.0" width="6" height="16.0"/><line class="rod" x1="176.0" y1="72.0" x2="176.0" y2="268.0"/><rect class="hinge" x="172.0" y="150.0" width="8" height="40.0"/><rect class="brk" x="550.0" y="200.0" width="20.0" height="90.0"/><rect class="fl" x="535.0" y="300.0" width="10.0" height="15.0"/><rect class="fs" x="536.5" y="200.0" width="13.0" height="100.0"/><rect class="fs" x="539.0" y="184.0" width="18.0" height="16.0"/><rect class="fl" x="545.0" y="313.0" width="30.0" height="2.0"/><rect class="brk" x="130.0" y="200.0" width="20.0" height="90.0"/><rect class="fl" x="135.0" y="300.0" width="10.0" height="15.0"/><rect class="fs" x="136.5" y="200.0" width="13.0" height="100.0"/><rect class="fs" x="139.0" y="184.0" width="18.0" height="16.0"/><rect class="fl" x="145.0" y="313.0" width="30.0" height="2.0"/><line class="ext" x1="160.0" y1="50.0" x2="160.0" y2="26.0"/><line class="ext" x1="500.0" y1="50.0" x2="500.0" y2="26.0"/><line class="dm" x1="160.0" y1="26.0" x2="500.0" y2="26.0" marker-start="url(#a)" marker-end="url(#a)"/><text class="dt" x="330.0" y="20.0">פתח 1700</text><text class="lb" x="330.0" y="131.0">דלת אחורית, כנף אחת</text><text class="lb" x="330.0" y="183.0">צירים בצד ימין, נפתחת עד ~115°</text><text class="lb" x="330.0" y="350.0">מבט מאחור: ימין הקופסה בצד ימין של השרטוט</text></svg></figure>
+<figure class="wide"><figcaption>תוכנית בסיס <small>מבט מלמעלה, בלי דפנות</small></figcaption><svg viewBox="0 0 810.0 522.0" role="img" aria-label="תוכנית בסיס"><defs><marker id="a" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" class="ah"/></marker></defs><rect class="fb" x="60.0" y="76.0" width="660.0" height="10.0"/><rect class="fb" x="60.0" y="426.0" width="660.0" height="10.0"/><rect class="fb" x="60.0" y="86.0" width="10.0" height="340.0"/><rect class="fb" x="710.0" y="86.0" width="10.0" height="340.0"/><rect class="fc" x="166.0" y="86.0" width="8.0" height="340.0"/><rect class="fc" x="276.0" y="86.0" width="8.0" height="340.0"/><rect class="fc" x="331.0" y="86.0" width="8.0" height="340.0"/><rect class="fc" x="386.0" y="86.0" width="8.0" height="340.0"/><rect class="fc" x="441.0" y="86.0" width="8.0" height="340.0"/><rect class="fc" x="496.0" y="86.0" width="8.0" height="340.0"/><rect class="fc" x="606.0" y="86.0" width="8.0" height="340.0"/><line class="brkl" x1="60.0" y1="76.0" x2="40.0" y2="56.0"/><rect class="fs" x="33.6" y="49.6" width="13.0" height="13.0"/><line class="brkl" x1="720.0" y1="76.0" x2="740.0" y2="56.0"/><rect class="fs" x="733.6" y="49.6" width="13.0" height="13.0"/><line class="brkl" x1="60.0" y1="436.0" x2="40.0" y2="456.0"/><rect class="fs" x="33.6" y="449.6" width="13.0" height="13.0"/><line class="brkl" x1="720.0" y1="436.0" x2="740.0" y2="456.0"/><rect class="fs" x="733.6" y="449.6" width="13.0" height="13.0"/><text class="tag" x="170.0" y="260.0">C</text><text class="tag" x="280.0" y="260.0">C</text><text class="tag" x="335.0" y="260.0">C</text><text class="tag" x="390.0" y="260.0">C</text><text class="tag" x="445.0" y="260.0">C</text><text class="tag" x="500.0" y="260.0">C</text><text class="tag" x="610.0" y="260.0">C</text><text class="tag" x="390.0" y="85.0">A</text><text class="tag" x="65.0" y="260.0">B</text><text class="tag2" x="40.0" y="60.0">J</text><line class="ext" x1="60.0" y1="452.0" x2="60.0" y2="476.0"/><line class="ext" x1="170.0" y1="452.0" x2="170.0" y2="476.0"/><line class="dm2" x1="60.0" y1="476.0" x2="170.0" y2="476.0" marker-start="url(#a)" marker-end="url(#a)"/><text class="dt" x="115.0" y="470.0">550</text><line class="ext" x1="170.0" y1="452.0" x2="170.0" y2="476.0"/><line class="ext" x1="280.0" y1="452.0" x2="280.0" y2="476.0"/><line class="dm2" x1="170.0" y1="476.0" x2="280.0" y2="476.0" marker-start="url(#a)" marker-end="url(#a)"/><text class="dt" x="225.0" y="470.0">550</text><line class="ext" x1="280.0" y1="452.0" x2="280.0" y2="476.0"/><line class="ext" x1="335.0" y1="452.0" x2="335.0" y2="476.0"/><line class="dm2" x1="280.0" y1="476.0" x2="335.0" y2="476.0" marker-start="url(#a)" marker-end="url(#a)"/><text class="dt" x="307.5" y="470.0">275</text><line class="ext" x1="335.0" y1="452.0" x2="335.0" y2="476.0"/><line class="ext" x1="390.0" y1="452.0" x2="390.0" y2="476.0"/><line class="dm2" x1="335.0" y1="476.0" x2="390.0" y2="476.0" marker-start="url(#a)" marker-end="url(#a)"/><text class="dt" x="362.5" y="470.0">275</text><line class="ext" x1="390.0" y1="452.0" x2="390.0" y2="476.0"/><line class="ext" x1="445.0" y1="452.0" x2="445.0" y2="476.0"/><line class="dm2" x1="390.0" y1="476.0" x2="445.0" y2="476.0" marker-start="url(#a)" marker-end="url(#a)"/><text class="dt" x="417.5" y="470.0">275</text><line class="ext" x1="445.0" y1="452.0" x2="445.0" y2="476.0"/><line class="ext" x1="500.0" y1="452.0" x2="500.0" y2="476.0"/><line class="dm2" x1="445.0" y1="476.0" x2="500.0" y2="476.0" marker-start="url(#a)" marker-end="url(#a)"/><text class="dt" x="472.5" y="470.0">275</text><line class="ext" x1="500.0" y1="452.0" x2="500.0" y2="476.0"/><line class="ext" x1="610.0" y1="452.0" x2="610.0" y2="476.0"/><line class="dm2" x1="500.0" y1="476.0" x2="610.0" y2="476.0" marker-start="url(#a)" marker-end="url(#a)"/><text class="dt" x="555.0" y="470.0">550</text><line class="ext" x1="610.0" y1="452.0" x2="610.0" y2="476.0"/><line class="ext" x1="720.0" y1="452.0" x2="720.0" y2="476.0"/><line class="dm2" x1="610.0" y1="476.0" x2="720.0" y2="476.0" marker-start="url(#a)" marker-end="url(#a)"/><text class="dt" x="665.0" y="470.0">550</text><line class="ext" x1="60.0" y1="452.0" x2="60.0" y2="504.0"/><line class="ext" x1="720.0" y1="452.0" x2="720.0" y2="504.0"/><line class="dm" x1="60.0" y1="504.0" x2="720.0" y2="504.0" marker-start="url(#a)" marker-end="url(#a)"/><text class="dt" x="390.0" y="498.0">3300</text><line class="ext" x1="720.0" y1="76.0" x2="756.0" y2="76.0"/><line class="ext" x1="720.0" y1="436.0" x2="756.0" y2="436.0"/><line class="dm" x1="756.0" y1="76.0" x2="756.0" y2="436.0" marker-start="url(#a)" marker-end="url(#a)"/><text class="dt" x="750.0" y="256.0" transform="rotate(-90 750.0 256.0)">1800</text></svg></figure>
+<figure><figcaption>פרט ג׳ק ותושבת פינה <small>אפשרות א׳</small></figcaption><svg viewBox="0 0 872.6 619.2" role="img" aria-label="פרט ג׳ק עם רגל נשלפת"><defs><marker id="a" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" class="ah"/></marker></defs><rect class="fb" x="20.0" y="232.2" width="268.8" height="42.0"/><rect class="fw" x="267.8" y="22.2" width="21.0" height="210.0"/><text class="tag" x="99.8" y="258.2">A</text><text class="tag" x="278.3" y="56.6">D</text><rect class="gus" x="288.8" y="85.2" width="34.4" height="189.0"/><rect class="gus" x="288.8" y="85.2" width="58.8" height="5.0"/><rect class="gus" x="288.8" y="269.2" width="58.8" height="5.0"/><rect class="fs" x="323.2" y="85.2" width="27.3" height="210.0"/><rect class="fs" x="319.9" y="60.0" width="34.0" height="25.2"/><line class="fh" x1="353.9" y1="72.6" x2="444.2" y2="72.6"/><line class="fh" x1="444.2" y1="72.6" x2="444.2" y2="47.4"/><rect class="fl" x="324.9" y="295.2" width="23.9" height="71.4"/><rect class="fl" x="326.4" y="366.6" width="21.0" height="222.6"/><circle class="hole" cx="336.9" cy="383.4" r="3.4"/><circle class="hole" cx="336.9" cy="406.5" r="3.4"/><circle class="hole" cx="336.9" cy="429.6" r="3.4"/><circle class="hole" cx="336.9" cy="452.7" r="3.4"/><circle class="hole" cx="336.9" cy="475.8" r="3.4"/><circle class="hole" cx="336.9" cy="498.9" r="3.4"/><line class="pinl" x1="318.2" y1="333.0" x2="356.0" y2="333.0"/><rect class="fl" x="295.1" y="585.0" width="84.0" height="4.2"/><line class="fr" x1="326.2" y1="484.2" x2="53.6" y2="274.2" stroke-width="16.8"/><rect class="fs" x="322.4" y="473.7" width="29.4" height="21.0"/><line class="trl" x1="293.0" y1="326.7" x2="364.4" y2="326.7"/><line class="ld" x1="343.4" y1="68.4" x2="480.2" y2="51.8"/><circle class="ldc" cx="343.4" cy="68.4" r="2.5"/><text class="co" x="486.2" y="55.8" direction="rtl" style="text-anchor:end">J — ג׳ק ריתוך מרובע, ≥1,000 ק״ג</text><line class="ld" x1="444.2" y1="60.0" x2="480.2" y2="77.0"/><circle class="ldc" cx="444.2" cy="60.0" r="2.5"/><text class="co" x="486.2" y="81.0" direction="rtl" style="text-anchor:end">ידית סיבוב צדדית (או מברגה)</text><line class="ld" x1="309.8" y1="148.2" x2="480.2" y2="127.4"/><circle class="ldc" cx="309.8" cy="148.2" r="2.5"/><text class="co" x="486.2" y="131.4" direction="rtl" style="text-anchor:end">N — תושבת פינה 45°: פלטה 10 מ״מ + 2 מדפים</text><line class="ld" x1="356.0" y1="333.0" x2="480.2" y2="320.6"/><circle class="ldc" cx="356.0" cy="333.0" r="2.5"/><text class="co" x="486.2" y="324.6" direction="rtl" style="text-anchor:end">פין הרגל הנשלפת</text><line class="ld" x1="347.6" y1="412.8" x2="480.2" y2="400.4"/><circle class="ldc" cx="347.6" cy="412.8" r="2.5"/><text class="co" x="486.2" y="404.4" direction="rtl" style="text-anchor:end">רגל נשלפת: מהלך ~350, חורים</text><line class="ld" x1="192.2" y1="389.7" x2="480.2" y2="450.8"/><circle class="ldc" cx="192.2" cy="389.7" r="2.5"/><text class="co" x="486.2" y="454.8" direction="rtl" style="text-anchor:end">S — תומכת נשלפת</text><line class="ld" x1="351.8" y1="463.2" x2="480.2" y2="488.6"/><circle class="ldc" cx="351.8" cy="463.2" r="2.5"/><text class="co" x="486.2" y="492.6" direction="rtl" style="text-anchor:end">קולר לתומכת, M12</text><line class="ld" x1="377.0" y1="582.9" x2="480.2" y2="568.4"/><circle class="ldc" cx="377.0" cy="582.9" r="2.5"/><text class="co" x="486.2" y="572.4" direction="rtl" style="text-anchor:end">פלטת רגל של הג׳ק</text><line class="ld" x1="364.4" y1="326.7" x2="480.2" y2="354.2"/><circle class="ldc" cx="364.4" cy="326.7" r="2.5"/><text class="co" x="486.2" y="358.2" direction="rtl" style="text-anchor:end">קו מקווקו: תחתית הג׳ק בנסיעה, ~125 מתחת לבסיס</text><line class="ext" x1="356.0" y1="274.2" x2="419.0" y2="274.2"/><line class="ext" x1="356.0" y1="589.2" x2="419.0" y2="589.2"/><line class="dm" x1="419.0" y1="274.2" x2="419.0" y2="589.2" marker-start="url(#a)" marker-end="url(#a)"/><text class="dt" x="413.0" y="431.7" transform="rotate(-90 413.0 431.7)">750 (עד ~860)</text><rect class="fb" x="137.6" y="509.4" width="130.0" height="30.0"/><rect class="fb" x="137.6" y="509.4" width="25.0" height="130.0"/><line class="brkl" x1="137.6" y1="509.4" x2="87.6" y2="459.4" style="stroke-width:5"/><rect class="fs" x="71.6" y="443.4" width="32.5" height="32.5"/><text class="lb" x="197.6" y="659.4">מבט מלמעלה: הג׳ק 100 מ״מ החוצה בכל כיוון</text></svg></figure>
+<figure><figcaption>אפשרות ב׳ לרגל <small>רגל עם פין + ג׳ק בקבוק נייד</small></figcaption><svg viewBox="0 0 843.2 574.0" role="img" aria-label="פרט רגל עם פין וג׳ק בקבוק"><defs><marker id="a" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" class="ah"/></marker></defs><rect class="fb" x="20.0" y="187.0" width="268.8" height="42.0"/><rect class="fw" x="267.8" y="-23.0" width="21.0" height="210.0"/><text class="tag" x="99.8" y="213.0">A</text><rect class="fl" x="290.9" y="40.0" width="29.4" height="504.0"/><rect class="fs" x="288.8" y="40.0" width="33.6" height="189.0"/><circle class="hole" cx="305.6" cy="212.2" r="4.4"/><circle class="hole" cx="305.6" cy="243.7" r="4.4"/><circle class="hole" cx="305.6" cy="275.2" r="4.4"/><circle class="hole" cx="305.6" cy="306.7" r="4.4"/><circle class="hole" cx="305.6" cy="338.2" r="4.4"/><circle class="hole" cx="305.6" cy="369.7" r="4.4"/><circle class="hole" cx="305.6" cy="401.2" r="4.4"/><circle class="hole" cx="305.6" cy="432.7" r="4.4"/><circle class="hole" cx="305.6" cy="464.2" r="4.4"/><circle class="hole" cx="305.6" cy="495.7" r="4.4"/><line class="pinl" x1="282.5" y1="212.2" x2="332.9" y2="212.2"/><polygon class="gus" points="288.8,229.0 288.8,292.0 225.8,229.0"/><rect class="gus" x="322.4" y="224.8" width="54.6" height="4.2"/><polygon class="gus" points="322.4,224.8 322.4,182.8 364.4,224.8"/><rect class="fs" x="288.8" y="338.2" width="33.6" height="42.0"/><rect class="gus" x="322.4" y="376.0" width="63.0" height="4.2"/><line class="pinl" x1="282.5" y1="359.2" x2="332.9" y2="359.2"/><rect class="bj" x="332.9" y="296.2" width="42.0" height="75.6"/><rect class="bj" x="347.6" y="229.0" width="12.6" height="67.2"/><rect class="fl" x="263.6" y="540.6" width="84.0" height="3.4"/><line class="ld" x1="351.8" y1="224.8" x2="450.8" y2="199.8"/><circle class="ldc" cx="351.8" cy="224.8" r="2.5"/><text class="co" x="456.8" y="203.8" direction="rtl" style="text-anchor:end">אוזן הרמה, פח 10 מ״מ על השרוול</text><line class="ld" x1="332.9" y1="212.2" x2="450.8" y2="166.2"/><circle class="ldc" cx="332.9" cy="212.2" r="2.5"/><text class="co" x="456.8" y="170.2" direction="rtl" style="text-anchor:end">פין ראשי Ø20</text><line class="ld" x1="368.6" y1="271.0" x2="450.8" y2="267.0"/><circle class="ldc" cx="368.6" cy="271.0" r="2.5"/><text class="co" x="456.8" y="271.0" direction="rtl" style="text-anchor:end">ג׳ק בקבוק 2–3 טון</text><line class="ld" x1="364.4" y1="373.9" x2="450.8" y2="363.6"/><circle class="ldc" cx="364.4" cy="373.9" r="2.5"/><text class="co" x="456.8" y="367.6" direction="rtl" style="text-anchor:end">מדף נשלף, ננעל בפין בחורי הרגל</text><line class="ld" x1="320.3" y1="439.0" x2="450.8" y2="426.6"/><circle class="ldc" cx="320.3" cy="439.0" r="2.5"/><text class="co" x="456.8" y="430.6" direction="rtl" style="text-anchor:end">רגל SHS 70×70×4, חורי Ø21 כל 75</text></svg></figure>
+</div>
+
+<h2 id="cut">רשימת חיתוך</h2>
+<p>פלדה ST37 (S235). המשקלים מחושבים לפי שטח החתך. כדאי להוסיף כ-10% לפחת.</p>
+<table class="stack" style="width:100%;border-collapse:collapse">
+<thead><tr><th>סימון</th><th>חלק</th><th>פרופיל</th><th>אורך (מ״מ)</th><th>כמות</th><th>ק״ג</th><th>הערה</th></tr></thead>
+<tbody><tr><td><b>A</b></td><td>קורת בסיס אורכית</td><td>RHS 100×60×5</td><td>3300</td><td>2</td><td>77.7</td><td>גובה 100 אנכי</td></tr><tr><td><b>B</b></td><td>קורת בסיס קצה</td><td>RHS 100×50×4</td><td>1680</td><td>2</td><td>30.0</td><td>B אחורית נושאת את ציר הדלת</td></tr><tr><td><b>C</b></td><td>קורת רוחב רצפה</td><td>RHS 80×40×2</td><td>1680</td><td>7</td><td>42.8</td><td>כל 550, ועוד 2 מתחת למיכל</td></tr><tr><td><b>D</b></td><td>עמוד פינה</td><td>SHS 50×50×4</td><td>1050</td><td>4</td><td>24.3</td><td>דופן עבה: 3 פינות פתוחות</td></tr><tr><td><b>E</b></td><td>עמוד ביניים, דופן ימין</td><td>SHS 40×40×2</td><td>1050</td><td>2</td><td>5.0</td><td>ב-1100 וב-2200</td></tr><tr><td><b>F</b></td><td>עמוד ביניים, קצה קדמי</td><td>SHS 40×40×2</td><td>1050</td><td>1</td><td>2.5</td><td>במרכז</td></tr><tr><td><b>G</b></td><td>מסגרת עליונה, דופן ימין</td><td>SHS 50×50×2</td><td>3300</td><td>1</td><td>9.9</td><td></td></tr><tr><td><b>Gd</b></td><td>משקוף דלתות, דופן שמאל</td><td>RHS 100×50×3</td><td>3300</td><td>1</td><td>22.4</td><td>100 אנכי, מגשר על כל הפתח</td></tr><tr><td><b>H</b></td><td>מסגרת עליונה, קצה קדמי</td><td>SHS 50×50×2</td><td>1700</td><td>1</td><td>5.1</td><td></td></tr><tr><td><b>Hr</b></td><td>משקוף דלת אחורית</td><td>RHS 100×50×3</td><td>1700</td><td>1</td><td>11.5</td><td>100 אנכי</td></tr><tr><td><b>J</b></td><td>קורת רוחב עליונה</td><td>SHS 40×40×2</td><td>1700</td><td>2</td><td>8.1</td><td>ב-1100 וב-2200</td></tr><tr><td><b>K</b></td><td>אלכסון דופן ימין</td><td>SHS 40×40×2</td><td>1500</td><td>2</td><td>7.2</td><td>נשאר: הדופן החזקה</td></tr><tr><td><b>M</b></td><td>אלכסון קצה קדמי</td><td>SHS 40×40×2</td><td>1370</td><td>2</td><td>6.5</td><td>נשאר</td></tr><tr><td><b>Dd</b></td><td>עמוד חוצץ, דופן שמאל</td><td>SHS 50×50×3</td><td>1000</td><td>1</td><td>4.4</td><td>ב-2,200: ⅔ מזווה | ⅓ שולחנות</td></tr><tr><td><b>T</b></td><td>קורת גיבוי לציר השולחן</td><td>SHS 40×40×2</td><td>1025</td><td>1</td><td>2.4</td><td>בגובה 250, בדופן הקבועה</td></tr><tr><td><b>Kf</b></td><td>אלכסון בדופן הקבועה</td><td>SHS 40×40×2</td><td>1450</td><td>1</td><td>3.5</td><td>מהפינה האחורית לעמוד החוצץ</td></tr><tr><td><b>Q</b></td><td>מסגרת כנף מזווה + אלכסון פנימי</td><td>SHS 30×30×2</td><td>5560</td><td>2</td><td>19.6</td><td>כנף ~1,060×990</td></tr><tr><td><b>Qr</b></td><td>מסגרת דלת אחורית + אלכסון</td><td>SHS 30×30×2</td><td>7330</td><td>1</td><td>12.9</td><td>~1,690×990, צירים בצד ימין</td></tr><tr><td><b>S</b></td><td>תומכת רגל נשלפת</td><td>SHS 40×40×2</td><td>1000</td><td>8</td><td>19.1</td><td>קולר עם בורג M12 על הרגל</td></tr><tr><td><b>N</b></td><td>תושבת פינה לג׳ק: פלטה 150×450 + 2 מדפים 200×200</td><td>פח 10 מ״מ</td><td>—</td><td>4</td><td>46.3</td><td>ב-45° מהפינה, מרותכת ל-A, B ו-D</td></tr><tr><td><b>P</b></td><td>פלטת הרמה 150×150</td><td>פח 8 מ״מ</td><td>—</td><td>4</td><td>5.7</td><td>מתחת לפינת הבסיס, לג׳ק חירום</td></tr><tr><td><b>W</b></td><td>גאסט פינה 200×200</td><td>פח 6 מ״מ</td><td>—</td><td>12</td><td>11.3</td><td>למעלה ולמטה בכל עמוד בפינה פתוחה</td></tr><tr><td><b>X</b></td><td>אלכסון X בגג</td><td>פס 40×5</td><td>2030</td><td>6</td><td>19.1</td><td>X בכל אחד מ-3 שדות הגג</td></tr><tr><td><b>J</b></td><td>ג׳ק ריתוך מרובע עם רגל נשלפת (קנוי)</td><td>צינור 57–65 מ״מ</td><td>—</td><td>4</td><td>לפי יצרן</td><td>כושר הרמה ≥ 1,000 ק״ג לג׳ק</td></tr><tr><td><b>Z</b></td><td>ציר דלת כבד מנירוסטה (קנוי)</td><td>—</td><td>—</td><td>12</td><td>לפי יצרן</td><td>4 לכל כנף מזווה, 4 לדלת האחורית</td></tr><tr><td><b>Y</b></td><td>מנעול מוט לדלת משאית (קנוי)</td><td>—</td><td>—</td><td>3</td><td>לפי יצרן</td><td>לכל כנף מזווה ולדלת האחורית</td></tr><tr><td><b>Ys</b></td><td>מעצור דלת ב-90° (קנוי)</td><td>—</td><td>—</td><td>1</td><td>לפי יצרן</td><td>נועל את כנף המזווה הימנית כשהשולחן פתוח</td></tr><tr><td><b>Yh</b></td><td>וו החזקה לדלת פתוחה (קנוי)</td><td>—</td><td>—</td><td>2</td><td>לפי יצרן</td><td>לכנף השמאלית ולדלת האחורית</td></tr><tr><td><b>Pt</b></td><td>משטח שולחן: דיקט 18 מ״מ + פורמייקה</td><td>—</td><td>—</td><td>2</td><td>לפי יצרן</td><td>~950×450 על הדופן, ~570×420 על הדלת</td></tr><tr><td><b>Lt</b></td><td>סגר נעילה לשולחן מקופל (קנוי)</td><td>—</td><td>—</td><td>4</td><td>לפי יצרן</td><td>מחזיק את השולחנות מקופלים בנסיעה</td></tr><tr><td><b>Bt</b></td><td>זרוע מתקפלת לשולחן ≥ 60 ק״ג (קנוי)</td><td>—</td><td>—</td><td>4</td><td>לפי יצרן</td><td>2 לכל שולחן</td></tr></tbody>
+<tfoot><tr><td></td><td colspan="4"><b>סה״כ פלדה</b></td><td><b>~397</b></td><td></td></tr></tfoot>
+</table>
+
+<h2 id="strength">בדיקת חוזק: מלאה, על 4 רגליים</h2>
+<p>עומס כולל כ-1597 ק״ג. בחישוב השמרני כל קורת בסיס אורכית נושאת את הצד שלה לבד, על מפתח של 3.3 מ׳. המיכל נחשב עומס מרוכז באמצע הצד הימני.</p>
+<table style="width:100%;border-collapse:collapse" class="stack">
+<thead><tr><th>רכיב</th><th>בדיקה</th><th>תוצאה</th><th>מסקנה</th></tr></thead>
+<tbody>
+<tr><td>קורה A ימין, עם המיכל</td><td>כפיפה / שקיעה</td><td>125 MPa / ~12 מ״מ</td><td>מקדם ביטחון 1.9 בלי עזרת הדופן. האלכסונים בדופן הימנית מחזקים עוד הרבה</td></tr>
+<tr><td>קורה A שמאל, צד הדלתות</td><td>כפיפה</td><td>68 MPa</td><td>מקדם ביטחון 3.5</td></tr>
+<tr><td>קורות C מתחת למיכל</td><td>חמישית מהמיכל לכל קורה</td><td>25 MPa</td><td>תקין</td></tr>
+<tr><td>קורת C רגילה</td><td>200 ק״ג מרוכזים באמצע</td><td>85 MPa</td><td>מקדם ביטחון 2.8</td></tr>
+<tr><td>עמידות לעיוות</td><td>בלי אלכסונים בצד ובגב</td><td>—</td><td>דופן ימין וקצה קדמי עם אלכסונים, X בגג, רצפה מוברגת וגאסטים בפינות</td></tr>
+<tr><td>ג׳ק בצד הימני</td><td>עומס לג׳ק</td><td>~469 ק״ג</td><td>מתחת למחצית מכושר של 1,000 ק״ג</td></tr>
+</tbody></table>
+
+<h2 id="open">מה צריך למדוד ולהחליט</h2>
+<ul>
+<li><b>העגלה:</b> המשקל הכולל המותר ברישיון, רוחב כולל כנפיים (פחות מ-1,850 מ״מ כדי לצאת בין הג׳קים), גובה המשטח ומיקום הסרנים.</li>
+<li><b>מיכל המים:</b> הדגם והמידות המדויקות.</li>
+<li><b>חומר הדפנות והגג.</b></li>
+<li><b>השולחנות:</b> לאשר את המידות ואת הגובה (כ-90 ס״מ). האם המזווה קדימה והדופן הקבועה מאחור?</li>
+<li><b>הציוד:</b> מה האורך של הפריט הכי ארוך? אם הוא ארוך מ-1,700 מ״מ, הוא נכנס רק לאורך הקופסה, דרך הדלת האחורית.</li>
+</ul>
+
+<h2 id="build">ייצור</h2>
+<ul>
+<li>להניח את הבסיס על משטח ישר, לבדוק אלכסונים שווים, לרתך בנקודות ורק אחר כך לרתך מלא.</li>
+<li>בזמן הריתוך מבריגים פס זמני באלכסון על פני כל פתח. מסירים אותו רק אחרי שה-X בגג, הרצפה והחיפוי מחוברים, אחרת השלד יתעוות.</li>
+<li>תושבות הג׳קים מרותכות ריתוך מלא לקורות הבסיס ולעמוד הפינה. הג׳ק מרותך לתושבת לפי הוראות היצרן, וידית הסיבוב פונה החוצה.</li>
+<li>צבע יסוד נגד חלודה וצבע עליון, או גלוון באמבט.</li>
+</ul>
+<p class="lb" style="text-align:start;padding:20px 0 40px">זה תכנון ראשוני על סמך הנחות. המידות, הפרופילים והמשקלים צריכים לעבור אישור של מסגר או מהנדס לפני ייצור. אסור להיכנס מתחת לקופסה כשהיא מורמת או עומדת על הרגליים.</p>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const loadEl = $('load');
+if (!window.THREE) { loadEl.textContent = 'לא הצלחנו לטעון את מנוע התלת-ממד. נסו לרענן את הדף.'; }
+else { try { start(); } catch (e) { loadEl.textContent = 'שגיאה בטעינת המודל: ' + e.message; console.error(e); } }
+
+function start() {
+  const T = THREE, V3 = (x, y, z) => new T.Vector3(x, y, z);
+  const stage = $('stage'), cv = $('cv');
+  const R = new T.WebGLRenderer({ canvas: cv, antialias: true, alpha: true });
+  R.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+  R.outputEncoding = T.sRGBEncoding;
+  R.toneMapping = T.ACESFilmicToneMapping;
+  R.toneMappingExposure = 1.05;
+  R.shadowMap.enabled = true;
+  R.shadowMap.type = T.PCFSoftShadowMap;
+  R.setClearColor(0x000000, 0);
+  const S = new T.Scene();
+  S.fog = new T.Fog(0xdfe5ea, 20, 70);
+
+  // ---------- environment ----------
+  {
+    const pm = new T.PMREMGenerator(R), es = new T.Scene();
+    const g = new T.SphereGeometry(40, 32, 16), col = [], p = g.attributes.position, c = new T.Color();
+    const zen = new T.Color(0x6f9cc9), hor = new T.Color(0xeef2f5), gnd = new T.Color(0x6e665b);
+    for (let i = 0; i < p.count; i++) {
+      const y = p.getY(i) / 40;
+      if (y > 0) c.copy(hor).lerp(zen, Math.pow(y, 0.6)); else c.copy(hor).lerp(gnd, Math.min(1, -y * 3));
+      col.push(c.r, c.g, c.b);
+    }
+    g.setAttribute('color', new T.Float32BufferAttribute(col, 3));
+    es.add(new T.Mesh(g, new T.MeshBasicMaterial({ vertexColors: true, side: T.BackSide })));
+    const sun = new T.Mesh(new T.PlaneGeometry(10, 10), new T.MeshBasicMaterial({ color: new T.Color(8, 7.4, 6.5), side: T.DoubleSide }));
+    sun.position.set(18, 26, 12); sun.lookAt(0, 0, 0); es.add(sun);
+    S.environment = pm.fromScene(es, 0.04).texture;
+  }
+  S.add(new T.HemisphereLight(0xdfe9f3, 0x5a5145, 0.45));
+  const sunL = new T.DirectionalLight(0xfff1dc, 2.4);
+  sunL.position.set(8.5, 11, 7.5); sunL.target.position.set(1.2, 0, 1.2);
+  S.add(sunL, sunL.target);
+  sunL.castShadow = true; sunL.shadow.mapSize.set(2048, 2048);
+  Object.assign(sunL.shadow.camera, { left: -8, right: 8, top: 7, bottom: -7, near: 1, far: 40 });
+  sunL.shadow.bias = -0.0003; sunL.shadow.normalBias = 0.02;
+
+  // ---------- textures ----------
+  function canvasTex(base, amp, size, draw) {
+    const k = document.createElement('canvas'); k.width = k.height = size;
+    const x = k.getContext('2d'); x.fillStyle = base; x.fillRect(0, 0, size, size);
+    if (amp) { const d = x.getImageData(0, 0, size, size), a = d.data;
+      for (let i = 0; i < a.length; i += 4) { const n = (Math.random() - .5) * amp; a[i] += n; a[i + 1] += n; a[i + 2] += n; }
+      x.putImageData(d, 0, 0); }
+    if (draw) draw(x, size);
+    const t = new T.CanvasTexture(k); t.wrapS = t.wrapT = T.RepeatWrapping; t.encoding = T.sRGBEncoding;
+    t.anisotropy = R.capabilities.getMaxAnisotropy(); return t;
+  }
+  const groundTex = canvasTex('#a7a299', 34, 256); groundTex.repeat.set(30, 30);
+  const woodTex = canvasTex('#8a6a45', 22, 256, (x, s) => {
+    x.strokeStyle = 'rgba(40,25,10,.55)'; x.lineWidth = 2;
+    for (let i = 0; i <= 8; i++) { x.beginPath(); x.moveTo(0, i * s / 8); x.lineTo(s, i * s / 8); x.stroke(); }
+    x.strokeStyle = 'rgba(60,40,20,.18)'; x.lineWidth = 1;
+    for (let i = 0; i < 90; i++) { const y = Math.random() * s; x.beginPath(); x.moveTo(0, y); x.bezierCurveTo(s / 3, y + 3, 2 * s / 3, y - 3, s, y); x.stroke(); }
+  }); woodTex.repeat.set(2.5, 1.4);
+  const plyTex = canvasTex('#c9a878', 16, 256, (x, s) => {
+    x.strokeStyle = 'rgba(120,80,40,.16)'; x.lineWidth = 1;
+    for (let i = 0; i < 70; i++) { const y = Math.random() * s; x.beginPath(); x.moveTo(0, y); x.bezierCurveTo(s / 3, y + 5, 2 * s / 3, y - 5, s, y); x.stroke(); }
+  }); plyTex.repeat.set(2, 1);
+  const aluTex = canvasTex('#d4d7da', 10, 256, (x, s) => {
+    x.strokeStyle = 'rgba(255,255,255,.12)'; for (let i = 0; i < 200; i++) { const y = Math.random() * s; x.beginPath(); x.moveTo(0, y); x.lineTo(s, y); x.stroke(); }
+    x.fillStyle = 'rgba(60,60,60,.55)'; for (let i = 0; i < 8; i++) { x.beginPath(); x.arc(i * s / 8 + s / 16, 4, 1.6, 0, 7); x.fill(); x.beginPath(); x.arc(i * s / 8 + s / 16, s - 4, 1.6, 0, 7); x.fill(); }
+  }); aluTex.repeat.set(3, 1);
+
+  // ---------- materials ----------
+  const M = (color, metalness, roughness, extra) => new T.MeshStandardMaterial(Object.assign({ color, metalness, roughness }, extra || {}));
+  const PAINT = { primer: [0x6a6f74, 0.35, 0.6], galv: [0xb9bec2, 0.9, 0.32], black: [0x232528, 0.35, 0.42] };
+  const mFrame = M(0x6a6f74, 0.35, 0.6);
+  const mJack = M(0x18191b, 0.4, 0.4), mZinc = M(0xc8ccd0, 0.95, 0.28), mGalv = M(0xaeb3b6, 0.85, 0.42);
+  const mWood = M(0xffffff, 0, 0.8, { map: woodTex }), mPly = M(0xffffff, 0, 0.75, { map: plyTex });
+  const mTire = M(0x1a1a1a, 0, 0.92), mRim = M(0xd8dadc, 0.9, 0.3);
+  const mRed = M(0xd01020, 0.1, 0.3, { emissive: 0x400000 }), mWhite = M(0xf2f2f2, 0, 0.5);
+  const mGround = M(0xffffff, 0, 0.96, { map: groundTex }), mBrace = M(0xc1121f, 0.3, 0.5);
+  const mSkin = M(0xffffff, 0.75, 0.38, { map: aluTex, side: T.DoubleSide });
+  const mSeal = M(0x111111, 0, 0.8), mSteel = M(0xe3e6e8, 1, 0.22), mDark = M(0x2b2d30, 0.2, 0.6);
+  const mTank = M(0xeef2f4, 0, 0.55), mStrap = M(0xe0a030, 0, 0.7), mCable = M(0x9aa0a6, 0.9, 0.35);
+  const fab = [0xb4532a, 0xd9a43c, 0x2f6f6a, 0x8c2f39, 0x46607e, 0x6b8f3a].map(c => M(c, 0, 0.95));
+  const mCrate = M(0x3e5f8a, 0, 0.6), mCrate2 = M(0x5b5f63, 0, 0.6), mNet = M(0x26442e, 0, 0.95), mRope = M(0xc9b27c, 0, 0.9);
+  const mCool = M(0x2f7fc0, 0, 0.45), mPole = M(0xd9dcdf, 0.9, 0.3);
+
+  // ---------- helpers ----------
+  const UNIT = new T.BoxGeometry(1, 1, 1);
+  const shadow = m => { m.castShadow = m.receiveShadow = true; return m; };
+  function bx(g, mat, x0, x1, y0, y1, z0, z1) {
+    const m = shadow(new T.Mesh(UNIT, mat));
+    m.scale.set(x1 - x0, y1 - y0, z1 - z0); m.position.set((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2);
+    g.add(m); return m;
+  }
+  const XA = V3(1, 0, 0);
+  function setBeam(m, a, b, sy, sz) {
+    const d = V3().subVectors(b, a), len = d.length();
+    m.scale.set(len, sy, sz === undefined ? sy : sz);
+    m.position.copy(a).addScaledVector(d, 0.5);
+    m.quaternion.setFromUnitVectors(XA, d.normalize());
+  }
+  function beam(g, mat, a, b, sy, sz) { const m = shadow(new T.Mesh(UNIT, mat)); setBeam(m, a, b, sy, sz); g.add(m); return m; }
+  function cyl(g, mat, r, h, axis, x, y, z, seg) {
+    const m = shadow(new T.Mesh(new T.CylinderGeometry(r, r, h, seg || 24), mat));
+    if (axis === 'x') m.rotation.z = Math.PI / 2; if (axis === 'z') m.rotation.x = Math.PI / 2;
+    m.position.set(x, y, z); g.add(m); return m;
+  }
+
+  const ground = new T.Mesh(new T.PlaneGeometry(90, 90), mGround);
+  ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; S.add(ground);
+
+  // =============== BOX (local: x length front→rear, y up from base bottom, z right(0)→left(W)) ===============
+  const L = 3.3, W = 1.8, H = 1.2, BED = 0.65, YF = 0.118;
+  const box = new T.Group(); S.add(box);
+
+  // ---- frame ----
+  const gF = new T.Group(); box.add(gF);
+  bx(gF, mFrame, 0, L, 0, 0.1, 0, 0.06); bx(gF, mFrame, 0, L, 0, 0.1, W - 0.06, W);
+  bx(gF, mFrame, 0, 0.05, 0, 0.1, 0.06, W - 0.06); bx(gF, mFrame, L - 0.05, L, 0, 0.1, 0.06, W - 0.06);
+  [0.55, 1.1, 1.375, 1.65, 1.925, 2.2, 2.75].forEach(x => bx(gF, mFrame, x - 0.02, x + 0.02, 0.02, 0.1, 0.06, W - 0.06));
+  [[0, 0], [L - 0.05, 0], [0, W - 0.05], [L - 0.05, W - 0.05]].forEach(([x, z]) => bx(gF, mFrame, x, x + 0.05, 0.1, H - 0.05, z, z + 0.05));
+  [1.1, 2.2].forEach(x => bx(gF, mFrame, x - 0.02, x + 0.02, 0.1, H - 0.05, 0.005, 0.045));      // right wall posts
+  bx(gF, mFrame, 0.005, 0.045, 0.1, H - 0.05, W / 2 - 0.02, W / 2 + 0.02);                     // front mid post
+  bx(gF, mFrame, 2.175, 2.225, 0.1, H - 0.1, W - 0.05, W);                                    // left divider post (2/3 | 1/3)
+  bx(gF, mFrame, 2.225, L - 0.05, 0.21, 0.25, W - 0.04, W);                                   // table hinge backing rail
+  beam(gF, mFrame, V3(L - 0.05, 0.1, W - 0.025), V3(2.225, H - 0.1, W - 0.025), 0.04);       // diagonal in the fixed 1/3 wall
+  bx(gF, mFrame, 0, L, H - 0.05, H, 0, 0.05);                                                 // right top rail
+  bx(gF, mFrame, 0, L, H - 0.1, H, W - 0.05, W);                                              // left header 100
+  bx(gF, mFrame, 0, 0.05, H - 0.05, H, 0.05, W - 0.05);                                       // front top
+  bx(gF, mFrame, L - 0.05, L, H - 0.1, H, 0.05, W - 0.05);                                    // rear header 100
+  [1.1, 2.2].forEach(x => bx(gF, mFrame, x - 0.02, x + 0.02, H - 0.045, H - 0.005, 0.05, W - 0.05));
+  beam(gF, mFrame, V3(0.05, 0.1, 0.025), V3(1.08, H - 0.05, 0.025), 0.04);                   // right wall diagonals
+  beam(gF, mFrame, V3(L - 0.05, 0.1, 0.025), V3(2.22, H - 0.05, 0.025), 0.04);
+  beam(gF, mFrame, V3(0.025, 0.1, 0.06), V3(0.025, H - 0.05, W / 2 - 0.02), 0.04);           // front end diagonals
+  beam(gF, mFrame, V3(0.025, 0.1, W - 0.06), V3(0.025, H - 0.05, W / 2 + 0.02), 0.04);
+  [[0, 1.1], [1.1, 2.2], [2.2, L]].forEach(([a, b]) => {                                     // roof X, flat bar 40x5
+    beam(gF, mFrame, V3(a + 0.03, H + 0.003, 0.03), V3(b - 0.03, H + 0.003, W - 0.03), 0.005, 0.04);
+    beam(gF, mFrame, V3(a + 0.03, H + 0.003, W - 0.03), V3(b - 0.03, H + 0.003, 0.03), 0.005, 0.04);
+  });
+  // corner gussets at open corners (left & rear)
+  [[0.05, W - 0.05, 1, -1], [L - 0.05, W - 0.05, -1, -1], [L - 0.05, 0.05, -1, 1]].forEach(([x, z, sx, sz]) => {
+    [0.1, H - 0.1].forEach((y, k) => beam(gF, mFrame, V3(x, y + (k ? -0.09 : 0.09), z), V3(x + sx * 0.1, y, z), 0.006, 0.02));
+  });
+
+  // ---- floor ----
+  const gGear = new T.Group(); box.add(gGear);
+  bx(gGear, mPly, 0.05, L - 0.05, 0.1, YF, 0.06, W - 0.06);
+
+  // ---- skin (outside faces) ----
+  const gSkin = new T.Group(); box.add(gSkin);
+  const t = 0.004;
+  bx(gSkin, mSkin, 0, L, 0, H, -t, 0);                 // right wall
+  bx(gSkin, mSkin, -t, 0, 0, H, 0, W);                 // front wall
+  bx(gSkin, mSkin, -t, L + t, H + 0.006, H + 0.01, -t, W + t); // roof
+  bx(gSkin, mSkin, 0, L, H - 0.1, H, W, W + t);        // left header strip
+  bx(gSkin, mSkin, 0, L, 0, 0.1, W, W + t);            // left base strip
+  bx(gSkin, mSkin, L, L + t, H - 0.1, H, 0, W);        // rear header strip
+  bx(gSkin, mSkin, L, L + t, 0, 0.1, 0, W);            // rear base strip
+  [[0, 0.05], [W - 0.05, W]].forEach(([a, b]) => bx(gSkin, mSkin, L, L + t, 0.1, H - 0.1, a, b)); // rear posts
+  [[0, 0.05], [2.175, 2.225], [L - 0.05, L]].forEach(([a, b]) => bx(gSkin, mSkin, a, b, 0.1, H - 0.1, W, W + t)); // left posts
+  bx(gSkin, mSkin, 2.225, L - 0.05, 0.1, H - 0.1, W, W + t);                                  // fixed 1/3 wall
+
+  // ---- left side: pantry wing doors (2/3) + table-station door (1/3) ----
+  const DT = 0.03;
+  function leaf(hx, dir, lw, y0, y1) {
+    const piv = new T.Group(); piv.position.set(hx, 0, W + DT + 0.002); box.add(piv);
+    const x0 = dir > 0 ? 0 : -lw, x1 = dir > 0 ? lw : 0, lh = y1 - y0;
+    bx(piv, mSkin, x0, x1, y0, y1, -DT, 0);
+    bx(piv, mSeal, x0 + 0.01, x1 - 0.01, y0 + 0.005, y1 - 0.005, -DT - 0.006, -DT);
+    const ex = dir > 0 ? x1 - 0.08 : x0 + 0.08;
+    cyl(piv, mSteel, 0.009, lh - 0.04, 'y', ex, y0 + lh / 2, 0.012, 12);
+    bx(piv, mSteel, ex - 0.02, ex + 0.02, y0 + lh * 0.42, y0 + lh * 0.62, 0.006, 0.03);
+    [0.15, 0.4, 0.65, 0.88].forEach(f => cyl(piv, mSteel, 0.012, 0.08, 'y', 0, y0 + lh * f, 0.004, 12));
+    return piv;
+  }
+  const leafA = leaf(0.05, 1, 1.058, 0.105, 1.095), leafB = leaf(2.175, -1, 1.058, 0.105, 1.095);
+  // ---- ר tables: one on the OUTER face of the right pantry door (opened 90°), one on the outer face of the fixed wall ----
+  const mTop = M(0xe9e4da, 0, 0.45);
+  const dtp = new T.Group(); dtp.position.set(-0.755, 0.25, 0.002); leafB.add(dtp);
+  bx(dtp, mTop, -0.285, 0.285, 0, 0.42, 0, 0.025);
+  const dBr = [-0.22, 0.22].map(x => beam(leafB, mSteel, V3(-0.755 + x, 0.03, 0.004), V3(-0.755 + x, 0.235, 0.3), 0.02));
+  const stp = new T.Group(); stp.position.set(2.725, 0.25, W + t + 0.002); box.add(stp);
+  bx(stp, mTop, -0.475, 0.475, 0, 0.45, 0, 0.025);
+  const sBr = [-0.38, 0.38].map(x => beam(box, mSteel, V3(2.725 + x, 0.1, W + t + 0.004), V3(2.725 + x, 0.235, W + 0.33), 0.02));
+  [-0.3, 0.3].forEach(x => bx(stp, mSteel, x - 0.03, x + 0.03, 0.4, 0.43, 0.025, 0.035));   // stow latches
+
+  // ---- rear door: side-hinged on the right corner, swings out and to the right ----
+  const RDW = 1.69;
+  const rpiv = new T.Group(); rpiv.position.set(L + 0.034, 0, 0.055); box.add(rpiv);
+  bx(rpiv, mSkin, -DT, 0, 0.105, 1.095, 0, RDW);
+  bx(rpiv, mSeal, -DT - 0.006, -DT, 0.11, 1.09, 0.01, RDW - 0.01);
+  cyl(rpiv, mSteel, 0.009, 0.95, 'y', 0.012, 0.6, RDW - 0.08, 12);
+  bx(rpiv, mSteel, 0.006, 0.03, 0.5, 0.7, RDW - 0.1, RDW - 0.06);
+  [0.18, 0.45, 0.72, 0.98].forEach(y => cyl(rpiv, mSteel, 0.012, 0.08, 'y', 0.004, y, 0, 12));
+
+  // ---- gear inside ----
+  // water tank 500 L
+  bx(gGear, mTank, 1.13, 2.17, YF, YF + 0.64, 0.07, 0.84);
+  cyl(gGear, mDark, 0.08, 0.05, 'y', 1.65, YF + 0.665, 0.45, 24);
+  [1.35, 1.95].forEach(x => bx(gGear, mStrap, x - 0.025, x + 0.025, YF, YF + 0.645, 0.068, 0.842));
+  cyl(gGear, mDark, 0.015, 0.06, 'z', 1.2, YF + 0.05, 0.86, 10);
+  // shelf over tank with cushions + poles
+  bx(gGear, mPly, 1.1, 3.25, 0.82, 0.838, 0.06, 0.86);
+  for (let i = 0; i < 4; i++) bx(gGear, fab[i], 1.13 + i * 0.26, 1.37 + i * 0.26, 0.838, 0.838 + 0.12 + (i % 2) * 0.05, 0.1, 0.62);
+  for (let i = 0; i < 6; i++) cyl(gGear, mPole, 0.018, 2.0, 'x', 2.2, 0.858 + (i % 2) * 0.036, 0.68 + Math.floor(i / 2) * 0.04, 12);
+  // front-right: kitchen gear
+  bx(gGear, mCool, 0.12, 0.62, YF, YF + 0.42, 0.1, 0.45);
+  bx(gGear, mWhite, 0.12, 0.62, YF + 0.42, YF + 0.45, 0.1, 0.45);
+  bx(gGear, mCrate2, 0.66, 1.06, YF, YF + 0.3, 0.1, 0.4);
+  bx(gGear, mCrate, 0.66, 1.06, YF + 0.3, YF + 0.6, 0.1, 0.4);
+  bx(gGear, mCrate2, 0.12, 0.52, YF, YF + 0.3, 0.48, 0.8);
+  // rear-right: folding tables + crates (long items zone)
+  for (let i = 0; i < 3; i++) bx(gGear, mDark, 2.25, 3.2, YF + i * 0.05, YF + i * 0.05 + 0.045, 0.1, 0.8);
+  bx(gGear, mCrate, 2.3, 2.7, YF + 0.15, YF + 0.45, 0.12, 0.42);
+  // rolled mats + shade nets on the rear part of the high shelf
+  for (let i = 0; i < 3; i++) cyl(gGear, fab[(i + 2) % 6], 0.085, 0.9, 'x', 2.75, 0.93, 0.15 + i * 0.18, 18);
+  for (let i = 0; i < 2; i++) cyl(gGear, mNet, 0.12, 0.9, 'x', 2.75, 0.96, 0.66 + i * 0.0, 18);
+  // ---- pantry: shelving behind the two wing doors ----
+  [0.08, 0.6, 1.12, 1.64, 2.14].forEach(x => bx(gGear, mPly, x - 0.009, x + 0.009, YF, 1.06, 0.95, 1.72));
+  [0.43, 0.76].forEach(y => bx(gGear, mPly, 0.08, 2.14, y, y + 0.018, 0.95, 1.72));
+  const binC = [mCrate, mCrate2, M(0xd9534f, 0, 0.6), M(0xe8c547, 0, 0.6), M(0x4f9d69, 0, 0.6), mWhite];
+  [[YF, 0.28], [0.448, 0.26], [0.778, 0.24]].forEach(([y, h], row) => {
+    for (let i = 0; i < 8; i++) {
+      const x = 0.1 + i * 0.255 + (i % 2 ? 0.01 : 0);
+      if (x + 0.22 > 2.13) continue;
+      const hh = h * (0.7 + ((i * 7 + row * 3) % 4) * 0.08);
+      bx(gGear, binC[(i + row * 2) % binC.length], x, x + 0.22, y, y + hh, 1.0 + (i % 3) * 0.04, 1.62);
+    }
+  });
+  // ---- table station: burner box, water can, utensils ----
+  bx(gGear, mDark, 2.3, 2.75, YF, YF + 0.16, 1.0, 1.6);
+  bx(gGear, mCool, 2.8, 3.15, YF, YF + 0.38, 1.0, 1.25);
+  bx(gGear, mCrate2, 2.8, 3.2, YF, YF + 0.25, 1.32, 1.62);
+  bx(gGear, mPly, 2.25, 3.25, 0.62, 0.638, 0.95, 1.72);
+  bx(gGear, mCrate, 2.3, 2.7, 0.638, 0.87, 1.0, 1.4); bx(gGear, fab[1], 2.75, 3.15, 0.638, 0.78, 1.0, 1.5);
+
+  // ---- jacks on 45° corner brackets ----
+  const gJ = new T.Group(); box.add(gJ);
+  const jacks = [];
+  [[0, 0, -1, -1], [L, 0, 1, -1], [0, W, -1, 1], [L, W, 1, 1]].forEach(([cx, cz, sx, sz]) => {
+    const xc = cx + sx * 0.1, zc = cz + sz * 0.1;
+    const j = { xc, zc, sx, sz };
+    beam(gJ, mFrame, V3(cx - sx * 0.02, 0.225, cz - sz * 0.02), V3(xc, 0.225, zc), 0.45, 0.012);   // bracket web
+    [0.005, 0.44].forEach(y => bx(gJ, mFrame, Math.min(cx, xc) - 0.04, Math.max(cx, xc) + 0.04, y, y + 0.012, Math.min(cz, zc) - 0.04, Math.max(cz, zc) + 0.04));
+    bx(gJ, mJack, xc - 0.0325, xc + 0.0325, -0.05, 0.45, zc - 0.0325, zc + 0.0325);
+    bx(gJ, mJack, xc - 0.045, xc + 0.045, 0.45, 0.53, zc - 0.045, zc + 0.045);
+    cyl(gJ, mJack, 0.03, 0.03, 'y', xc, 0.545, zc, 16);
+    const hd = V3(sx, 0, sz).normalize();
+    const h0 = V3(xc, 0.49, zc).addScaledVector(hd, 0.045), h1 = h0.clone().addScaledVector(hd, 0.16);
+    beam(gJ, mZinc, h0, h1, 0.014);
+    beam(gJ, mZinc, h1, V3(h1.x, 0.33, h1.z), 0.014);
+    cyl(gJ, mJack, 0.014, 0.09, 'y', h1.x + hd.x * 0.03, 0.31, h1.z + hd.z * 0.03, 12);
+    j.inner = bx(gJ, mJack, xc - 0.0285, xc + 0.0285, -0.1, 0, zc - 0.0285, zc + 0.0285);
+    j.leg = bx(gJ, mZinc, xc - 0.025, xc + 0.025, -0.2, -0.1, zc - 0.025, zc + 0.025);
+    j.pin = cyl(gJ, mZinc, 0.008, 0.1, 'x', xc, -0.1, zc, 10);
+    j.foot = bx(gJ, mJack, xc - 0.1, xc + 0.1, -0.2, -0.19, zc - 0.1, zc + 0.1);
+    j.collar = bx(gJ, mBrace, xc - 0.035, xc + 0.035, -0.4, -0.35, zc - 0.035, zc + 0.035);
+    j.brace = beam(gJ, mBrace, V3(0, 0, 0), V3(1, 0, 0), 0.04);
+    jacks.push(j);
+  });
+  function setJacks(d, sc, braces) {
+    jacks.forEach(j => {
+      const yi = -0.08 - sc, yl = yi - 0.035 - d;
+      j.inner.position.y = yi / 2; j.inner.scale.y = -yi;
+      j.leg.scale.y = (yi + 0.12) - yl; j.leg.position.y = ((yi + 0.12) + yl) / 2;
+      j.pin.position.y = yi + 0.05; j.foot.position.y = yl - 0.005;
+      const yc = yl + 0.27;
+      j.collar.position.y = yc; j.collar.visible = braces; j.brace.visible = braces;
+      if (braces) setBeam(j.brace, V3(j.xc, yc, j.zc), V3(j.xc - j.sx * 0.8, -0.005, j.zc - j.sz * 0.07), 0.04);
+    });
+  }
+
+  // =============== TRAILER (world) ===============
+  const tr = new T.Group(); S.add(tr);
+  const tx0 = 0.3, tx1 = 3.0, zc = W / 2;
+  bx(tr, mWood, tx0, tx1, 0.62, 0.648, zc - 0.775, zc + 0.775);
+  bx(tr, mGalv, tx0, tx1, 0.6, 0.65, zc - 0.795, zc - 0.775); bx(tr, mGalv, tx0, tx1, 0.6, 0.65, zc + 0.775, zc + 0.795);
+  bx(tr, mGalv, tx0 - 0.02, tx0, 0.6, 0.65, zc - 0.795, zc + 0.795); bx(tr, mGalv, tx1, tx1 + 0.02, 0.6, 0.65, zc - 0.795, zc + 0.795);
+  [-0.5, 0.5].forEach(o => bx(tr, mGalv, tx0, tx1, 0.52, 0.62, zc + o - 0.025, zc + o + 0.025));
+  [tx0 + 0.05, 1.2, 2.1, tx1 - 0.05].forEach(x => bx(tr, mGalv, x - 0.025, x + 0.025, 0.54, 0.62, zc - 0.775, zc + 0.775));
+  const AXS = [1.3, 2.0], RW = 0.28, wheels = [];
+  AXS.forEach(AX => {
+    cyl(tr, mGalv, 0.03, 1.25, 'z', AX, RW, zc);
+    [-0.5, 0.5].forEach(o => {
+      bx(tr, mGalv, AX - 0.32, AX + 0.32, 0.33, 0.36, zc + o - 0.03, zc + o + 0.03);
+      bx(tr, mGalv, AX - 0.34, AX - 0.3, 0.33, 0.52, zc + o - 0.02, zc + o + 0.02);
+      bx(tr, mGalv, AX + 0.3, AX + 0.34, 0.33, 0.52, zc + o - 0.02, zc + o + 0.02);
+    });
+    [-0.62, 0.62].forEach(o => {
+      const spin = new T.Group(); spin.position.set(AX, RW, zc + o); tr.add(spin); wheels.push([spin, RW]);
+      cyl(spin, mTire, RW, 0.165, 'z', 0, 0, 0, 36); cyl(spin, mRim, 0.17, 0.168, 'z', 0, 0, 0, 30); cyl(spin, mGalv, 0.05, 0.172, 'z', 0, 0, 0, 16);
+      for (let k = 0; k < 5; k++) { const a = k * Math.PI * 2 / 5; cyl(spin, mJack, 0.012, 0.176, 'z', Math.cos(a) * 0.09, Math.sin(a) * 0.09, 0, 8); }
+    });
+  });
+  [-0.62, 0.62].forEach(o => {
+    const gd = new T.Mesh(new T.CylinderGeometry(0.36, 0.36, 0.2, 32, 1, true, -Math.PI / 2 - 1.15, 2.3), M(0x2a2c2f, 0.3, 0.55, { side: T.DoubleSide }));
+    gd.rotation.x = Math.PI / 2; gd.scale.set(1.35, 1, 0.62); gd.position.set(1.65, RW + 0.06, zc + o); gd.castShadow = true; tr.add(gd);
+  });
+  const CP = V3(-1.25, 0.47, zc);
+  beam(tr, mGalv, V3(tx0, 0.57, zc - 0.5), CP, 0.08); beam(tr, mGalv, V3(tx0, 0.57, zc + 0.5), CP, 0.08);
+  bx(tr, mGalv, -1.55, -1.2, 0.43, 0.52, zc - 0.05, zc + 0.05);
+  cyl(tr, mJack, 0.045, 0.06, 'y', -1.48, 0.4, zc, 20); bx(tr, mJack, -1.45, -1.25, 0.52, 0.56, zc - 0.03, zc + 0.03);
+  cyl(tr, mGalv, 0.028, 0.6, 'y', -0.7, 0.42, zc + 0.12, 16); cyl(tr, mJack, 0.012, 0.15, 'y', -0.7, 0.78, zc + 0.12, 8);
+  bx(tr, mGalv, -0.73, -0.67, 0.1, 0.14, zc + 0.08, zc + 0.16);
+  const jw = new T.Group(); jw.position.set(-0.7, 0.1, zc + 0.12); tr.add(jw); wheels.push([jw, 0.1]);
+  cyl(jw, mTire, 0.1, 0.05, 'z', 0, 0, 0, 24); cyl(jw, mRim, 0.05, 0.052, 'z', 0, 0, 0, 16);
+  [zc - 0.65, zc + 0.5].forEach(z => bx(tr, mRed, tx1 + 0.02, tx1 + 0.045, 0.56, 0.61, z, z + 0.15));
+  bx(tr, mWhite, tx1 + 0.02, tx1 + 0.025, 0.5, 0.6, zc - 0.17, zc + 0.17);
+  bx(tr, M(0xf4c430, 0, 0.5), tx1 + 0.025, tx1 + 0.027, 0.51, 0.59, zc - 0.16, zc + 0.16);
+
+  // =============== camera ===============
+  const cam = new T.PerspectiveCamera(38, 1, 0.05, 200);
+  const tgt = V3(1.65, 0.9, 1.1);
+  const VIEWS = {
+    iso: { th: 0.72, ph: 1.12, r: 9.2, t: [1.7, 0.85, 1.3] },
+    side: { th: Math.PI / 2, ph: 1.38, r: 8.6, t: [1.65, 0.9, 1.6] },
+    rear: { th: -0.35, ph: 1.22, r: 7.4, t: [3.2, 0.9, 0.6] },
+    pan: { th: 1.45, ph: 1.2, r: 4.6, t: [1.1, 0.95, 2.0] },
+    tab: { th: 0.95, ph: 1.08, r: 4.0, t: [2.6, 0.95, 2.3] },
+    top: { th: Math.PI / 2, ph: 0.02, r: 10, t: [1.65, 0.5, 1.4] }
+  };
+  const st = { t: 0, pan: 1, rear: 1, tab: 1, th: VIEWS.iso.th, ph: VIEWS.iso.ph, r: VIEWS.iso.r, tg: VIEWS.iso.t.slice(),
+    paint: 'primer', skin: 'alu', lSkin: true, lFrame: true, lGear: true, lJacks: true, lTrailer: true };
+  const goal = { t: null, pan: null, rear: null, tab: null };
+  let camAnim = null;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function placeCam() {
+    tgt.set(st.tg[0], st.tg[1], st.tg[2]);
+    const sp = Math.sin(st.ph);
+    cam.position.set(tgt.x + st.r * sp * Math.cos(st.th), tgt.y + st.r * Math.cos(st.ph), tgt.z + st.r * sp * Math.sin(st.th));
+    cam.lookAt(tgt);
+  }
+  const ptrs = new Map(); let pinch0 = 0, r0 = 0;
+  cv.addEventListener('pointerdown', e => { cv.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY, b: e.button }); camAnim = null;
+    if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; pinch0 = Math.hypot(a.x - b.x, a.y - b.y); r0 = st.r; } });
+  cv.addEventListener('pointermove', e => {
+    const p = ptrs.get(e.pointerId); if (!p) return;
+    const dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY;
+    if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; const d = Math.hypot(a.x - b.x, a.y - b.y); if (pinch0 && d) st.r = Math.min(30, Math.max(1.2, r0 * pinch0 / d)); }
+    else if (p.b === 2 || e.shiftKey) {
+      const k = st.r * 0.0016, right = V3().setFromMatrixColumn(cam.matrix, 0), up = V3().setFromMatrixColumn(cam.matrix, 1);
+      const m = right.multiplyScalar(-dx * k).add(up.multiplyScalar(dy * k));
+      st.tg = [st.tg[0] + m.x, Math.max(0, st.tg[1] + m.y), st.tg[2] + m.z];
+    } else { st.th += dx * 0.008; st.ph = Math.min(1.55, Math.max(0.02, st.ph - dy * 0.008)); }
+  });
+  const up = e => { ptrs.delete(e.pointerId); pinch0 = 0; };
+  cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+  cv.addEventListener('contextmenu', e => e.preventDefault());
+  cv.addEventListener('wheel', e => { e.preventDefault(); camAnim = null; st.r = Math.min(30, Math.max(1.2, st.r * Math.exp(e.deltaY * 0.001))); }, { passive: false });
+  document.querySelectorAll('.vbtn button').forEach(b => b.addEventListener('click', () => {
+    const v = VIEWS[b.dataset.v];
+    let th = v.th; while (th - st.th > Math.PI) th -= 2 * Math.PI; while (st.th - th > Math.PI) th += 2 * Math.PI;
+    const to = { th, ph: v.ph, r: v.r, tg: v.t.slice() };
+    if (reduce) { Object.assign(st, to); camAnim = null; }
+    else camAnim = { from: { th: st.th, ph: st.ph, r: st.r, tg: st.tg.slice() }, to, k: 0 };
+  }));
+
+  // =============== state application ===============
+  const ease = x => x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
+  const clamp = x => Math.min(1, Math.max(0, x));
+  const tmpA = V3(), tmpB = V3();
+  function apply() {
+    const t = st.t;
+    const d = ease(clamp(t / 0.25)) * 0.35;
+    const sc = t < 0.25 ? 0 : t < 0.35 ? (t - 0.25) / 0.1 * 0.175 : 0.175 + clamp((t - 0.35) / 0.2) * 0.1;
+    const lift = Math.max(0, sc - 0.175);
+    box.position.y = BED + 0.002 + lift;
+    setJacks(d, sc, t >= 0.57);
+    const tx = t > 0.6 ? -ease(clamp((t - 0.6) / 0.4)) * 5.4 : 0;
+    tr.position.x = tx;
+    wheels.forEach(([w, r]) => { w.rotation.z = -tx / r; });
+    // doors
+    const kTab = ease(clamp(st.tab / 0.5)), kT = ease(clamp((st.tab - 0.5) / 0.5));
+    leafA.rotation.y = -ease(st.pan) * 150 * Math.PI / 180;
+    leafB.rotation.y = Math.max(ease(st.pan), kTab) * Math.PI / 2;          // right pantry door: 90°
+    dtp.rotation.x = kT * Math.PI / 2; stp.rotation.x = kT * Math.PI / 2;
+    dBr.forEach(m => { m.visible = kT > 0.97; });
+    sBr.forEach(m => { m.visible = kT > 0.97 && st.lSkin; });
+    stp.visible = st.lSkin;
+    rpiv.rotation.y = ease(st.rear) * 115 * Math.PI / 180;
+    // status
+    const stage = t === 0 ? 'על העגלה' : t < 0.25 ? 'מורידים רגליים נשלפות' : t < 0.35 ? 'הרגליים יורדות לקרקע' : t < 0.55 ? 'מרימים בסבבים' : t < 0.6 ? 'מתקינים תומכות' : t < 1 ? 'העגלה יוצאת' : 'עומד על 4 רגליים';
+    const open = [st.pan > 0.5 && 'מזווה', st.tab > 0.5 && 'שולחנות', st.rear > 0.5 && 'דלת אחורית'].filter(Boolean);
+    $('stat').innerHTML = '<b>' + stage + '</b><br>פתוח: ' + (open.length ? open.join(', ') : 'הכול סגור') + '<br>גובה הרצפה: ~' + Math.round((BED + lift + YF) * 1000) + ' מ״מ';
+    $('dPan').setAttribute('aria-pressed', String((goal.pan ?? st.pan) > 0.5));
+    $('dRear').setAttribute('aria-pressed', String((goal.rear ?? st.rear) > 0.5));
+    $('dTab').setAttribute('aria-pressed', String((goal.tab ?? st.tab) > 0.5));
+    const anyOpen = DOORS.some(k => (goal[k] ?? st[k]) > 0.5);
+    $('dAll').textContent = anyOpen ? 'סגור הכול' : 'פתח הכול';
+    const tg = goal.t ?? st.t;
+    $('bOn').setAttribute('aria-pressed', String(tg < 0.5)); $('bOff').setAttribute('aria-pressed', String(tg >= 0.5));
+  }
+  const DOORS = ['pan', 'rear', 'tab'];
+  function setGoal(k, v) { if (reduce) { st[k] = v; goal[k] = null; } else goal[k] = v; }
+  ['pan', 'rear', 'tab'].forEach(k => $('d' + k[0].toUpperCase() + k.slice(1)).addEventListener('click', () => setGoal(k, (goal[k] ?? st[k]) > 0.5 ? 0 : 1)));
+  $('dAll').addEventListener('click', () => { const anyOpen = DOORS.some(k => (goal[k] ?? st[k]) > 0.5); DOORS.forEach(k => setGoal(k, anyOpen ? 0 : 1)); });
+  $('bOn').addEventListener('click', () => setGoal('t', 0));
+  $('bOff').addEventListener('click', () => setGoal('t', 1));
+
+  // =============== panel ===============
+  function applyPanel() {
+    const p = PAINT[st.paint] || PAINT.primer;
+    mFrame.color.setHex(p[0]); mFrame.metalness = p[1]; mFrame.roughness = p[2];
+    if (st.skin === 'none') { st.skin = 'alu'; st.lSkin = false; }
+    const sk = st.skin;
+    gSkin.visible = st.lSkin;
+    const leafVis = st.lSkin;
+    leafA.visible = leafB.visible = rpiv.visible = leafVis;
+    mSkin.map = sk === 'alu' ? aluTex : null;
+    mSkin.color.setHex(sk === 'white' ? 0xf1f1ee : 0xffffff);
+    mSkin.metalness = sk === 'white' ? 0.05 : 0.75; mSkin.roughness = sk === 'white' ? 0.5 : 0.38;
+    mSkin.transparent = sk === 'glass'; mSkin.opacity = sk === 'glass' ? 0.16 : 1; mSkin.depthWrite = sk !== 'glass';
+    mSkin.needsUpdate = true;
+    gSkin.traverse(o => { if (o.isMesh) o.castShadow = sk !== 'glass'; });
+    gF.visible = st.lFrame; gGear.visible = st.lGear; gJ.visible = st.lJacks; tr.visible = st.lTrailer;
+    $('paint').value = st.paint; $('skin').value = st.skin;
+    ['lSkin', 'lFrame', 'lGear', 'lJacks', 'lTrailer'].forEach(id => $(id).checked = st[id]);
+  }
+  $('paint').addEventListener('change', e => { st.paint = e.target.value; applyPanel(); });
+  $('skin').addEventListener('change', e => { st.skin = e.target.value; applyPanel(); });
+  ['lSkin', 'lFrame', 'lGear', 'lJacks', 'lTrailer'].forEach(id => $(id).addEventListener('change', e => { st[id] = e.target.checked; applyPanel(); }));
+
+  // =============== boot + loop ===============
+  const hot = window.claude && window.claude.hot;
+  if (hot && hot.snapshot) hot.snapshot(() => JSON.parse(JSON.stringify(st)));
+  function resize() {
+    const w = stage.clientWidth, h = stage.clientHeight;
+    if (!w || !h) return;
+    R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix();
+  }
+  const ro = new ResizeObserver(resize); ro.observe(stage);
+  let last = performance.now();
+  function loop(now) {
+    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    for (const k of ['t', 'pan', 'rear', 'tab']) {
+      if (goal[k] === null) continue;
+      const rate = k === 't' ? dt / 9 : k === 'tab' ? dt / 2.6 : dt / 1.6;
+      st[k] = goal[k] > st[k] ? Math.min(goal[k], st[k] + rate) : Math.max(goal[k], st[k] - rate);
+      if (st[k] === goal[k]) goal[k] = null;
+    }
+    if (camAnim) {
+      camAnim.k = Math.min(1, camAnim.k + dt / 0.9); const k = ease(camAnim.k), a = camAnim.from, b = camAnim.to;
+      st.th = a.th + (b.th - a.th) * k; st.ph = a.ph + (b.ph - a.ph) * k; st.r = a.r + (b.r - a.r) * k;
+      st.tg = a.tg.map((v, i) => v + (b.tg[i] - v) * k);
+      if (camAnim.k >= 1) camAnim = null;
+    }
+    apply(); placeCam(); R.render(S, cam);
+    requestAnimationFrame(loop);
+  }
+  function boot(data) {
+    if (data && typeof data === 'object') for (const k of Object.keys(st)) if (k in data && typeof data[k] === typeof st[k]) st[k] = data[k];
+    applyPanel(); loadEl.remove(); resize(); requestAnimationFrame(loop);
+  }
+  if (hot && hot.ready) hot.ready(boot); else boot(hot && hot.data);
+}
+}
+</script>
+</body>
+</html>
