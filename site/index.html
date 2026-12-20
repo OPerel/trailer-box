@@ -214,15 +214,15 @@ a{color:var(--pr)}
 <script src="https://cdn.jsdelivr.net/npm/dompurify@3.5.2/dist/purify.min.js" integrity="sha384-Zde7GXYEqivtf6MDEdlJYlSvFw8HvMuFNe97MxA/ZaALvsMNSB/+vUheqcIZyTlL" crossorigin="anonymous"></script>
 <script>
 // תגובות: נשמרות ב-Firestore דרך REST, בלי SDK. כללי הגישה: firestore.rules
-// שני הערכים מגיעים מ-Firebase console › Project settings. הם לא סודיים. כל עוד הם ריקים, אזור התגובות מוסתר.
-const FIREBASE = { projectId: '', apiKey: '' };
+// שני הערכים מגיעים מ-Firebase console › Project settings. הם לא סודיים. אם מרוקנים אותם, אזור התגובות מוסתר.
+const FIREBASE = { projectId: 'trailer-box-f69f9', apiKey: 'AIzaSyAPKCacfVMvM4GFHAwt3Ewrsto_PfvQzsg' };
 const openTalk = (() => {
   if (!FIREBASE.projectId) return () => {};
   const HOST = FIREBASE.host || 'https://firestore.googleapis.com';
   const DB = 'projects/' + FIREBASE.projectId + '/databases/(default)/documents';
   const api = (path, params, body) => fetch(HOST + '/v1/' + DB + path + '?' + new URLSearchParams({ key: FIREBASE.apiKey, ...params }),
     body && { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
-    .then(r => { if (!r.ok) throw new Error('Firestore ' + r.status); return r.json(); });
+    .then(r => { if (!r.ok) throw Object.assign(new Error('Firestore ' + r.status), { status: r.status }); return r.json(); });
   const $ = id => document.getElementById(id);
   const box = $('talk'), list = $('talkList'), msg = $('talkMsg'), form = $('talkForm');
   const fmt = new Intl.DateTimeFormat('he-IL', { dateStyle: 'medium', timeStyle: 'short' });
@@ -264,22 +264,37 @@ const openTalk = (() => {
     } while (pageToken);
     if (t === thread) draw(all);
   }
+  // הכללים מאשרים תגובה אחת ב-10 שניות לכל לשונית. 403 או 409: כנראה מישהו הגיב ממש עכשיו, אז מחכים ומנסים שוב
+  const WAITS = [5, 6, 7];
+  async function post(t, fields, onWait) {
+    const id = crypto.randomUUID(), doc = DB + '/threads/' + t, now = f => [{ fieldPath: f, setToServerValue: 'REQUEST_TIME' }];
+    const writes = [
+      { update: { name: doc + '/comments/' + id, fields }, updateTransforms: now('at'), currentDocument: { exists: false } },
+      { update: { name: doc, fields: { comment: { stringValue: id } } }, updateTransforms: now('last') }
+    ];
+    for (let i = 0; ; i++) {
+      try { return await api(':commit', {}, { writes }); }
+      catch (e) {
+        if (i === WAITS.length || ![403, 409].includes(e.status)) throw e;
+        onWait(); await new Promise(r => setTimeout(r, (WAITS[i] + Math.random() * 2) * 1000));
+      }
+    }
+  }
   function wire(f, parent) {
     f.addEventListener('submit', async e => {
       e.preventDefault();
-      const t = thread, name = f.elements.name.value.trim(), text = f.elements.text.value.trim(), btn = f.querySelector('.send');
-      if (!name || !text || f.elements.site.value) return;
-      btn.disabled = true; msg.textContent = 'שולח…';
+      const t = thread, name = f.elements.name.value.trim(), text = f.elements.text.value.trim(), btn = f.querySelector('.send'), box = f.elements.text;
+      const say = s => { if (t === thread) msg.textContent = s; };
+      if (btn.disabled || !name || !text || f.elements.site.value) return;
+      btn.disabled = box.readOnly = true; say('שולח…');
       try {
         const fields = { name: { stringValue: name }, text: { stringValue: text }, ...(parent && { parent: { stringValue: parent } }) };
-        const id = crypto.randomUUID();
-        await api(':commit', {}, { writes: [{ update: { name: DB + '/threads/' + t + '/comments/' + id, fields },
-          updateTransforms: [{ fieldPath: 'at', setToServerValue: 'REQUEST_TIME' }], currentDocument: { exists: false } }] });
+        await post(t, fields, () => say('עוד תגובה נשלחה ממש עכשיו. מנסים שוב בעוד כמה שניות…'));
       } catch (err) {
-        console.error(err); btn.disabled = false;
-        msg.textContent = 'התגובה לא נשלחה. הטקסט נשמר בטופס, אפשר לנסות שוב.'; return;
+        console.error(err); btn.disabled = box.readOnly = false;
+        say('התגובה לא נשלחה. הטקסט נשאר בטופס, אפשר לנסות שוב.'); return;
       }
-      remember(name); btn.disabled = false; f.elements.text.value = '';
+      remember(name); btn.disabled = box.readOnly = false; box.value = '';
       try { await refresh(t); } catch (err) { console.error(err); if (t === thread) msg.textContent = 'התגובה נשלחה. רעננו את הדף כדי לראות אותה.'; }
     });
   }
@@ -319,7 +334,7 @@ function render(key, text) {
   const root = box.content;
 
   // נתיבים יחסיים במסמך הם יחסית לקובץ ה-md, לא לעמוד הזה
-  root.querySelectorAll('img[src]').forEach(i => { i.src = new URL(i.getAttribute('src'), base); i.loading = 'lazy'; });
+  root.querySelectorAll('img[src]').forEach(i => { i.src = new URL(i.getAttribute('src'), base); });
   root.querySelectorAll('a[href]').forEach(a => {
     const h = a.getAttribute('href');
     if (h.startsWith('#')) return;
@@ -404,7 +419,15 @@ async function route() {
   let now = location.hash.slice(1);
   try { now = decodeURIComponent(now); } catch { /* כנ״ל */ }
   const target = now.includes('/') && document.getElementById(now);
-  if (target) target.scrollIntoView(); else scrollTo(0, 0);
+  if (!target) { scrollTo(0, 0); return; }
+  target.scrollIntoView();
+  // תמונות שנטענות אחרי הגלילה מזיזות את הפרק. מתקנים כשכולן נטענו, אלא אם המשתמש כבר גלל בעצמו
+  const wait = [...md.querySelectorAll('img')].filter(i => !i.complete);
+  if (!wait.length) return;
+  const ctl = new AbortController(), INPUT = ['wheel', 'touchstart', 'pointerdown', 'keydown', 'hashchange'];
+  INPUT.forEach(n => addEventListener(n, () => ctl.abort(), { signal: ctl.signal, passive: true }));
+  await Promise.all(wait.map(i => new Promise(r => { i.onload = i.onerror = r; })));
+  if (!ctl.signal.aborted) { target.scrollIntoView(); ctl.abort(); }
 }
 
 const wide = matchMedia('(min-width:901px)');

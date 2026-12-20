@@ -2,20 +2,44 @@ rules_version = '2';
 // מדביקים ב-Firebase console: Firestore Database › Rules › Publish
 service cloud.firestore {
   match /databases/{database}/documents {
-    match /threads/{thread}/comments/{id} {
-      allow read: if thread in ['model', 'requirements', 'design'];
+    function threadPath(thread) { return /databases/$(database)/documents/threads/$(thread); }
+    function commentPath(thread, id) { return /databases/$(database)/documents/threads/$(thread)/comments/$(id); }
+    function known(thread) { return thread in ['model', 'requirements', 'design']; }
 
+    // הגבלת קצב: תגובה אחת ב-10 שניות לכל לשונית, מכל המגיבים יחד.
+    // כל תגובה נשלחת יחד עם עדכון של המסמך הזה, שזוכר את הזמן ואת המזהה של התגובה האחרונה.
+    match /threads/{thread} {
+      function validSlot() {
+        let d = request.resource.data;
+        return known(thread)
+          && d.keys().hasOnly(['last', 'comment']) && d.keys().hasAll(['last', 'comment'])
+          && d.last == request.time
+          && d.comment is string && d.comment.matches('^[A-Za-z0-9-]{1,64}$')
+          && !exists(commentPath(thread, d.comment))
+          && existsAfter(commentPath(thread, d.comment));
+      }
+      allow create: if validSlot();
+      allow update: if validSlot() && request.time > resource.data.last + duration.value(10, 's');
+    }
+
+    match /threads/{thread}/comments/{id} {
+      function validComment() {
+        let d = request.resource.data;
+        return d.keys().hasOnly(['name', 'text', 'at', 'parent']) && d.keys().hasAll(['name', 'text', 'at'])
+          && d.name is string && d.name.size() > 0 && d.name.size() <= 60
+          && d.text is string && d.text.size() > 0 && d.text.size() <= 3000
+          && d.at == request.time
+          && (!('parent' in d) || exists(commentPath(thread, d.parent)));
+      }
+      // רק התגובה שרשומה במסמך הלשונית, באותה שליחה. כך אי אפשר לשלוח כמה תגובות בבת אחת.
+      function hasSlot() {
+        let s = getAfter(threadPath(thread)).data;
+        return s.last == request.time && s.comment == id;
+      }
+      allow read: if known(thread);
       // כל אחד יכול להוסיף תגובה, בלי חשבון. אי אפשר לערוך או למחוק מהאתר, רק מה-console.
-      allow create: if thread in ['model', 'requirements', 'design']
-        && request.resource.data.keys().hasOnly(['name', 'text', 'at', 'parent'])
-        && request.resource.data.keys().hasAll(['name', 'text', 'at'])
-        && request.resource.data.name is string
-        && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 60
-        && request.resource.data.text is string
-        && request.resource.data.text.size() > 0 && request.resource.data.text.size() <= 3000
-        && request.resource.data.at == request.time
-        && (!('parent' in request.resource.data)
-            || exists(/databases/$(database)/documents/threads/$(thread)/comments/$(request.resource.data.parent)));
+      // כדי לעצור תגובות חדשות: מחליפים את השורה הבאה ב-  allow create: if false;
+      allow create: if known(thread) && validComment() && hasSlot();
     }
   }
 }
